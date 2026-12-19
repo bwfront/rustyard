@@ -72,6 +72,9 @@ pub struct Accept {
     pub repo_id: Option<u64>,
     #[serde(default)]
     pub owner_id: Option<u64>,
+    /// A release whose files were made less verifiably than the one before.
+    #[serde(default)]
+    pub version: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
@@ -173,6 +176,12 @@ impl Policy {
 
     pub fn accepts_owner(&self, id: &str, owner_id: u64) -> bool {
         self.accept.iter().any(|a| a.app == id && a.owner_id == Some(owner_id))
+    }
+
+    pub fn accepts_version(&self, id: &str, version: &str) -> bool {
+        self.accept
+            .iter()
+            .any(|a| a.app == id && a.version.as_deref() == Some(version))
     }
 }
 

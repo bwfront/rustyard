@@ -8,8 +8,8 @@ name: New app check
 # - source: cargo-deny on its dependencies, and Claude reading its source at
 #   the release tag, only once the review job's checks passed and within
 #   daily limits.
-# - sandbox: its Linux programs run with --help and --version, with no
-#   network, under strace.
+# - sandbox: its Linux programs run with --help, --version and no
+#   arguments, with no network and fake credentials, under strace.
 # - verdict: one comment with every check. When every check passes and the
 #   pull request only adds apps, it merges once CI passes.
 #
@@ -150,6 +150,11 @@ jobs:
               --branch "$tag" --no-recurse-submodules "https://github.com/$owner/$repo" "$RUNNER_TEMP/src/$id" ||
               echo "$id: could not fetch $owner/$repo at $tag"
           done
+      - name: List the crates each app's programs were built with
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -yq rpm2cpio cpio p7zip-full
+          bash .github/app-check/crates.sh review/review.json "$RUNNER_TEMP/crates"
       - name: Review the source
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -157,7 +162,7 @@ jobs:
         run: |
           cargo build -q -p rustyard-app-check
           mkdir -p parts
-          target/debug/rustyard-app-check source review/review.json "$RUNNER_TEMP/src" \
+          target/debug/rustyard-app-check source review/review.json "$RUNNER_TEMP/src" "$RUNNER_TEMP/crates" \
             "$GITHUB_WORKSPACE/.github/app-check/deny.toml" parts/source.json
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -190,8 +195,9 @@ jobs:
         run: |
           runs=$(mktemp -d)
           chmod a+rx "$runs"
-          bash .github/app-check/sandbox.sh review/review.json "$runs"
           chmod +x review/rustyard-registry
+          review/rustyard-registry bait > "$RUNNER_TEMP/bait.txt"
+          bash .github/app-check/sandbox.sh review/review.json "$runs" "$RUNNER_TEMP/bait.txt"
           mkdir -p parts
           review/rustyard-registry sandbox review/review.json "$runs" parts/sandbox.json
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

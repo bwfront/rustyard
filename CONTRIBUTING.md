@@ -67,7 +67,7 @@ A pull request that adds an app, or points one at another repository, gets these
 | VirusTotal | Each file (new projects) | No engine flags it |
 | Dependencies | `cargo-deny` on the source at the release tag | No known vulnerability or yanked crate, and every crate is from crates.io |
 | Source review | Once the checks above pass, Claude reads the source at the release tag: build scripts, macros, install scripts, release workflows and code that uses the network, other programs or files | Nothing needs a maintainer |
-| Sandbox run | The Linux x86-64 programs, run with `--help` and `--version` with no network and an empty home folder | They only print: no network, no other programs, no startup files |
+| Sandbox run | The Linux x86-64 programs, run with `--help`, `--version` and no arguments, with no network and fake credentials (SSH keys, cloud and browser logins, wallets) in the home folder | No network, no other programs, no startup files, and the fake credentials stay untouched |
 
 The checks read the source and download the files; none of them builds your code, and only the sandbox runs it. A pull request that only adds apps and passes every check merges once CI passes. One that changes a listed app always waits for a maintainer.
 

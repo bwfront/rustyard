@@ -129,6 +129,10 @@ pub struct Meta {
     /// Looked up for new projects only.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub attested: Vec<String>,
+    /// For a new project: the sha256 of each kept file that GitHub Actions
+    /// uploaded, rather than a person.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub uploaded_by_actions: Vec<String>,
     /// Where to give money to the project, from its GitHub funding file
     /// (`FUNDING.yml`). Rustyard only links to them. Older clients ignore it.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]

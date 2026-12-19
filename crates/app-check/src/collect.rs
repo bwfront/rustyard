@@ -76,18 +76,7 @@ pub struct Collected {
 pub fn collect(root: &Path) -> Collected {
     let mut paths = Vec::new();
     walk(root, root, &mut paths);
-    let macro_dirs: Vec<PathBuf> = paths
-        .iter()
-        .filter(|p| p.file_name().is_some_and(|n| n == "Cargo.toml"))
-        .filter(|p| {
-            std::fs::read_to_string(root.join(p)).is_ok_and(|t| {
-                t.lines().any(|l| {
-                    l.replace(' ', "").starts_with("proc-macro=true") || l.replace(' ', "") == "proc_macro=true"
-                })
-            })
-        })
-        .filter_map(|p| p.parent().map(Path::to_path_buf))
-        .collect();
+    let macro_dirs = macro_dirs(root, &paths);
     let mut found = Vec::new();
     let mut missed = Vec::new();
     for rel in paths {
@@ -149,9 +138,25 @@ pub fn collect(root: &Path) -> Collected {
     }
 }
 
+/// The folders of proc-macro crates among `paths`.
+pub fn macro_dirs(root: &Path, paths: &[PathBuf]) -> Vec<PathBuf> {
+    paths
+        .iter()
+        .filter(|p| p.file_name().is_some_and(|n| n == "Cargo.toml"))
+        .filter(|p| {
+            std::fs::read_to_string(root.join(p)).is_ok_and(|t| {
+                t.lines().any(|l| {
+                    l.replace(' ', "").starts_with("proc-macro=true") || l.replace(' ', "") == "proc_macro=true"
+                })
+            })
+        })
+        .filter_map(|p| p.parent().map(Path::to_path_buf))
+        .collect()
+}
+
 /// Every file under `dir`, relative to `root`, leaving out version control,
 /// build output and dependencies kept in the repository.
-fn walk(root: &Path, dir: &Path, out: &mut Vec<PathBuf>) {
+pub fn walk(root: &Path, dir: &Path, out: &mut Vec<PathBuf>) {
     let Ok(entries) = std::fs::read_dir(dir) else { return };
     let mut entries: Vec<_> = entries.flatten().collect();
     entries.sort_by_key(|e| e.file_name());
@@ -174,7 +179,7 @@ fn walk(root: &Path, dir: &Path, out: &mut Vec<PathBuf>) {
 }
 
 /// How much a file matters, or `None` when it is not worth reading.
-fn priority(rel: &Path, macro_dirs: &[PathBuf]) -> Option<Priority> {
+pub fn priority(rel: &Path, macro_dirs: &[PathBuf]) -> Option<Priority> {
     let name = rel.file_name()?.to_string_lossy().to_lowercase();
     let path = rel.to_string_lossy().replace('\\', "/").to_lowercase();
     let ext = rel

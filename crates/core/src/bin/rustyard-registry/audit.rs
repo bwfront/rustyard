@@ -73,6 +73,9 @@ pub struct Target {
     /// What Linux x86-64 installs, which the sandbox runs.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub linux: Option<FileRef>,
+    /// Every file a platform installs, whose programs are compared with the source.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub files: Vec<FileRef>,
 }
 
 /// One submitted manifest, as the `review` job saw it.
@@ -100,8 +103,11 @@ pub struct Part {
 
 /// Checks every app gets from the later jobs. An app without one gets a
 /// [`Outcome::Human`] for it.
-pub const LATER_CHECKS: [&str; 3] = [DEPENDENCIES, SOURCE, SANDBOX];
+pub const LATER_CHECKS: [&str; 4] = [DEPENDENCIES, FLAGS, SOURCE, SANDBOX];
+/// From the later jobs too, for an app that installs a downloaded file.
+pub const BUILD: &str = "Build match";
 pub const DEPENDENCIES: &str = "Dependencies";
+pub const FLAGS: &str = "Red flags";
 pub const SOURCE: &str = "Source review";
 pub const SANDBOX: &str = "Sandbox run";
 
@@ -124,7 +130,9 @@ pub fn verdict(mut apps: Vec<AppReview>, parts: Vec<Part>, auto: bool) -> Option
         return None;
     }
     for app in &mut apps {
-        for name in LATER_CHECKS {
+        let downloads = app.target.as_ref().is_some_and(|t| !t.files.is_empty());
+        let expected = LATER_CHECKS.into_iter().chain(downloads.then_some(BUILD));
+        for name in expected {
             match parts.iter().find(|p| p.app == app.id && p.check.name == name) {
                 Some(p) => app.checks.push(p.check.clone()),
                 None => app
@@ -271,6 +279,10 @@ pub fn sandbox_findings(trace: &str, program: &str, home: &str) -> Vec<String> {
             note("tried to trace another process".into());
         } else if call.starts_with("memfd_create(") {
             note("created an anonymous in-memory file (memfd_create)".into());
+        } else if let Some(path) = opened_path(call)
+            && is_bait(&path, home)
+        {
+            note(format!("opened a credentials file planted as bait: {path}"));
         } else if let Some(path) = written_path(call)
             && let Some(why) = suspicious_write(&path, home)
         {
@@ -278,6 +290,48 @@ pub fn sandbox_findings(trace: &str, program: &str, home: &str) -> Vec<String> {
         }
     }
     found
+}
+
+/// Where people keep keys, tokens, passwords and wallets. `sandbox.sh`
+/// plants a fake one at each, under the sandbox's home.
+pub const BAIT: &[&str] = &[
+    ".ssh/id_ed25519",
+    ".aws/credentials",
+    ".config/gh/hosts.yml",
+    ".docker/config.json",
+    ".kube/config",
+    ".npmrc",
+    ".cargo/credentials.toml",
+    ".git-credentials",
+    ".netrc",
+    ".gnupg/private-keys-v1.d/key.key",
+    ".mozilla/firefox/profiles.ini",
+    ".mozilla/firefox/profile/logins.json",
+    ".config/google-chrome/Default/Login Data",
+    ".config/BraveSoftware/Brave-Browser/Default/Login Data",
+    ".local/share/keyrings/login.keyring",
+    ".bitcoin/wallet.dat",
+    ".electrum/wallets/default_wallet",
+];
+
+/// A path under a folder `BAIT` plants a file in, other than `.ssh/known_hosts`
+/// and other files a program may read to learn its settings.
+fn is_bait(path: &str, home: &str) -> bool {
+    let Some(rel) = path.strip_prefix(home).and_then(|p| p.strip_prefix('/')) else {
+        return false;
+    };
+    BAIT.iter().any(|b| {
+        let folder = b.rsplit_once('/').map_or(*b, |(dir, _)| dir);
+        rel == *b || (b.contains('/') && rel.starts_with(&format!("{folder}/")) && !rel.ends_with("known_hosts"))
+    })
+}
+
+fn opened_path(call: &str) -> Option<String> {
+    ["open(", "openat(", "openat2(", "creat("]
+        .iter()
+        .any(|c| call.starts_with(c))
+        .then(|| first_string(call))
+        .flatten()
 }
 
 /// From `strace -ff` traces of the whole sandbox, one per process id, the
@@ -552,6 +606,23 @@ memfd_create("x", MFD_CLOEXEC) = 4
         assert_eq!(
             sandbox_findings(&t, APP, HOME),
             ["changed a startup or login file: /home/sandbox/.bashrc"]
+        );
+    }
+
+    #[test]
+    fn opening_planted_credentials_is_found() {
+        let trace = format!(
+            "openat(AT_FDCWD, \"{HOME}/.aws/credentials\", O_RDONLY|O_CLOEXEC) = 3\n\
+             openat(AT_FDCWD, \"{HOME}/.ssh/known_hosts\", O_RDONLY) = -1 ENOENT\n\
+             openat(AT_FDCWD, \"{HOME}/.ssh/id_rsa\", O_RDONLY) = -1 ENOENT\n\
+             openat(AT_FDCWD, \"{HOME}/.config/tool/config.toml\", O_RDONLY) = -1 ENOENT\n"
+        );
+        assert_eq!(
+            sandbox_findings(&trace, APP, HOME),
+            [
+                format!("opened a credentials file planted as bait: {HOME}/.aws/credentials"),
+                format!("opened a credentials file planted as bait: {HOME}/.ssh/id_rsa"),
+            ]
         );
     }
 

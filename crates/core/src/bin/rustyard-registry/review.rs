@@ -451,6 +451,15 @@ pub fn review_one(
             tag: tag.map(str::to_string),
             downloads: !files.is_empty(),
             linux,
+            files: files
+                .iter()
+                .filter(|f| f.url.starts_with("https://"))
+                .map(|f| FileRef {
+                    name: f.name.clone(),
+                    url: f.url.clone(),
+                    sha256: f.sha256.clone(),
+                })
+                .collect(),
         }),
     })
 }

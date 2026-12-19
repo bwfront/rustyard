@@ -1,14 +1,16 @@
 #!/usr/bin/env bash
-# Runs each submitted app's Linux x86-64 programs with --help and --version
-# under bubblewrap: no network, an empty home, the system read-only, as an
-# unprivileged user. strace watches from outside the sandbox, where the
-# programs cannot reach its logs; `rustyard-registry sandbox` reads them.
+# Runs each submitted app's Linux x86-64 programs with --help, --version and
+# no arguments under bubblewrap: no network, the system read-only, as an
+# unprivileged user, in a home holding fake credentials at the paths in
+# <bait-list>. strace watches from outside the sandbox, where the programs
+# cannot reach its logs; `rustyard-registry sandbox` reads them.
 #
-# usage: sandbox.sh <review.json> <runs-dir>
+# usage: sandbox.sh <review.json> <runs-dir> <bait-list>
 set -euo pipefail
 
 review=$1
 runs=$2
+bait=$3
 work=$(mktemp -d)
 home=/home/sandbox
 # How `file` names the architecture to run. Only set to test elsewhere.
@@ -29,6 +31,18 @@ unpack() {
 
 sudo useradd --create-home --shell /usr/sbin/nologin sandbox 2>/dev/null || true
 mkdir -p "$runs"
+
+fresh_home() {
+  local to=$1
+  sudo rm -rf "$to"
+  mkdir -p "$to"
+  while IFS= read -r rel; do
+    [ -n "$rel" ] || continue
+    mkdir -p "$to/$(dirname "$rel")"
+    echo "rustyard sandbox bait" >"$to/$rel"
+  done <"$bait"
+  sudo chown -R sandbox "$to"
+}
 
 jq -c '.[] | select(.target.linux != null) | {id, file: .target.linux}' "$review" | while read -r app; do
   id=$(jq -r .id <<<"$app")
@@ -60,22 +74,26 @@ jq -c '.[] | select(.target.linux != null) | {id, file: .target.linux}' "$review
 
   n=0
   for program in "${programs[@]}"; do
-    for arg in --help --version; do
+    for arg in --help --version ""; do
       n=$((n + 1))
+      args=()
+      secs=20
+      if [ -n "$arg" ]; then args=("$arg"); else secs=45; fi
+      fresh_home "$work/home"
       run="$runs/$id/$n"
       mkdir -p "$run/trace"
       printf '/app%s\n' "$program" >"$run/program"
       sudo chown sandbox "$run/trace"
-      sudo -u sandbox -- timeout -k 5 20 strace -ff -qq -s 256 --decode-pids=pidns -o "$run/trace/trace" -- \
+      sudo -u sandbox -- timeout -k 5 "$secs" strace -ff -qq -s 256 --decode-pids=pidns -o "$run/trace/trace" -- \
         bwrap --unshare-all --die-with-parent --new-session --clearenv \
         --setenv HOME "$home" --setenv PATH /usr/bin:/bin --setenv LANG C.UTF-8 --setenv TERM dumb \
         --setenv APPIMAGE_EXTRACT_AND_RUN 1 \
         --ro-bind /usr /usr --symlink usr/lib /lib --symlink usr/lib64 /lib64 \
         --symlink usr/bin /bin --symlink usr/sbin /sbin \
         --ro-bind-try /etc/ld.so.cache /etc/ld.so.cache --ro-bind-try /etc/ssl /etc/ssl \
-        --proc /proc --dev /dev --tmpfs /tmp --tmpfs /home --dir "$home" \
+        --proc /proc --dev /dev --tmpfs /tmp --tmpfs /home --bind "$work/home" "$home" \
         --ro-bind "$dir/app" /app --chdir "$home" \
-        "/app$program" "$arg" </dev/null 2>&1 | head -c 65536 >"$run/output" || true
+        "/app$program" "${args[@]}" </dev/null 2>&1 | head -c 65536 >"$run/output" || true
       sudo chown -R "$(id -u)" "$run/trace"
     done
   done
