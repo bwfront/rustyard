@@ -1,0 +1,13 @@
+name = "matugen"
+repository = "https://github.com/InioX/matugen"
+category = "system"
+keywords = ["theme", "colors", "wallpaper"]
+
+[packages]
+pacman = "matugen"
+cargo = "matugen"
+
+[install.linux]
+type = "tar.gz"
+asset_pattern = "matugen-*-x86_64.tar.gz"
+arches = ["x86_64"]

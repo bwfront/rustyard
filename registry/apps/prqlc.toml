@@ -1,0 +1,12 @@
+name = "PRQL"
+repository = "https://github.com/PRQL/prql"
+description = "Compiler for PRQL, a pipelined query language that compiles to SQL."
+category = "data"
+binaries = ["prqlc"]
+keywords = ["sql", "query", "database"]
+
+[packages]
+winget = "PRQL.prqlc"
+scoop = "prqlc"
+homebrew = "prqlc"
+cargo = "prqlc"

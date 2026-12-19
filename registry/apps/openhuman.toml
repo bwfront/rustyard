@@ -1,0 +1,16 @@
+name = "OpenHuman"
+repository = "https://github.com/tinyhumansai/openhuman"
+description = "A desktop app for running AI agents, with a Rust core that can also run on a server."
+category = "productivity"
+gui = true
+
+[packages]
+homebrew-cask = "openhuman"
+
+[install.macos]
+type = "dmg"
+asset_pattern = "OpenHuman_*.dmg"
+
+[install.linux]
+type = "appimage"
+asset_pattern = "OpenHuman_*.AppImage"

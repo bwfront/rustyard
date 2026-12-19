@@ -1,0 +1,24 @@
+name = "Skills Manager"
+repository = "https://github.com/xingkongliang/skills-manager"
+description = "Desktop app to manage and sync AI agent skills across coding tools such as Claude Code, Codex and Cursor."
+category = "development"
+gui = true
+keywords = ["ai", "agents", "skills", "claude", "codex", "cursor"]
+
+[packages]
+winget = "xingkongliang.SkillsManager"
+scoop = "skills-manager"
+homebrew-cask = "skills-manager"
+
+[install.windows]
+type = "exe"
+asset_pattern = "skills-manager_*_x64-setup.exe"
+arches = ["x86_64"]
+
+[install.macos]
+type = "dmg"
+asset_pattern = "skills-manager_*.dmg"
+
+[install.linux]
+type = "appimage"
+asset_pattern = "skills-manager_*.AppImage"

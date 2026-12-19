@@ -1,0 +1,4 @@
+name = "Omnigraph"
+repository = "https://github.com/ModernRelay/omnigraph"
+category = "server"
+binaries = ["omnigraph", "omnigraph-server"]

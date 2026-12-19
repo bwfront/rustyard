@@ -1,0 +1,11 @@
+name = "bacon"
+repository = "https://github.com/Canop/bacon"
+description = "Runs cargo check, clippy or tests in the background and shows the results as you save."
+category = "development"
+binaries = ["bacon"]
+keywords = ["cargo", "clippy", "watch"]
+
+[packages]
+homebrew = "bacon"
+pacman = "bacon"
+cargo = "bacon"

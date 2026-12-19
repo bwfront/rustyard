@@ -1,0 +1,18 @@
+name = "OpenBitFun"
+repository = "https://github.com/openBitFun/OpenBitFun"
+description = "A desktop workspace for AI coding agents, with a companion CLI and remote control from phone or browser."
+category = "development"
+gui = true
+
+[install.windows]
+type = "exe"
+asset_pattern = "OpenBitFun-Desktop-*-windows-x64.exe"
+arches = ["x86_64"]
+
+[install.macos]
+type = "dmg"
+asset_pattern = "OpenBitFun-Desktop-*-macos-*.dmg"
+
+[install.linux]
+type = "appimage"
+asset_pattern = "OpenBitFun-Desktop-*-linux-*.AppImage"

@@ -1,0 +1,10 @@
+name = "sad"
+repository = "https://github.com/ms-jpq/sad"
+description = "Search and replace across many files, with a diff to review before changes are written."
+category = "terminal"
+
+[packages]
+winget = "ms-jpq.sad"
+scoop = "sad"
+homebrew = "sad"
+pacman = "sad"

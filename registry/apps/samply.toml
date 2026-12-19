@@ -1,0 +1,9 @@
+name = "samply"
+repository = "https://github.com/mstange/samply"
+category = "development"
+binaries = ["samply"]
+
+[packages]
+homebrew = "samply"
+pacman = "samply"
+cargo = "samply"

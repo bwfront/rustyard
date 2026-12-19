@@ -1,0 +1,9 @@
+name = "DBX"
+repository = "https://github.com/t8y2/dbx"
+description = "A cross-platform database client for MySQL, PostgreSQL, SQLite, Redis, MongoDB, DuckDB, SQL Server and many more."
+category = "development"
+gui = true
+
+[packages]
+homebrew-cask = "dbx"
+winget = "t8y2.DBX"

@@ -1,0 +1,10 @@
+name = "htmlq"
+repository = "https://github.com/mgdm/htmlq"
+category = "data"
+binaries = ["htmlq"]
+
+[packages]
+homebrew = "htmlq"
+scoop = "htmlq"
+pacman = "htmlq"
+cargo = "htmlq"

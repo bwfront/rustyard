@@ -1,0 +1,9 @@
+name = "abtop"
+repository = "https://github.com/graykode/abtop"
+description = "A terminal monitor for AI coding agent sessions (Claude Code, Codex CLI, OpenCode): tokens, context window, rate limits, child processes and open ports."
+category = "development"
+keywords = ["htop", "ai", "llm"]
+
+[packages]
+homebrew = "abtop"
+cargo = "abtop"

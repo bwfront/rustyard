@@ -1,0 +1,9 @@
+name = "Vibe"
+repository = "https://github.com/thewh1teagle/vibe"
+description = "Transcribes audio and video to text on your own computer, offline, with Whisper and other speech models."
+category = "productivity"
+gui = true
+
+[install.linux]
+type = "deb"
+asset_pattern = "vibe_*.deb"

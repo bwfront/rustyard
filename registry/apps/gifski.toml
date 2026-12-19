@@ -1,0 +1,15 @@
+name = "gifski"
+repository = "https://github.com/ImageOptim/gifski"
+description = "Makes high-quality GIF animations from video or PNG frames."
+category = "terminal"
+binaries = ["gifski"]
+
+[packages]
+homebrew = "gifski"
+winget = "ImageOptim.gifski"
+pacman = "gifski"
+cargo = "gifski"
+
+[install.macos]
+type = "homebrew"
+package = "gifski"

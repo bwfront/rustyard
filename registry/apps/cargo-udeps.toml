@@ -1,0 +1,8 @@
+name = "cargo-udeps"
+repository = "https://github.com/est31/cargo-udeps"
+category = "development"
+
+[packages]
+homebrew = "cargo-udeps"
+pacman = "cargo-udeps"
+cargo = "cargo-udeps"

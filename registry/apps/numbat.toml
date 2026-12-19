@@ -1,0 +1,11 @@
+name = "Numbat"
+repository = "https://github.com/sharkdp/numbat"
+category = "terminal"
+keywords = ["calculator", "units", "unit conversion"]
+binaries = ["numbat"]
+
+[packages]
+scoop = "numbat"
+homebrew = "numbat"
+pacman = "numbat"
+cargo = "numbat-cli"

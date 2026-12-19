@@ -1,0 +1,23 @@
+name = "Pueue"
+repository = "https://github.com/Nukesor/pueue"
+description = "Queues and runs long shell commands in the background, managed by a daemon."
+category = "terminal"
+binaries = ["pueue", "pueued"]
+
+[packages]
+scoop = "pueue"
+homebrew = "pueue"
+pacman = "pueue"
+cargo = "pueue"
+
+[install.windows]
+type = "scoop"
+package = "pueue"
+
+[install.macos]
+type = "homebrew"
+package = "pueue"
+
+[install.linux]
+type = "cargo"
+package = "pueue"

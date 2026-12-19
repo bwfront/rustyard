@@ -1,0 +1,11 @@
+name = "pastel"
+repository = "https://github.com/sharkdp/pastel"
+category = "terminal"
+binaries = ["pastel"]
+
+[packages]
+winget = "sharkdp.pastel"
+scoop = "pastel"
+homebrew = "pastel"
+pacman = "pastel"
+cargo = "pastel"

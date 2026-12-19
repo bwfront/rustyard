@@ -1,0 +1,12 @@
+name = "AIChat"
+repository = "https://github.com/sigoden/aichat"
+description = "A command-line chat client for many LLM providers, with a shell assistant, a REPL, RAG and tools."
+category = "terminal"
+binaries = ["aichat"]
+
+[packages]
+winget = "sigoden.AIChat"
+scoop = "aichat"
+homebrew = "aichat"
+pacman = "aichat"
+cargo = "aichat"

@@ -1,0 +1,11 @@
+name = "Prism"
+repository = "https://github.com/FortoGraphy/prism-download-manager"
+description = "A download manager with up to 32 connections per file, browser integration, video and audio grabbing, torrents and resume after crashes."
+category = "productivity"
+alternatives_to = ["idm"]
+gui = true
+
+[install.windows]
+type = "exe"
+asset_pattern = "Prism_*_x64-setup.exe"
+arches = ["x86_64"]

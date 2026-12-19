@@ -1,0 +1,23 @@
+name = "ffsend"
+repository = "https://github.com/timvisee/ffsend"
+description = "Shares files from the command line through a Send server, with end-to-end encryption and expiring links."
+category = "terminal"
+binaries = ["ffsend"]
+
+[packages]
+scoop = "ffsend"
+homebrew = "ffsend"
+cargo = "ffsend"
+
+[install.windows]
+type = "scoop"
+package = "ffsend"
+
+[install.macos]
+type = "homebrew"
+package = "ffsend"
+
+[install.linux]
+type = "binary"
+asset_pattern = "ffsend-*-linux-x64-static"
+arches = ["x86_64"]

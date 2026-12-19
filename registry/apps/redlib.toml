@@ -1,0 +1,9 @@
+name = "Redlib"
+repository = "https://github.com/redlib-org/redlib"
+description = "A self-hosted private front end for Reddit, with no ads, tracking or JavaScript."
+category = "server"
+unofficial = "Reddit"
+binaries = ["redlib"]
+
+[packages]
+cargo = "redlib"

@@ -1,0 +1,23 @@
+name = "ZeroClaw"
+repository = "https://github.com/zeroclaw-labs/zeroclaw"
+description = "A self-hosted personal AI assistant runtime: connects LLM providers to chat channels like Telegram, Discord and Matrix, with tools and sandboxing."
+category = "server"
+binaries = ["zeroclaw"]
+
+[packages]
+scoop = "zeroclaw"
+homebrew = "zeroclaw"
+pacman = "zeroclaw"
+cargo = "zeroclaw"
+
+[install.windows]
+type = "zip"
+asset_pattern = "zeroclaw-*-pc-windows-msvc.zip"
+
+[install.macos]
+type = "tar.gz"
+asset_pattern = "zeroclaw-*-apple-darwin.tar.gz"
+
+[install.linux]
+type = "tar.gz"
+asset_pattern = "zeroclaw-*-unknown-linux-gnu.tar.gz"

@@ -1,0 +1,7 @@
+name = "Oxigraph"
+repository = "https://github.com/oxigraph/oxigraph"
+category = "server"
+keywords = ["rdf", "triplestore", "sparql"]
+
+[packages]
+cargo = "oxigraph-cli"

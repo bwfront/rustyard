@@ -1,0 +1,12 @@
+name = "llmfit"
+repository = "https://github.com/AlexsJones/llmfit"
+description = "Checks your hardware and lists which local LLMs and quantisations will run on it."
+category = "development"
+keywords = ["llm", "ai", "gpu", "vram", "ollama", "models"]
+
+[packages]
+winget = "AlexsJones.llmfit"
+scoop = "llmfit"
+homebrew = "llmfit"
+pacman = "llmfit"
+cargo = "llmfit"

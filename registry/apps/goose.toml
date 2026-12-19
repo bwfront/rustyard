@@ -1,0 +1,11 @@
+name = "goose"
+repository = "https://github.com/aaif-goose/goose"
+category = "development"
+binaries = ["goose"]
+
+[packages]
+homebrew = "block-goose-cli"
+
+[install.macos]
+type = "tar.gz"
+asset_pattern = "goose-*-apple-darwin.tar.gz"

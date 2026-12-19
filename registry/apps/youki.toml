@@ -1,0 +1,12 @@
+name = "youki"
+repository = "https://github.com/youki-dev/youki"
+description = "An OCI container runtime for Linux, used underneath Docker, Podman or containerd."
+category = "system"
+binaries = ["youki"]
+
+[packages]
+cargo = "youki"
+
+[install.linux]
+type = "tar.gz"
+asset_pattern = "youki-*-gnu.tar.gz"

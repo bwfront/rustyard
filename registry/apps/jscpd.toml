@@ -1,0 +1,9 @@
+name = "jscpd"
+repository = "https://github.com/kucherenko/jscpd"
+description = "Finds copy-pasted code in source files, in over 220 languages."
+category = "development"
+keywords = ["duplicate", "duplication", "copy-paste", "clone detection"]
+
+[packages]
+homebrew = "jscpd"
+cargo = "jscpd"

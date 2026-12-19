@@ -1,0 +1,21 @@
+name = "Spacedrive"
+repository = "https://github.com/spacedriveapp/spacedrive"
+category = "productivity"
+gui = true
+
+[packages]
+homebrew-cask = "spacedrive"
+
+[install.windows]
+type = "msi"
+asset_pattern = "Spacedrive-windows-*.msi"
+arches = ["x86_64"]
+
+[install.macos]
+type = "dmg"
+asset_pattern = "Spacedrive-darwin-*.dmg"
+
+[install.linux]
+type = "deb"
+asset_pattern = "Spacedrive-linux-*.deb"
+arches = ["x86_64"]

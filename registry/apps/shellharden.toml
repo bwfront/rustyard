@@ -1,0 +1,10 @@
+name = "Shellharden"
+repository = "https://github.com/anordal/shellharden"
+description = "Highlights and fixes unsafe quoting in bash scripts."
+category = "development"
+binaries = ["shellharden"]
+
+[packages]
+homebrew = "shellharden"
+pacman = "shellharden"
+cargo = "shellharden"

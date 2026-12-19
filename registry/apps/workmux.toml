@@ -1,0 +1,9 @@
+name = "workmux"
+repository = "https://github.com/raine/workmux"
+category = "development"
+binaries = ["workmux"]
+keywords = ["worktree", "agents", "parallel"]
+
+[packages]
+homebrew = "workmux"
+cargo = "workmux"

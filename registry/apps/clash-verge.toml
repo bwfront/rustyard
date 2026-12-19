@@ -1,0 +1,18 @@
+name = "Clash Verge Rev"
+repository = "https://github.com/clash-verge-rev/clash-verge-rev"
+description = "A desktop client for the Clash Meta (mihomo) proxy core, with profiles, rules and a system proxy switch."
+category = "system"
+gui = true
+keywords = ["proxy", "mihomo", "clash"]
+
+[packages]
+homebrew-cask = "clash-verge-rev"
+winget = "ClashVergeRev.ClashVergeRev"
+
+[install.windows]
+type = "exe"
+asset_pattern = "Clash.Verge_*64-setup.exe"
+
+[install.linux]
+type = "deb"
+asset_pattern = "Clash.Verge_*.deb"

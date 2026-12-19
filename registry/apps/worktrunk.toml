@@ -1,0 +1,11 @@
+name = "Worktrunk"
+repository = "https://github.com/max-sixty/worktrunk"
+category = "development"
+binaries = ["wt", "git-wt"]
+
+[packages]
+homebrew = "worktrunk"
+winget = "max-sixty.worktrunk"
+scoop = "worktrunk"
+pacman = "worktrunk"
+cargo = "worktrunk"

@@ -1,0 +1,13 @@
+name = "Kaku"
+repository = "https://github.com/tw93/Kaku"
+description = "A terminal emulator for macOS, built on WezTerm."
+alternatives_to = [{ name = "terminal", relation = "direct" }]
+category = "terminal"
+gui = true
+
+[packages]
+homebrew-cask = "kaku"
+
+[install.macos]
+type = "dmg"
+asset_pattern = "Kaku.dmg"

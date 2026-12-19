@@ -1,0 +1,10 @@
+name = "herdr"
+repository = "https://github.com/herdrdev/herdr"
+description = "A terminal multiplexer for coding agents that keeps their sessions running in the background and shows which ones are working, blocked or idle."
+category = "terminal"
+binaries = ["herdr"]
+
+[packages]
+homebrew = "herdr"
+winget = "Herdr.Herdr"
+scoop = "herdr"

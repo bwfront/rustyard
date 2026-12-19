@@ -1,0 +1,8 @@
+name = "cargo-crev"
+repository = "https://github.com/crev-dev/cargo-crev"
+category = "development"
+
+[packages]
+homebrew = "cargo-crev"
+pacman = "cargo-crev"
+cargo = "cargo-crev"

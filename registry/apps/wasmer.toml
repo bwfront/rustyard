@@ -1,0 +1,10 @@
+name = "Wasmer"
+repository = "https://github.com/wasmerio/wasmer"
+description = "A WebAssembly runtime that runs WASI and Emscripten programs from the command line."
+category = "development"
+binaries = ["wasmer"]
+
+[packages]
+winget = "Wasmer.Wasmer"
+homebrew = "wasmer"
+pacman = "wasmer"

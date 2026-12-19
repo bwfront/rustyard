@@ -1,0 +1,8 @@
+name = "dotenv-linter"
+repository = "https://github.com/dotenv-linter/dotenv-linter"
+description = "Linter and fixer for .env files."
+category = "development"
+
+[packages]
+homebrew = "dotenv-linter"
+cargo = "dotenv-linter"

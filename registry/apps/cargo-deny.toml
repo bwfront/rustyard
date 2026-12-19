@@ -1,0 +1,9 @@
+name = "cargo-deny"
+repository = "https://github.com/EmbarkStudios/cargo-deny"
+description = "Cargo plugin that checks a project's dependencies for licenses, security advisories, banned crates and duplicate versions."
+category = "development"
+
+[packages]
+homebrew = "cargo-deny"
+pacman = "cargo-deny"
+cargo = "cargo-deny"

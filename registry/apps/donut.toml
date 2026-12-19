@@ -1,0 +1,8 @@
+name = "Donut Browser"
+repository = "https://github.com/donutbrowser/donutbrowser"
+description = "An anti-detect browser that keeps each account in its own profile with a separate fingerprint, cookies and proxy."
+category = "productivity"
+gui = true
+
+[packages]
+homebrew-cask = "donut"

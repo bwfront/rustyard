@@ -1,0 +1,9 @@
+name = "rmpc"
+repository = "https://github.com/mierak/rmpc"
+category = "productivity"
+binaries = ["rmpc"]
+
+[packages]
+homebrew = "rmpc"
+pacman = "rmpc"
+cargo = "rmpc"
