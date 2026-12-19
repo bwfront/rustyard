@@ -481,6 +481,13 @@ commands = ["typora"]
 apps = ["Typora"]
 
 [[incumbent]]
+id = "obs-studio"
+name = "OBS Studio"
+aliases = ["OBS"]
+commands = ["obs"]
+apps = ["OBS Studio", "OBS"]
+
+[[incumbent]]
 id = "obsidian"
 name = "Obsidian"
 commands = ["obsidian"]

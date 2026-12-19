@@ -1,0 +1,6 @@
+name = "OBS-Studio-Rust"
+repository = "https://github.com/obs-rust/obs-studio"
+description = "OBS Studio, partly rewritten in Rust, for recording and live streaming. Keeps your scenes, profiles and plug-ins."
+category = "productivity"
+alternatives_to = [{ name = "obs-studio", relation = "direct", notes = "An independent fork, not made or supported by the OBS Project. Still a hybrid of Rust and OBS's C and C++ code. Keep upstream OBS if you rely on its support or release schedule." }]
+gui = true
