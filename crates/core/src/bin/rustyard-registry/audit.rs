@@ -184,8 +184,7 @@ pub fn verdict(mut apps: Vec<AppReview>, parts: Vec<Part>, auto: bool) -> Option
     let comment = format!(
         "{MARKER}\n{recheck}## New app check\n\n{head}\n\n{body}{badges}---\n\
          Each new app is checked before it is listed: how its files were built, what its source does, \
-         what it does when it runs, who publishes it and, for a new project, VirusTotal's verdict and \
-         three days for a bad release to be noticed. \
+         what it does when it runs, who publishes it and, for a new project, VirusTotal's verdict. \
          [Contributing guide](https://github.com/rustyardorg/rustyard/blob/main/CONTRIBUTING.md#how-a-new-app-is-checked)\n"
     );
     Some(Verdict {
@@ -240,25 +239,6 @@ pub fn plain(s: &str) -> String {
         }
     }
     out
-}
-
-/// Seconds since the Unix epoch for GitHub's `2026-12-17T08:30:00Z`.
-pub fn secs(rfc3339: &str) -> Option<u64> {
-    let b = rfc3339.as_bytes();
-    if b.len() < 20 || b[4] != b'-' || b[7] != b'-' || b[10] != b'T' {
-        return None;
-    }
-    let num = |r: std::ops::Range<usize>| rfc3339.get(r)?.parse::<i64>().ok();
-    let (y, m, d) = (num(0..4)?, num(5..7)?, num(8..10)?);
-    let (h, min, s) = (num(11..13)?, num(14..16)?, num(17..19)?);
-    // Days-from-civil (Howard Hinnant's algorithm).
-    let y = if m <= 2 { y - 1 } else { y };
-    let era = y.div_euclid(400);
-    let yoe = y - era * 400;
-    let doy = (153 * (if m > 2 { m - 3 } else { m + 9 }) + 2) / 5 + d - 1;
-    let doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;
-    let days = era * 146_097 + doe - 719_468;
-    u64::try_from(days * 86_400 + h * 3600 + min * 60 + s).ok()
 }
 
 /// What the sandbox saw a program do, from `strace -f` logs. Returns the
@@ -479,7 +459,7 @@ mod tests {
         let mut waiting = app("a", &[Outcome::Pass]);
         waiting.checks.push(Check {
             until: Some("2026-12-22T10:00:00Z".into()),
-            ..Check::new("Release age", Outcome::Wait, "1 day old")
+            ..Check::new("VirusTotal", Outcome::Wait, "Still analysing.")
         });
         let mut parts = passed("a");
         parts.extend(passed("b"));
@@ -507,14 +487,6 @@ mod tests {
     fn text_from_outside_cannot_break_the_markdown() {
         assert_eq!(plain("a`b|c<d>\ne"), "a'b/c‹d› e");
         assert_eq!(plain("[x](y) @me"), "(x)(y) @\u{2060}me");
-    }
-
-    #[test]
-    fn timestamps_round_trip() {
-        for t in ["1970-01-01T00:00:00Z", "2024-02-29T23:59:59Z", "2026-12-19T08:30:00Z"] {
-            assert_eq!(rustyard_core::policy::rfc3339(secs(t).unwrap()), t);
-        }
-        assert_eq!(secs("yesterday"), None);
     }
 
     const HOME: &str = "/home/sandbox";

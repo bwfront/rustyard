@@ -5,7 +5,7 @@
 //! adds the source review and the sandbox run (see `audit`) and posts the
 //! result as a comment, so contributors never upload anything themselves.
 
-use super::audit::{self, AppReview, Check, FileRef, Outcome, Target, plain};
+use super::audit::{AppReview, Check, FileRef, Outcome, Target, plain};
 use super::{enrich, linux_file, offered_files};
 use rustyard_core::github;
 use rustyard_core::manifest::{Manifest, Source};
@@ -164,13 +164,11 @@ impl Lookups for GitHub {
 /// A publisher's account younger than this needs a maintainer's look.
 const ACCOUNT_DAYS: u64 = 90;
 /// A new project's release must be this old, so a bad one has time to be noticed.
-const RELEASE_HOURS: u64 = 72;
 /// When VirusTotal is still analysing a file, look again after this long.
 const VT_RETRY_SECS: u64 = 3600;
 
 pub const PROVENANCE: &str = "Provenance";
 pub const PUBLISHER: &str = "Publisher";
-pub const RELEASE_AGE: &str = "Release age";
 pub const VIRUSTOTAL: &str = "VirusTotal";
 
 /// Whether each file was built from the repository's source: GitHub attests
@@ -289,30 +287,6 @@ pub fn publisher(owner: &str, now: u64, gh: &mut dyn Lookups) -> Check {
             PUBLISHER,
             Outcome::Human,
             format!("{about}: the account is younger than {ACCOUNT_DAYS} days."),
-        )
-    }
-}
-
-/// A new project's release waits until it is [`RELEASE_HOURS`] old.
-pub fn release_age(released_at: Option<&str>, now: u64) -> Check {
-    let Some(at) = released_at.and_then(audit::secs) else {
-        return Check::new(RELEASE_AGE, Outcome::Human, "When the release came out is unknown.");
-    };
-    let ready = at + RELEASE_HOURS * 3600;
-    let age = match now.saturating_sub(at) / 86_400 {
-        0 => "less than a day".to_string(),
-        1 => "1 day".to_string(),
-        n => format!("{n} days"),
-    };
-    if now >= ready {
-        return Check::new(RELEASE_AGE, Outcome::Pass, format!("Released {age} ago."));
-    }
-    Check {
-        until: Some(rfc3339(ready)),
-        ..Check::new(
-            RELEASE_AGE,
-            Outcome::Wait,
-            format!("Released {age} ago; a new project's release waits {RELEASE_HOURS} hours."),
         )
     }
 }
@@ -446,9 +420,6 @@ pub fn review_one(
     let mut notes = String::new();
     if app.new_project() {
         checks.push(publisher(owner, now, gh));
-        if !files.is_empty() {
-            checks.push(release_age(app.meta.released_at.as_deref(), now));
-        }
         let (check, table) = virustotal_check(&files, vt, now);
         checks.push(check);
         notes = table;
@@ -742,11 +713,12 @@ mod tests {
         assert!(provenance(&[], "a", "tool", None, &mut gh).outcome == Outcome::Pass);
     }
 
-    const NOW: &str = "2026-12-19T12:00:00Z";
+    /// 2026-12-19T12:00:00Z.
+    const NOW: u64 = 1_797_681_600;
 
     #[test]
     fn a_young_account_needs_a_maintainer() {
-        let now = audit::secs(NOW).unwrap();
+        let now = NOW;
         let mut gh = FakeGitHub {
             account_created: Some("2019-03-01T00:00:00Z"),
             ..FakeGitHub::default()
@@ -757,18 +729,5 @@ mod tests {
         gh.account_created = Some("2026-12-01T00:00:00Z");
         assert_eq!(publisher("a", now, &mut gh).outcome, Outcome::Human);
         assert_eq!(publisher("a", now, &mut FakeGitHub::default()).outcome, Outcome::Human);
-    }
-
-    #[test]
-    fn a_fresh_release_waits_three_days() {
-        let now = audit::secs(NOW).unwrap();
-        let c = release_age(Some("2026-12-18T12:00:00Z"), now);
-        assert_eq!(
-            (c.outcome, c.until.as_deref()),
-            (Outcome::Wait, Some("2026-12-21T12:00:00Z"))
-        );
-        let c = release_age(Some("2026-12-10T12:00:00Z"), now);
-        assert_eq!((c.outcome, c.detail.as_str()), (Outcome::Pass, "Released 9 days ago."));
-        assert_eq!(release_age(None, now).outcome, Outcome::Human);
     }
 }

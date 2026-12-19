@@ -51,7 +51,6 @@ GITHUB_TOKEN=... cargo run -p rustyard-core --bin rustyard-registry -- check reg
 A repository is **established** when it has 1,000+ stars, or 100+ stars and is at least 6 months old. Every other app is a **New project**:
 
 - CI scans its files on VirusTotal when it is submitted, so you don't have to. We don't list a file Microsoft Defender flags, even as a likely false positive, until it is cleared or signed. Later releases are not scanned.
-- Its release must be three days old before it merges, so a bad release has time to be noticed. The check waits and runs again on its own.
 - Rustyard labels it New project. Before installing, it shows people its stars, age, publisher, when the release came out if that was this week, and a link to the file on VirusTotal.
 - The label goes away once the repository is established.
 
@@ -65,7 +64,6 @@ A pull request that adds an app, or points one at another repository, gets these
 | --- | --- | --- |
 | Provenance | Where each release file came from | GitHub attests the build, or GitHub Actions uploaded the file from a tag on the default branch |
 | Publisher | The account that owns the repository (new projects) | The account is at least 90 days old |
-| Release age | When the release came out (new projects) | It is at least three days old |
 | VirusTotal | Each file (new projects) | No engine flags it |
 | Dependencies | `cargo-deny` on the source at the release tag | No known vulnerability or yanked crate, and every crate is from crates.io |
 | Source review | Once the checks above pass, Claude reads the source at the release tag: build scripts, macros, install scripts, release workflows and code that uses the network, other programs or files | Nothing needs a maintainer |
