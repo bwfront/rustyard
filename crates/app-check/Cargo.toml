@@ -1,0 +1,15 @@
+[package]
+name = "rustyard-app-check"
+description = "The New app check's source review: cargo-deny and Claude read a submitted app's source"
+version = "0.0.0"
+edition.workspace = true
+license.workspace = true
+rust-version = "1.94.1"
+publish = false
+
+[dependencies]
+anthropic = { version = "0.3.0", features = ["schemars"] }
+schemars = "1.2.3"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+tokio = { version = "1.54.2", features = ["macros", "rt-multi-thread"] }

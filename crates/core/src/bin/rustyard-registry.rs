@@ -53,6 +53,8 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
 use std::process::ExitCode;
 
+#[path = "rustyard-registry/audit.rs"]
+mod audit;
 #[path = "rustyard-registry/review.rs"]
 mod review;
 
@@ -75,9 +77,13 @@ fn main() -> ExitCode {
         },
         ["check", dir, ids @ ..] => check(Path::new(dir), ids),
         ["review", dir, out, files @ ..] => review_files(Path::new(dir), Path::new(out), files),
+        ["sandbox", review, runs, out] => sandbox_report(Path::new(review), Path::new(runs), Path::new(out)),
+        ["verdict", review, parts, out, rest @ ..] if rest.len() <= 1 && rest.iter().all(|a| *a == "--auto") => {
+            verdict(Path::new(review), Path::new(parts), Path::new(out), !rest.is_empty())
+        }
         ["partials", base, dir, ids @ ..] => partials(Path::new(base), Path::new(dir), ids, &rfc3339(now_secs())[..10]),
         _ => Err(vec![
-            "usage: rustyard-registry validate <dir> | build <dir> <out.json> [previous.json] [--full] [--sample N] [--compat compat.json] | check <dir> [<id>...] | review <dir> <out.md> <manifest.toml>... | partials <base-dir> <dir> [<id>...]"
+            "usage: rustyard-registry validate <dir> | build <dir> <out.json> [previous.json] [--full] [--sample N] [--compat compat.json] | check <dir> [<id>...] | review <dir> <out.json> <manifest.toml>... | sandbox <review.json> <runs-dir> <out.json> | verdict <review.json> <parts-dir> <out.md> [--auto] | partials <base-dir> <dir> [<id>...]"
                 .into(),
         ]),
     };
@@ -666,7 +672,8 @@ fn review_files(dir: &Path, out: &Path, files: &[&str]) -> Result<(), Vec<String
         Err(_) => Policy::default(),
     };
     let mut vt = review::VirusTotal::from_env();
-    let sections: Vec<review::Section> = files
+    let now = now_secs();
+    let apps: Vec<audit::AppReview> = files
         .iter()
         .filter_map(|f| {
             review::review_one(
@@ -674,17 +681,139 @@ fn review_files(dir: &Path, out: &Path, files: &[&str]) -> Result<(), Vec<String
                 Path::new(f),
                 &policy,
                 vt.as_mut().map(|v| v as &mut dyn review::Scanner),
+                &mut review::GitHub,
+                now,
             )
         })
         .collect();
-    let text = review::comment(&sections).unwrap_or_default();
-    std::fs::write(out, &text).map_err(|e| vec![format!("{}: {e}", out.display())])?;
-    print!("{text}");
-    if sections.iter().all(|s| s.ok) {
-        Ok(())
-    } else {
-        Err(vec!["a submitted app is not ready to merge".into()])
+    for a in &apps {
+        for c in &a.checks {
+            println!("{}: {}: {:?}: {}", a.id, c.name, c.outcome, c.detail);
+        }
     }
+    write_json(out, &apps)
+}
+
+/// The sandbox's check for each reviewed app, from the runs the workflow
+/// made: `<runs>/<app>/<n>/program` names what ran, and `trace/trace.<pid>`
+/// is what `strace -ff` saw.
+fn sandbox_report(review: &Path, runs: &Path, out: &Path) -> Result<(), Vec<String>> {
+    let apps: Vec<audit::AppReview> = read_json(review)?;
+    let mut parts = Vec::new();
+    for app in &apps {
+        let Some(target) = &app.target else { continue };
+        let check = |o, d: String| audit::Check::new(audit::SANDBOX, o, d);
+        let c = if target.linux.is_none() {
+            if target.downloads {
+                check(audit::Outcome::Human, "No Linux x86-64 build to run.".into())
+            } else {
+                check(
+                    audit::Outcome::Pass,
+                    "Nothing to run: it installs through package managers.".into(),
+                )
+            }
+        } else {
+            sandbox_check(&runs.join(&app.id))
+        };
+        println!("{}: {:?}: {}", app.id, c.outcome, c.detail);
+        parts.push(audit::Part {
+            app: app.id.clone(),
+            check: c,
+        });
+    }
+    write_json(out, &parts)
+}
+
+fn sandbox_check(dir: &Path) -> audit::Check {
+    use audit::Outcome;
+    const HOME: &str = "/home/sandbox";
+    let check = |o, d: String| audit::Check::new(audit::SANDBOX, o, d);
+    let mut started = Vec::new();
+    let mut findings: Vec<String> = Vec::new();
+    let runs = std::fs::read_dir(dir).map(|d| d.flatten().map(|e| e.path()).collect::<Vec<_>>());
+    for run in runs.unwrap_or_default() {
+        let Ok(program) = std::fs::read_to_string(run.join("program")) else {
+            continue;
+        };
+        let program = program.trim().to_string();
+        let mut traces = BTreeMap::new();
+        for f in std::fs::read_dir(run.join("trace")).into_iter().flatten().flatten() {
+            let name = f.file_name().to_string_lossy().to_string();
+            if let Some(pid) = name.strip_prefix("trace.").and_then(|p| p.parse::<u32>().ok()) {
+                traces.insert(pid, std::fs::read_to_string(f.path()).unwrap_or_default());
+            }
+        }
+        let trace = audit::program_trace(&traces, &program);
+        if audit::sandbox_started(&trace, &program) {
+            started.push(program.clone());
+        }
+        for f in audit::sandbox_findings(&trace, &program, HOME) {
+            if !findings.contains(&f) {
+                findings.push(f);
+            }
+        }
+    }
+    let name = |p: &str| audit::plain(p.rsplit('/').next().unwrap_or(p));
+    if !findings.is_empty() {
+        let shown: Vec<String> = findings.iter().take(8).map(|f| audit::plain(f)).collect();
+        return check(
+            Outcome::Human,
+            format!(
+                "With no network, `--help` and `--version` did more than print: {}.",
+                shown.join("; ")
+            ),
+        );
+    }
+    if started.is_empty() {
+        return check(Outcome::Human, "None of its programs started in the sandbox.".into());
+    }
+    started.sort();
+    started.dedup();
+    let names: Vec<String> = started.iter().map(|p| format!("'{}'", name(p))).collect();
+    check(
+        Outcome::Pass,
+        format!(
+            "Ran {} with `--help` and `--version`, with no network: it only printed.",
+            names.join(", ")
+        ),
+    )
+}
+
+/// Combine the review with the other jobs' parts (every `*.json` in
+/// `parts`) into the comment. Prints `outcome=` and `until=` lines for
+/// `$GITHUB_OUTPUT`.
+fn verdict(review: &Path, parts: &Path, out: &Path, auto: bool) -> Result<(), Vec<String>> {
+    let apps: Vec<audit::AppReview> = read_json(review)?;
+    let mut all = Vec::new();
+    for f in std::fs::read_dir(parts).into_iter().flatten().flatten() {
+        if f.path().extension().is_some_and(|e| e == "json") {
+            all.extend(read_json::<Vec<audit::Part>>(&f.path())?);
+        }
+    }
+    let Some(v) = audit::verdict(apps, all, auto) else {
+        println!("outcome=none");
+        return Ok(());
+    };
+    std::fs::write(out, &v.comment).map_err(|e| vec![format!("{}: {e}", out.display())])?;
+    let outcome = match v.outcome {
+        audit::Outcome::Pass => "pass",
+        audit::Outcome::Wait => "wait",
+        audit::Outcome::Human => "human",
+        audit::Outcome::Fail => "fail",
+    };
+    println!("outcome={outcome}");
+    println!("until={}", v.until.unwrap_or_default());
+    Ok(())
+}
+
+fn read_json<T: serde::de::DeserializeOwned>(path: &Path) -> Result<T, Vec<String>> {
+    let text = std::fs::read_to_string(path).map_err(|e| vec![format!("{}: {e}", path.display())])?;
+    serde_json::from_str(&text).map_err(|e| vec![format!("{}: {e}", path.display())])
+}
+
+fn write_json<T: serde::Serialize>(path: &Path, value: &T) -> Result<(), Vec<String>> {
+    let text = serde_json::to_string_pretty(value).map_err(|e| vec![e.to_string()])?;
+    std::fs::write(path, text).map_err(|e| vec![format!("{}: {e}", path.display())])
 }
 
 /// Leave out applications that are blocked as a whole.
@@ -1046,6 +1175,21 @@ fn offered_files(m: &Manifest, assets: &[assets::Asset]) -> Vec<assets::Asset> {
     offered
 }
 
+/// The release file Linux x86-64 installs: a plain build before a .deb or .rpm.
+fn linux_file(m: &Manifest, assets: &[assets::Asset]) -> Option<assets::Asset> {
+    let target = Platform::TARGETS
+        .into_iter()
+        .find(|p| p.os == Os::Linux && p.arch == rustyard_core::platform::Arch::X86_64)?;
+    [(false, false), (true, false), (false, true)]
+        .into_iter()
+        .find_map(
+            |(deb, rpm)| match assets::resolve(assets, target, release_filter(m, Os::Linux, deb, rpm)?) {
+                Resolution::Selected { asset, .. } => Some(asset.clone()),
+                _ => None,
+            },
+        )
+}
+
 /// Record which offered files of each new project GitHub has a build
 /// attestation for. A file the previous index (`before`) has an answer for
 /// keeps it, so only new files cost a request.
@@ -1370,6 +1514,7 @@ mod tests {
                 browser_download_url: format!("https://example.com/{tag}.tar.gz"),
                 size: 1,
                 digest: None,
+                uploader: None,
             }],
         }
     }

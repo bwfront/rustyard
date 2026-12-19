@@ -1,19 +1,20 @@
 //! `review`: for a pull request that adds an application, or points one at
-//! another repository, what it would install and, for a new project,
-//! VirusTotal's verdict on those files. The workflow posts the result as a
-//! comment, so contributors never upload anything themselves.
+//! another repository, what it would install and the checks that need
+//! GitHub or VirusTotal: where its files came from, who publishes it, how old
+//! the release is and, for a new project, VirusTotal's verdict. The workflow
+//! adds the source review and the sandbox run (see `audit`) and posts the
+//! result as a comment, so contributors never upload anything themselves.
 
-use super::{enrich, offered_files};
+use super::audit::{self, AppReview, Check, FileRef, Outcome, Target, plain};
+use super::{enrich, linux_file, offered_files};
+use rustyard_core::github;
 use rustyard_core::manifest::{Manifest, Source};
 use rustyard_core::net;
-use rustyard_core::policy::Policy;
+use rustyard_core::policy::{Policy, rfc3339};
 use rustyard_core::registry;
 use rustyard_core::virustotal::{self, Lookup, Scan};
 use std::path::Path;
 use std::time::{Duration, Instant};
-
-/// Marks the workflow's comment, so a later run edits it instead of adding one.
-pub const MARKER: &str = "<!-- rustyard-review -->";
 
 /// The free API allows 4 requests a minute.
 const PACE: Duration = Duration::from_secs(15);
@@ -131,20 +132,271 @@ pub fn files(m: &Manifest, assets: &[rustyard_core::assets::Asset]) -> Vec<File>
     out
 }
 
-/// One submitted manifest's part of the comment, and whether it may be merged.
-pub struct Section {
-    pub markdown: String,
-    pub ok: bool,
-    /// The id of an app this pull request adds, for its badge once merged.
-    pub added: Option<String>,
+/// GitHub, for where the files came from and who publishes them.
+pub trait Lookups {
+    fn attested(&mut self, owner: &str, repo: &str, sha256: &str) -> Result<bool, String>;
+    fn release(&mut self, owner: &str, repo: &str, tag: &str) -> Result<Option<github::Release>, String>;
+    /// The tag's commit is on the repository's default branch.
+    fn tag_on_default_branch(&mut self, owner: &str, repo: &str, tag: &str) -> Result<bool, String>;
+    fn account(&mut self, login: &str) -> Result<Option<github::Account>, String>;
 }
 
-pub fn review_one(dir: &Path, submitted: &Path, policy: &Policy, vt: Option<&mut dyn Scanner>) -> Option<Section> {
+pub struct GitHub;
+
+impl Lookups for GitHub {
+    fn attested(&mut self, owner: &str, repo: &str, sha256: &str) -> Result<bool, String> {
+        github::attested(owner, repo, sha256).map_err(|e| e.to_string())
+    }
+    fn release(&mut self, owner: &str, repo: &str, tag: &str) -> Result<Option<github::Release>, String> {
+        github::release_by_tag(owner, repo, tag).map_err(|e| e.to_string())
+    }
+    fn tag_on_default_branch(&mut self, owner: &str, repo: &str, tag: &str) -> Result<bool, String> {
+        let info = github::repo(owner, repo)
+            .map_err(|e| e.to_string())?
+            .ok_or("repository not found")?;
+        github::tag_on_branch(owner, repo, &info.default_branch, tag).map_err(|e| e.to_string())
+    }
+    fn account(&mut self, login: &str) -> Result<Option<github::Account>, String> {
+        github::account(login).map_err(|e| e.to_string())
+    }
+}
+
+/// A publisher's account younger than this needs a maintainer's look.
+const ACCOUNT_DAYS: u64 = 90;
+/// A new project's release must be this old, so a bad one has time to be noticed.
+const RELEASE_HOURS: u64 = 72;
+/// When VirusTotal is still analysing a file, look again after this long.
+const VT_RETRY_SECS: u64 = 3600;
+
+pub const PROVENANCE: &str = "Provenance";
+pub const PUBLISHER: &str = "Publisher";
+pub const RELEASE_AGE: &str = "Release age";
+pub const VIRUSTOTAL: &str = "VirusTotal";
+
+/// Whether each file was built from the repository's source: GitHub attests
+/// the build, or GitHub Actions uploaded it from a tag on the default branch.
+pub fn provenance(files: &[File], owner: &str, repo: &str, tag: Option<&str>, gh: &mut dyn Lookups) -> Check {
+    if files.is_empty() {
+        return Check::new(
+            PROVENANCE,
+            Outcome::Pass,
+            "Nothing to download: it installs through package managers.",
+        );
+    }
+    let prefix = format!("https://github.com/{owner}/{repo}/releases/download/").to_ascii_lowercase();
+    let mut release: Option<Result<Option<github::Release>, String>> = None;
+    let mut on_branch: Option<Result<bool, String>> = None;
+    let mut found: Vec<(Outcome, String, Vec<String>)> = Vec::new();
+    for f in files {
+        let (outcome, why) = if !f.url.to_ascii_lowercase().starts_with(&prefix) {
+            (
+                Outcome::Human,
+                "not a release file of the repository, so how it was built is unknown".to_string(),
+            )
+        } else {
+            match f.sha256.as_deref().map(|sha| gh.attested(owner, repo, sha)) {
+                Some(Ok(true)) => (
+                    Outcome::Pass,
+                    "GitHub attests that GitHub Actions built it in the repository".to_string(),
+                ),
+                Some(Err(e)) => (Outcome::Human, format!("attestation not looked up: {}", plain(&e))),
+                _ => match tag {
+                    None => (Outcome::Human, "no release tag to check".to_string()),
+                    Some(tag) => {
+                        let rel = release.get_or_insert_with(|| gh.release(owner, repo, tag));
+                        let uploader = match rel {
+                            Ok(r) => r
+                                .as_ref()
+                                .and_then(|r| r.assets.iter().find(|a| a.name == f.name))
+                                .and_then(|a| a.uploader.clone()),
+                            Err(_) => None,
+                        };
+                        match uploader {
+                            Some(u) if u.kind == "Bot" => {
+                                let who = match u.login.as_str() {
+                                    "github-actions[bot]" => "GitHub Actions".to_string(),
+                                    login => plain(login),
+                                };
+                                match on_branch.get_or_insert_with(|| gh.tag_on_default_branch(owner, repo, tag)) {
+                                    Ok(true) => (
+                                        Outcome::Pass,
+                                        format!(
+                                            "{who} uploaded it from {}, which is on the default branch",
+                                            plain(tag)
+                                        ),
+                                    ),
+                                    Ok(false) => (
+                                        Outcome::Human,
+                                        format!("{who} uploaded it, but {} is not on the default branch", plain(tag)),
+                                    ),
+                                    Err(e) => (Outcome::Human, format!("tag not checked: {}", plain(e))),
+                                }
+                            }
+                            Some(u) => (
+                                Outcome::Human,
+                                format!(
+                                    "uploaded by hand by {}, with no proof it was built from the source",
+                                    plain(&u.login)
+                                ),
+                            ),
+                            None => (Outcome::Human, "who uploaded it is unknown".to_string()),
+                        }
+                    }
+                },
+            }
+        };
+        match found.iter_mut().find(|(o, w, _)| *o == outcome && *w == why) {
+            Some((_, _, names)) => names.push(plain(&f.name)),
+            None => found.push((outcome, why, vec![plain(&f.name)])),
+        }
+    }
+    let outcome = found.iter().map(|(o, _, _)| *o).max().unwrap_or(Outcome::Pass);
+    let detail = if found.len() == 1 {
+        let (_, why, _) = &found[0];
+        format!("{}: {why}.", if files.len() == 1 { "Its file" } else { "Every file" })
+    } else {
+        found
+            .iter()
+            .map(|(_, why, names)| format!("{}: {why}.", names.join(", ")))
+            .collect::<Vec<_>>()
+            .join(" ")
+    };
+    Check::new(PROVENANCE, outcome, detail)
+}
+
+/// How long the account behind the repository has existed.
+pub fn publisher(owner: &str, now: u64, gh: &mut dyn Lookups) -> Check {
+    let account = match gh.account(owner) {
+        Ok(Some(a)) => a,
+        Ok(None) => return Check::new(PUBLISHER, Outcome::Human, "The account was not found."),
+        Err(e) => return Check::new(PUBLISHER, Outcome::Human, format!("Not looked up: {}", plain(&e))),
+    };
+    let since = account.created_at.as_deref().and_then(registry::month_year);
+    let repos = account
+        .public_repos
+        .map(|n| format!(", {n} public repositories"))
+        .unwrap_or_default();
+    let about = format!(
+        "{} since {}{repos}",
+        plain(&account.login),
+        since.as_deref().unwrap_or("an unknown date")
+    );
+    let cutoff = rfc3339(now.saturating_sub(ACCOUNT_DAYS * 86_400));
+    if account.created_at.as_deref().is_some_and(|c| c <= cutoff.as_str()) {
+        Check::new(PUBLISHER, Outcome::Pass, format!("{about}."))
+    } else {
+        Check::new(
+            PUBLISHER,
+            Outcome::Human,
+            format!("{about}: the account is younger than {ACCOUNT_DAYS} days."),
+        )
+    }
+}
+
+/// A new project's release waits until it is [`RELEASE_HOURS`] old.
+pub fn release_age(released_at: Option<&str>, now: u64) -> Check {
+    let Some(at) = released_at.and_then(audit::secs) else {
+        return Check::new(RELEASE_AGE, Outcome::Human, "When the release came out is unknown.");
+    };
+    let ready = at + RELEASE_HOURS * 3600;
+    let age = match now.saturating_sub(at) / 86_400 {
+        0 => "less than a day".to_string(),
+        1 => "1 day".to_string(),
+        n => format!("{n} days"),
+    };
+    if now >= ready {
+        return Check::new(RELEASE_AGE, Outcome::Pass, format!("Released {age} ago."));
+    }
+    Check {
+        until: Some(rfc3339(ready)),
+        ..Check::new(
+            RELEASE_AGE,
+            Outcome::Wait,
+            format!("Released {age} ago; a new project's release waits {RELEASE_HOURS} hours."),
+        )
+    }
+}
+
+/// VirusTotal's verdict on each file, and the table of reports for the comment.
+fn virustotal_check(files: &[File], vt: Option<&mut dyn Scanner>, now: u64) -> (Check, String) {
+    if files.is_empty() {
+        return (
+            Check::new(
+                VIRUSTOTAL,
+                Outcome::Pass,
+                "Nothing to scan: it installs only through package managers.",
+            ),
+            String::new(),
+        );
+    }
+    let Some(vt) = vt else {
+        return (
+            Check::new(
+                VIRUSTOTAL,
+                Outcome::Human,
+                "Not scanned: `VIRUSTOTAL_API_KEY` is not set.",
+            ),
+            String::new(),
+        );
+    };
+    let mut table = String::from("| File | VirusTotal |\n|---|---|\n");
+    let mut outcome = Outcome::Pass;
+    let mut flagged = 0;
+    for f in files {
+        let (sha, verdict) = scan_file(f, vt, POLLS);
+        let link = sha
+            .as_deref()
+            .map(|s| format!(" · [report]({})", virustotal::report_url(s)))
+            .unwrap_or_default();
+        let (o, result) = match &verdict {
+            Verdict::Done(s) if s.defender => (Outcome::Fail, "❌ Microsoft Defender flags it".to_string()),
+            Verdict::Done(s) if !s.clean() => (
+                Outcome::Fail,
+                format!("⚠️ {} of {} engines flag it", s.flagged, s.engines),
+            ),
+            Verdict::Done(s) => (
+                Outcome::Pass,
+                format!("✅ {} of {} engines flag it", s.flagged, s.engines),
+            ),
+            Verdict::Pending => (Outcome::Wait, "⏳ VirusTotal is still analysing it".into()),
+            Verdict::Failed(e) => (Outcome::Human, format!("👀 Not scanned: {}", plain(e))),
+        };
+        if o == Outcome::Fail {
+            flagged += 1;
+        }
+        outcome = outcome.max(o);
+        table.push_str(&format!("| `{}` | {result}{link} |\n", plain(&f.name)));
+    }
+    let n = files.len();
+    let detail = match outcome {
+        Outcome::Pass => format!("No engine flags any of its {n} files."),
+        Outcome::Fail => format!("{flagged} of {n} files are flagged: see the table below."),
+        Outcome::Wait => "Still analysing: see the table below.".to_string(),
+        Outcome::Human => "Some files were not scanned: see the table below.".to_string(),
+    };
+    let mut check = Check::new(VIRUSTOTAL, outcome, detail);
+    if outcome == Outcome::Wait {
+        check.until = Some(rfc3339(now + VT_RETRY_SECS));
+    }
+    (check, table)
+}
+
+pub fn review_one(
+    dir: &Path,
+    submitted: &Path,
+    policy: &Policy,
+    vt: Option<&mut dyn Scanner>,
+    gh: &mut dyn Lookups,
+    now: u64,
+) -> Option<AppReview> {
     let stem = submitted.file_stem()?.to_str()?;
-    let failed = |what: String| Section {
-        markdown: format!("### `{}`\n\n❌ {}\n", plain(stem), plain(&what)),
-        ok: false,
-        added: None,
+    let failed = |what: String| AppReview {
+        id: stem.to_string(),
+        added: false,
+        markdown: format!("### `{}`\n\n", plain(stem)),
+        checks: vec![Check::new("Manifest", Outcome::Fail, plain(&what))],
+        notes: String::new(),
+        target: None,
     };
     let manifest = match std::fs::read_to_string(submitted).map_err(|e| e.to_string()) {
         Ok(text) => match Manifest::parse(&text, stem) {
@@ -157,7 +409,7 @@ pub fn review_one(dir: &Path, submitted: &Path, policy: &Policy, vt: Option<&mut
         .ok()
         .and_then(|t| Manifest::parse(&t, stem).ok());
     let why = reason(&manifest, base.as_ref())?;
-    let added = base.is_none().then(|| manifest.id.clone());
+    let added = base.is_none();
     let title = format!("### `{}`\n\n", plain(&manifest.name));
     let resolved = match enrich(manifest, policy) {
         Ok(Some(r)) => r,
@@ -186,118 +438,50 @@ pub fn review_one(dir: &Path, submitted: &Path, policy: &Policy, vt: Option<&mut
         md.push('\n');
     }
     md.push_str("```\n\n</details>\n\n");
-    if !app.new_project() {
-        md.push_str("✅ Enough people use it to notice a bad release: no scan needed.\n");
-        return Some(Section {
-            markdown: md,
-            ok: true,
-            added,
-        });
-    }
+
     let files = files(&app.manifest, &app.meta.assets);
-    if files.is_empty() {
-        md.push_str("✅ Nothing to scan: it installs only through package managers.\n");
-        return Some(Section {
-            markdown: md,
-            ok: true,
-            added,
-        });
-    }
-    let Some(vt) = vt else {
-        md.push_str("❌ Not scanned: `VIRUSTOTAL_API_KEY` is not set.\n");
-        return Some(Section {
-            markdown: md,
-            ok: false,
-            added,
-        });
-    };
-    md.push_str("| File | VirusTotal |\n|---|---|\n");
-    let mut ok = true;
-    for f in &files {
-        let (sha, verdict) = scan_file(f, vt, POLLS);
-        let link = sha
-            .as_deref()
-            .map(|s| format!(" · [report]({})", virustotal::report_url(s)))
-            .unwrap_or_default();
-        let result = match &verdict {
-            Verdict::Done(s) if s.defender => "❌ Microsoft Defender flags it".to_string(),
-            Verdict::Done(s) if !s.clean() => format!("⚠️ {} of {} engines flag it", s.flagged, s.engines),
-            Verdict::Done(s) => format!("✅ {} of {} engines flag it", s.flagged, s.engines),
-            Verdict::Pending => "⏳ VirusTotal is still analysing it: re-run this check in a few minutes".into(),
-            Verdict::Failed(e) => format!("❌ Not scanned: {}", plain(e)),
-        };
-        ok &= matches!(&verdict, Verdict::Done(s) if s.clean());
-        md.push_str(&format!("| `{}` | {result}{link} |\n", plain(&f.name)));
-    }
-    Some(Section {
-        markdown: md,
-        ok,
-        added,
-    })
-}
-
-/// The whole comment for `sections`, or `None` when there is nothing to say.
-pub fn comment(sections: &[Section]) -> Option<String> {
-    if sections.is_empty() {
-        return None;
-    }
-    let verdict = if sections.iter().all(|s| s.ok) {
-        "✅ Ready for a maintainer's review."
-    } else {
-        "❌ Not ready to merge: see below. A maintainer will look at it with you."
-    };
-    let body: Vec<&str> = sections.iter().map(|s| s.markdown.as_str()).collect();
-    let badges = if sections.iter().all(|s| s.ok) {
-        badges(sections)
-    } else {
-        String::new()
-    };
-    Some(format!(
-        "{MARKER}\n## New app check\n\n{verdict}\n\n{}\n{badges}---\nA repository with 1,000+ stars, or 100+ stars and 6 months on GitHub, is established. \
-         Other apps are new projects: this check scans their files on [VirusTotal](https://www.virustotal.com), \
-         and Rustyard labels them before people install them. \
-         [Contributing guide](https://github.com/rustyardorg/rustyard/blob/main/CONTRIBUTING.md#new-projects)\n",
-        body.join("\n")
-    ))
-}
-
-/// After the merge each added app has a page on rustyard.store, and its
-/// makers can link to it from their README.
-fn badges(sections: &[Section]) -> String {
-    let ids: Vec<String> = sections.iter().filter_map(|s| s.added.as_deref()).map(plain).collect();
-    if ids.is_empty() {
-        return String::new();
-    }
-    let lines: String = ids
-        .iter()
-        .map(|id| {
-            format!("[![Listed on Rustyard](https://rustyard.store/badge.svg)](https://rustyard.store/apps/{id}/)\n")
-        })
-        .collect();
-    format!(
-        "### After the merge\n\nOnce the site updates, the app's page is on rustyard.store. \
-         If you make it, add this badge to its README so your users find it there:\n\n```markdown\n{lines}```\n\n"
-    )
-}
-
-/// Text from a manifest or GitHub, safe in a comment: no markup, links or
-/// mentions of its own.
-fn plain(s: &str) -> String {
-    let mut out = String::with_capacity(s.len());
-    for c in s.chars() {
-        match c {
-            '`' => out.push('\''),
-            '|' => out.push('/'),
-            '<' => out.push('‹'),
-            '>' => out.push('›'),
-            '[' => out.push('('),
-            ']' => out.push(')'),
-            '@' => out.push_str("@\u{2060}"),
-            c if c.is_control() => out.push(' '),
-            c => out.push(c),
+    let (owner, repo) = app.manifest.github()?;
+    let tag = app.meta.latest_version.as_deref();
+    let mut checks = vec![provenance(&files, owner, repo, tag, gh)];
+    let mut notes = String::new();
+    if app.new_project() {
+        checks.push(publisher(owner, now, gh));
+        if !files.is_empty() {
+            checks.push(release_age(app.meta.released_at.as_deref(), now));
         }
+        let (check, table) = virustotal_check(&files, vt, now);
+        checks.push(check);
+        notes = table;
+    } else {
+        checks.push(Check::new(
+            VIRUSTOTAL,
+            Outcome::Pass,
+            "Enough people use it to notice a bad release: no scan needed.",
+        ));
     }
-    out
+    let linux = linux_file(&app.manifest, &app.meta.assets).map(|a| FileRef {
+        sha256: a
+            .digest
+            .as_deref()
+            .and_then(virustotal::sha256_of)
+            .map(str::to_ascii_lowercase),
+        name: a.name,
+        url: a.url,
+    });
+    Some(AppReview {
+        id: app.manifest.id.clone(),
+        added,
+        markdown: md,
+        checks,
+        notes,
+        target: Some(Target {
+            owner: owner.to_string(),
+            repo: repo.to_string(),
+            tag: tag.map(str::to_string),
+            downloads: !files.is_empty(),
+            linux,
+        }),
+    })
 }
 
 /// VirusTotal's API, paced to its free limit.
@@ -444,45 +628,147 @@ mod tests {
         );
     }
 
-    #[test]
-    fn the_comment_says_whether_it_is_ready() {
-        assert_eq!(comment(&[]), None);
-        let ok = Section {
-            markdown: "a".into(),
-            ok: true,
-            added: None,
-        };
-        let bad = Section {
-            markdown: "b".into(),
-            ok: false,
-            added: None,
-        };
-        assert!(comment(std::slice::from_ref(&ok)).unwrap().contains("✅ Ready"));
-        let both = comment(&[ok, bad]).unwrap();
-        assert!(both.starts_with(MARKER) && both.contains("❌ Not ready"));
+    #[derive(Default)]
+    struct FakeGitHub {
+        attested: bool,
+        uploader: Option<(&'static str, &'static str)>,
+        on_default: bool,
+        account_created: Option<&'static str>,
+        releases: u32,
+        compares: u32,
+    }
+
+    impl Lookups for FakeGitHub {
+        fn attested(&mut self, _: &str, _: &str, _: &str) -> Result<bool, String> {
+            Ok(self.attested)
+        }
+        fn release(&mut self, _: &str, _: &str, tag: &str) -> Result<Option<github::Release>, String> {
+            self.releases += 1;
+            let uploader = self.uploader.map(|(login, kind)| github::Account {
+                login: login.into(),
+                kind: kind.into(),
+                created_at: None,
+                public_repos: None,
+            });
+            Ok(Some(github::Release {
+                tag_name: tag.into(),
+                published_at: None,
+                draft: false,
+                prerelease: false,
+                assets: ["tool.tar.gz", "tool.zip"]
+                    .into_iter()
+                    .map(|name| github::ReleaseAsset {
+                        name: name.into(),
+                        browser_download_url: String::new(),
+                        size: 1,
+                        digest: None,
+                        uploader: uploader.clone(),
+                    })
+                    .collect(),
+            }))
+        }
+        fn tag_on_default_branch(&mut self, _: &str, _: &str, _: &str) -> Result<bool, String> {
+            self.compares += 1;
+            Ok(self.on_default)
+        }
+        fn account(&mut self, login: &str) -> Result<Option<github::Account>, String> {
+            Ok(self.account_created.map(|c| github::Account {
+                login: login.into(),
+                kind: "User".into(),
+                created_at: Some(c.into()),
+                public_repos: Some(12),
+            }))
+        }
+    }
+
+    fn release_file(name: &str) -> File {
+        File {
+            name: name.into(),
+            url: format!("https://github.com/a/tool/releases/download/v1/{name}"),
+            sha256: Some(SHA.into()),
+        }
     }
 
     #[test]
-    fn a_ready_new_app_gets_its_badge_for_after_the_merge() {
-        let new = |ok| Section {
-            markdown: "a".into(),
-            ok,
-            added: Some("ripgrep".into()),
+    fn an_attested_file_passes_provenance() {
+        let mut gh = FakeGitHub {
+            attested: true,
+            ..FakeGitHub::default()
         };
-        let badge = "[![Listed on Rustyard](https://rustyard.store/badge.svg)](https://rustyard.store/apps/ripgrep/)";
-        assert!(comment(&[new(true)]).unwrap().contains(badge));
-        assert!(!comment(&[new(false)]).unwrap().contains(badge));
-        let moved = Section {
-            markdown: "a".into(),
-            ok: true,
-            added: None,
-        };
-        assert!(!comment(&[moved]).unwrap().contains("After the merge"));
+        let c = provenance(&[release_file("tool.tar.gz")], "a", "tool", Some("v1"), &mut gh);
+        assert_eq!(c.outcome, Outcome::Pass);
+        assert!(c.detail.contains("attests"), "{}", c.detail);
+        assert_eq!(gh.releases, 0);
     }
 
     #[test]
-    fn text_from_outside_cannot_break_the_markdown() {
-        assert_eq!(plain("a`b|c<d>\ne"), "a'b/c‹d› e");
-        assert_eq!(plain("[x](y) @me"), "(x)(y) @\u{2060}me");
+    fn files_uploaded_by_actions_from_the_default_branch_pass() {
+        let mut gh = FakeGitHub {
+            uploader: Some(("github-actions[bot]", "Bot")),
+            on_default: true,
+            ..FakeGitHub::default()
+        };
+        let files = [release_file("tool.tar.gz"), release_file("tool.zip")];
+        let c = provenance(&files, "a", "tool", Some("v1"), &mut gh);
+        assert_eq!(c.outcome, Outcome::Pass, "{}", c.detail);
+        assert!(
+            c.detail.starts_with("Every file: GitHub Actions uploaded it from v1"),
+            "{}",
+            c.detail
+        );
+        assert_eq!((gh.releases, gh.compares), (1, 1));
+        gh.on_default = false;
+        gh.compares = 0;
+        let c = provenance(&files, "a", "tool", Some("v1"), &mut gh);
+        assert_eq!(c.outcome, Outcome::Human);
+    }
+
+    #[test]
+    fn a_file_uploaded_by_hand_or_from_elsewhere_needs_a_maintainer() {
+        let mut gh = FakeGitHub {
+            uploader: Some(("someone", "User")),
+            ..FakeGitHub::default()
+        };
+        let c = provenance(&[release_file("tool.zip")], "a", "tool", Some("v1"), &mut gh);
+        assert_eq!(c.outcome, Outcome::Human);
+        assert!(c.detail.contains("by hand by someone"), "{}", c.detail);
+        let elsewhere = File {
+            name: "tool.zip".into(),
+            url: "https://example.com/tool.zip".into(),
+            sha256: None,
+        };
+        let c = provenance(&[elsewhere], "a", "tool", Some("v1"), &mut FakeGitHub::default());
+        assert_eq!(c.outcome, Outcome::Human);
+        assert!(provenance(&[], "a", "tool", None, &mut gh).outcome == Outcome::Pass);
+    }
+
+    const NOW: &str = "2026-12-19T12:00:00Z";
+
+    #[test]
+    fn a_young_account_needs_a_maintainer() {
+        let now = audit::secs(NOW).unwrap();
+        let mut gh = FakeGitHub {
+            account_created: Some("2019-03-01T00:00:00Z"),
+            ..FakeGitHub::default()
+        };
+        let c = publisher("a", now, &mut gh);
+        assert_eq!(c.outcome, Outcome::Pass);
+        assert_eq!(c.detail, "a since March 2019, 12 public repositories.");
+        gh.account_created = Some("2026-12-01T00:00:00Z");
+        assert_eq!(publisher("a", now, &mut gh).outcome, Outcome::Human);
+        assert_eq!(publisher("a", now, &mut FakeGitHub::default()).outcome, Outcome::Human);
+    }
+
+    #[test]
+    fn a_fresh_release_waits_three_days() {
+        let now = audit::secs(NOW).unwrap();
+        let c = release_age(Some("2026-12-18T12:00:00Z"), now);
+        assert_eq!(
+            (c.outcome, c.until.as_deref()),
+            (Outcome::Wait, Some("2026-12-21T12:00:00Z"))
+        );
+        let c = release_age(Some("2026-12-10T12:00:00Z"), now);
+        assert_eq!((c.outcome, c.detail.as_str()), (Outcome::Pass, "Released 9 days ago."));
+        assert_eq!(release_age(None, now).outcome, Outcome::Human);
     }
 }

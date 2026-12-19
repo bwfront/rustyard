@@ -1,0 +1,40 @@
+name: New app recheck
+
+# The New app check waits when a new project's release is under three days
+# old, or VirusTotal is still analysing a file, and writes in its comment
+# when to look again. This runs that check again once the time has come.
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  recheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: write
+      pull-requests: read
+    steps:
+      - name: Re-run checks that are due
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          now=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+          gh pr list -R "$GITHUB_REPOSITORY" --state open --limit 300 --json number,headRefOid,files \
+            --jq '.[] | select([.files[].path | startswith("registry/apps/")] | any) | [.number, .headRefOid] | @tsv' |
+          while IFS=$'\t' read -r pr sha; do
+            due=$(gh api "repos/$GITHUB_REPOSITORY/issues/$pr/comments" --paginate \
+              --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- rustyard-review -->"))) | .body' |
+              sed -n 's/^<!-- rustyard-review-recheck: \([0-9TZ:-]*\) -->$/\1/p' | tail -n1)
+            [ -n "$due" ] || continue
+            [[ $due > $now ]] && continue
+            run=$(gh run list -R "$GITHUB_REPOSITORY" --workflow review.yml --commit "$sha" --limit 1 \
+              --json databaseId,status --jq '.[0] | select(.status == "completed") | .databaseId')
+            if [ -n "$run" ]; then
+              gh run rerun "$run" -R "$GITHUB_REPOSITORY"
+              echo "Re-ran the check for #$pr (due $due)."
+            fi
+          done

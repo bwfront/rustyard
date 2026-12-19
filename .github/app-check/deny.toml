@@ -1,0 +1,13 @@
+# The New app check's dependency rules for a submitted app (not for
+# Rustyard's own code). An error here means a maintainer takes a look.
+
+[graph]
+all-features = true
+
+[advisories]
+yanked = "deny"
+unmaintained = "none"
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"

@@ -35,6 +35,21 @@ pub struct ReleaseAsset {
     pub size: u64,
     #[serde(default)]
     pub digest: Option<String>,
+    #[serde(default)]
+    pub uploader: Option<Account>,
+}
+
+/// A user, organisation or bot account.
+#[derive(Debug, Clone, Deserialize)]
+pub struct Account {
+    pub login: String,
+    /// `User`, `Organization` or `Bot`.
+    #[serde(rename = "type", default)]
+    pub kind: String,
+    #[serde(default)]
+    pub created_at: Option<String>,
+    #[serde(default)]
+    pub public_repos: Option<u64>,
 }
 
 impl Release {
@@ -198,6 +213,39 @@ fn stable_with_files(releases: Vec<Release>) -> Vec<Release> {
     releases
         .into_iter()
         .filter(|r| !r.draft && !r.prerelease && !r.assets.is_empty())
+        .collect()
+}
+
+pub fn release_by_tag(owner: &str, name: &str, tag: &str) -> Result<Option<Release>> {
+    api(&format!("/repos/{owner}/{name}/releases/tags/{}", path_segment(tag)))
+}
+
+pub fn account(login: &str) -> Result<Option<Account>> {
+    api(&format!("/users/{}", path_segment(login)))
+}
+
+#[derive(Deserialize)]
+struct Comparison {
+    status: String,
+}
+
+/// The commit `tag` points at is on `branch`: the branch has it, or is it.
+pub fn tag_on_branch(owner: &str, name: &str, branch: &str, tag: &str) -> Result<bool> {
+    let found: Option<Comparison> = api(&format!(
+        "/repos/{owner}/{name}/compare/{}...{}",
+        path_segment(branch),
+        path_segment(tag)
+    ))?;
+    Ok(found.is_some_and(|c| matches!(c.status.as_str(), "behind" | "identical")))
+}
+
+/// `s` as one segment of an API path.
+fn path_segment(s: &str) -> String {
+    s.bytes()
+        .map(|b| match b {
+            b'A'..=b'Z' | b'a'..=b'z' | b'0'..=b'9' | b'-' | b'.' | b'_' | b'~' => (b as char).to_string(),
+            _ => format!("%{b:02X}"),
+        })
         .collect()
 }
 
