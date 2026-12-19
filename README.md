@@ -13,9 +13,9 @@
 </p>
 
 <p align="center">
-  <a href="https://rustyard.store/get/"><img src="https://img.shields.io/badge/Download-FD5501?style=for-the-badge&logo=rust&logoColor=white" alt="Download Rustyard" height="32"></a>&nbsp;
-  <a href="https://rustyard.store"><img src="https://img.shields.io/badge/Browse_the_apps-1C1411?style=for-the-badge" alt="Browse the apps" height="32"></a>&nbsp;
-  <a href="CONTRIBUTING.md#add-an-app"><img src="https://img.shields.io/badge/Add_an_app-1C1411?style=for-the-badge" alt="Add an app" height="32"></a>
+  <a href="https://rustyard.store/get/"><img src="docs/readme/button-download.svg" alt="Download Rustyard"></a>&nbsp;
+  <a href="https://rustyard.store"><img src="docs/readme/button-browse.svg" alt="Browse the apps"></a>&nbsp;
+  <a href="CONTRIBUTING.md#add-an-app"><img src="docs/readme/button-add.svg" alt="Add an app"></a>
 </p>
 
 <p align="center">
@@ -49,20 +49,24 @@
 
 <p align="center"><a href="https://rustyard.store/alternatives/">See every program with a Rust alternative →</a></p>
 
+<p align="center"><img src="docs/readme/banner-why.svg" width="100%" alt=""></p>
+
 ## Why Rustyard
 
 <table>
   <tr>
-    <td width="33%" valign="top"><b>Search by what you use</b><br>Type <code>vscode</code>, <code>grep</code> or <code>postman</code>. Each match says whether it is a direct or partial replacement, and what it can't do yet.</td>
-    <td width="33%" valign="top"><b>Verified installs</b><br>Every download is checked against a checksum, installed into your user account and removed cleanly. Each release is test-installed on Windows, macOS and Linux.</td>
-    <td width="33%" valign="top"><b>Oxidize your computer</b><br>Finds programs you already have that a Rust app can replace, and can make <code>ls</code> open eza.</td>
+    <td width="33%" valign="top"><img src="docs/readme/icon-search.svg" width="48" height="48" alt=""><br><b>Search by what you use</b><br>Type <code>vscode</code>, <code>grep</code> or <code>postman</code>. Each match says whether it is a direct or partial replacement, and what it can't do yet.</td>
+    <td width="33%" valign="top"><img src="docs/readme/icon-verified.svg" width="48" height="48" alt=""><br><b>Verified installs</b><br>Every download is checked against a checksum, installed into your user account and removed cleanly. Each release is test-installed on Windows, macOS and Linux.</td>
+    <td width="33%" valign="top"><img src="docs/readme/icon-oxidize.svg" width="48" height="48" alt=""><br><b>Oxidize your computer</b><br>Finds programs you already have that a Rust app can replace, and can make <code>ls</code> open eza.</td>
   </tr>
   <tr>
-    <td width="33%" valign="top"><b>One native program</b><br>No Electron, no browser engine. The GUI draws with the GPU, and the CLI does everything the app does.</td>
-    <td width="33%" valign="top"><b>Private by default</b><br>No account, no telemetry, no background service. Works offline.</td>
-    <td width="33%" valign="top"><b>Open to agents</b><br>Local and remote <a href="docs/MCP.md">MCP servers</a>, a <a href="docs/API.md">REST API</a> and the whole registry as JSON.</td>
+    <td width="33%" valign="top"><img src="docs/readme/icon-native.svg" width="48" height="48" alt=""><br><b>One native program</b><br>No Electron, no browser engine. The GUI draws with the GPU, and the CLI does everything the app does.</td>
+    <td width="33%" valign="top"><img src="docs/readme/icon-private.svg" width="48" height="48" alt=""><br><b>Private by default</b><br>No account, no telemetry, no background service. Works offline.</td>
+    <td width="33%" valign="top"><img src="docs/readme/icon-agents.svg" width="48" height="48" alt=""><br><b>Open to agents</b><br>Local and remote <a href="docs/MCP.md">MCP servers</a>, a <a href="docs/API.md">REST API</a> and the whole registry as JSON.</td>
   </tr>
 </table>
+
+<p align="center"><img src="docs/readme/banner-install.svg" width="100%" alt=""></p>
 
 ## Install
 
@@ -80,6 +84,8 @@
 
 Every download, Windows and NixOS notes, updates and a prompt that lets an AI assistant install it: [Install and update](docs/INSTALL.md).
 
+<p align="center"><img src="docs/readme/banner-usage.svg" width="100%" alt=""></p>
+
 ## Usage
 
 Run `rustyard` to open the app. Everything it does also works in a terminal, and the [command-line edition](docs/HOW-IT-WORKS.md#command-line) has only the terminal part:
@@ -94,6 +100,8 @@ rustyard uninstall zed
 ```
 
 `rustyard --help` lists every command.
+
+<p align="center"><img src="docs/readme/banner-build.svg" width="100%" alt=""></p>
 
 ## Build on Rustyard
 
@@ -122,6 +130,8 @@ If your app is in the registry, add the badge to its README. It links to the app
 
 `<id>` is the manifest's file name in [`registry/apps`](registry/apps). Each app's page on rustyard.store shows the line with its id filled in.
 
+<p align="center"><img src="docs/readme/banner-docs.svg" width="100%" alt=""></p>
+
 ## Documentation
 
 <table>
@@ -136,6 +146,8 @@ If your app is in the registry, add the badge to its README. It links to the app
     <td valign="top" width="33%"><b>Project</b><br><a href=".github/SECURITY.md">Security policy</a><br><a href=".github/CODE_OF_CONDUCT.md">Code of conduct</a><br><a href="LICENSE">License</a></td>
   </tr>
 </table>
+
+<p align="center"><img src="docs/readme/banner-contributing.svg" width="100%" alt=""></p>
 
 ## Contributing
 
@@ -152,6 +164,8 @@ If Rustyard is useful to you, a ⭐ on GitHub helps other people find it.
 MIT. See [LICENSE](LICENSE).
 
 The Rust logo in `crates/rustyard/assets/` is © the Rust Foundation, from [rust-lang/rust-artwork](https://github.com/rust-lang/rust-artwork), under [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/). Rustyard converts it and fills it with its orange accent to show it as the "R" of "Rust". Rustyard is an independent project, not affiliated with or endorsed by the Rust Foundation. See the [Rust trademark policy](https://rustfoundation.org/policy/rust-trademark-policy/).
+
+<p align="center"><img src="docs/readme/banner-stars.svg" width="100%" alt=""></p>
 
 ## Star history
 
