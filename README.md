@@ -203,8 +203,12 @@ If your app is in the registry, add the badge to its README. It links to the app
 
 <p align="center">Thank you to everyone who has added an app, fixed a bug or improved Rustyard.</p>
 
-<p align="center"><a href="https://github.com/rustyardorg/rustyard/graphs/contributors">
-  <img alt="Rustyard's contributors" src="https://contrib.rocks/image?repo=rustyardorg/rustyard" />
+<p align="center"><a href="https://rustyard.store/about/#thanks">
+ <picture>
+   <source media="(prefers-color-scheme: dark)" srcset="https://rustyard.store/contributors-dark.svg" />
+   <source media="(prefers-color-scheme: light)" srcset="https://rustyard.store/contributors-light.svg" />
+   <img alt="Rustyard's contributors" src="https://rustyard.store/contributors-light.svg" width="720" />
+ </picture>
 </a></p>
 
 <br>

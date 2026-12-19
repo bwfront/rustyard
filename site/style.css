@@ -596,6 +596,11 @@ html:has(.jump) { scroll-padding-top: 68px; }
 .people li { padding: 20px; border: 1px solid var(--edge); border-radius: 18px; background: var(--card); }
 .people h2 { margin: 0 0 6px; font-size: 19px; }
 .people p { margin: 0; color: var(--body); font-size: 14px; }
+.thanks { list-style: none; padding: 0; margin: 18px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr)); gap: 10px; }
+.thanks a { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border: 1px solid var(--edge); border-radius: 14px; background: var(--card); color: var(--head); font-weight: 600; }
+.thanks a:hover { border-color: var(--edge-hover); }
+.thanks span:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.avatar { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--edge); background: var(--surface); color: var(--body); font-size: 16px; }
 
 /* Not found */
 .missing { padding: 72px 0 24px; text-align: center; }

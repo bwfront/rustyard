@@ -3344,6 +3344,7 @@ dependencies = [
 name = "rustyard-core"
 version = "0.30.4"
 dependencies = [
+ "base64",
  "dirs",
  "flate2",
  "image",
@@ -5190,6 +5191,7 @@ version = "0.0.0"
 dependencies = [
  "flate2",
  "hex",
+ "rustyard-core",
  "sha2",
  "tar",
 ]

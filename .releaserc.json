@@ -15,6 +15,7 @@
     [
       "@semantic-release/exec",
       {
+        "generateNotesCmd": "cargo xtask release-thanks ${lastRelease.gitHead ? lastRelease.gitHead + '..' : ''}${nextRelease.gitHead}",
         "prepareCmd": "cargo xtask set-version ${nextRelease.version}",
         "successCmd": "echo \"version=${nextRelease.version}\" >> \"$GITHUB_OUTPUT\""
       }

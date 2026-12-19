@@ -28,7 +28,7 @@ required-features = ["site"]
 default = ["net"]
 # Off for the Cloudflare Worker (WebAssembly).
 net = ["dep:reqwest"]
-site = ["dep:image"]
+site = ["dep:image", "dep:base64"]
 
 [dependencies]
 serde = { version = "1", features = ["derive"] }
@@ -43,6 +43,7 @@ tar = { version = "0.4", default-features = false }
 lzma-rust2 = { version = "0", default-features = false, features = ["std", "xz", "optimization"] }
 # Same version and codecs as the GUI's, so a workspace build compiles it once.
 image = { version = "0.25", optional = true, default-features = false, features = ["png", "jpeg"] }
+base64 = { version = "0.23", optional = true }
 
 [build-dependencies]
 flate2 = { version = "1", default-features = false, features = ["zlib-rs"] }
