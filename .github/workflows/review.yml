@@ -67,7 +67,7 @@ jobs:
           echo "apps=$count" >> "$GITHUB_OUTPUT"
           echo "only_new=$only_new" >> "$GITHUB_OUTPUT"
       # The source review is paid for. Someone without write access gets it
-      # for at most 10 runs a day, and everyone together for 60; past that,
+      # for at most 5 runs a day, and everyone together for 100; past that,
       # a maintainer re-runs the check, which these limits do not count.
       - name: Limit the Claude review
         id: limit
@@ -87,10 +87,10 @@ jobs:
                 runs="repos/$GITHUB_REPOSITORY/actions/workflows/review.yml/runs?per_page=1&created=%3E%3D$since"
                 mine=$(gh api "$runs&actor=$AUTHOR" --jq .total_count)
                 all=$(gh api "$runs" --jq .total_count)
-                if [ "$mine" -gt 10 ]; then
-                  limit="this account started more than 10 checks in the last day. A maintainer can re-run it."
-                elif [ "$all" -gt 60 ]; then
-                  limit="more than 60 checks ran in the last day. A maintainer can re-run it."
+                if [ "$mine" -gt 5 ]; then
+                  limit="this account started more than 5 checks in the last day. A maintainer can re-run it."
+                elif [ "$all" -gt 100 ]; then
+                  limit="more than 100 checks ran in the last day. A maintainer can re-run it."
                 fi
               fi
               ;;
