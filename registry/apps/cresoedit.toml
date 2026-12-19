@@ -1,0 +1,26 @@
+name = "CresoEdit"
+repository = "https://github.com/cresohq/cresoedit"
+description = "Native code editor that runs Claude Code, Codex and other agent CLIs side by side, with review and undo for each agent's changes."
+category = "development"
+binaries = ["cresoedit"]
+gui = true
+keywords = ["editor", "ide", "ai", "agents", "claude", "codex", "gpui"]
+alternatives_to = [
+  { name = "vscode", relation = "partial",
+    notes = "Native editor built around AI agent CLIs (Claude Code, Codex and others), with Git, a terminal and its own extension API. Missing: the VS Code extension marketplace, built-in language servers and a debugger, and a Windows build. Keep VS Code if you rely on its extensions or debugger.",
+    compared_on = "macos",
+    checked = "2026-12-19" },
+  { name = "cursor", relation = "partial",
+    notes = "Runs the agent CLIs you already use with your own subscriptions instead of a built-in model, and can turn GitHub issues into pull requests. Missing: Cursor's own models, AI tab completion and VS Code extensions, and a Windows build. Keep Cursor if you want completions as you type.",
+    compared_on = "macos",
+    checked = "2026-12-19" },
+]
+
+[install.macos]
+type = "zip"
+asset_pattern = "CresoEdit-macOS-arm64.zip"
+arches = ["aarch64"]
+
+[install.linux]
+type = "tar.gz"
+asset_pattern = "cresoedit-linux-*.tar.gz"

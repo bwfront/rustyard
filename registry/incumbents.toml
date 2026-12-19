@@ -12,6 +12,13 @@ commands = ["code"]
 apps = ["Visual Studio Code"]
 
 [[incumbent]]
+id = "cursor"
+name = "Cursor"
+aliases = ["Cursor AI", "Cursor editor"]
+commands = ["cursor"]
+apps = ["Cursor"]
+
+[[incumbent]]
 id = "vim"
 name = "Vim"
 aliases = ["neovim", "nvim", "vi"]
