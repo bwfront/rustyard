@@ -49,8 +49,6 @@
 
 <p align="center"><a href="https://rustyard.store/alternatives/">See every program with a Rust alternative →</a></p>
 
-<p align="center"><img src="docs/readme/banner-why.svg" width="100%" alt=""></p>
-
 ## Why Rustyard
 
 <table>
@@ -160,8 +158,6 @@ If your app is in the registry, add the badge to its README. It links to the app
   </tr>
 </table>
 
-<p align="center"><img src="docs/readme/banner-contributing.svg" width="100%" alt=""></p>
-
 ## Contributing
 
 **Rustyard grows through the people who add apps to it.**
@@ -190,8 +186,6 @@ If your app is in the registry, add the badge to its README. It links to the app
 **MIT.** See [LICENSE](LICENSE).
 
 <sub>The Rust logo in <code>crates/rustyard/assets/</code> is © the Rust Foundation, from <a href="https://github.com/rust-lang/rust-artwork">rust-lang/rust-artwork</a>, under <a href="https://creativecommons.org/licenses/by/4.0/">CC-BY 4.0</a>. Rustyard converts it and fills it with its orange accent to show it as the "R" of "Rust". Rustyard is an independent project, not affiliated with or endorsed by the Rust Foundation. See the <a href="https://rustfoundation.org/policy/rust-trademark-policy/">Rust trademark policy</a>.</sub>
-
-<p align="center"><img src="docs/readme/banner-stars.svg" width="100%" alt=""></p>
 
 ## Star history
 
