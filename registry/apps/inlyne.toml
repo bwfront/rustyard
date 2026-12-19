@@ -1,0 +1,10 @@
+name = "Inlyne"
+repository = "https://github.com/Inlyne-Project/inlyne"
+description = "A GPU-rendered Markdown viewer that opens files without a web browser."
+category = "productivity"
+binaries = ["inlyne"]
+gui = true
+
+[packages]
+homebrew = "inlyne"
+cargo = "inlyne"

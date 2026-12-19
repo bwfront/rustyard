@@ -1,0 +1,9 @@
+name = "rustypaste"
+repository = "https://github.com/orhun/rustypaste"
+category = "server"
+keywords = ["pastebin", "file sharing", "upload"]
+
+[packages]
+homebrew = "rustypaste"
+pacman = "rustypaste"
+cargo = "rustypaste"

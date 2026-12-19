@@ -1,0 +1,10 @@
+name = "cargo-mutants"
+repository = "https://github.com/sourcefrog/cargo-mutants"
+description = "Finds gaps in a Rust project's tests by injecting bugs into the code and checking whether the tests catch them."
+category = "development"
+keywords = ["mutation testing", "cargo", "testing"]
+binaries = ["cargo-mutants"]
+
+[packages]
+cargo = "cargo-mutants"
+homebrew = "cargo-mutants"

@@ -1,0 +1,10 @@
+name = "GitType"
+repository = "https://github.com/unhappychoice/gittype"
+category = "development"
+binaries = ["gittype"]
+keywords = ["typing", "game"]
+
+[packages]
+homebrew = "gittype"
+winget = "unhappychoice.gittype"
+cargo = "gittype"

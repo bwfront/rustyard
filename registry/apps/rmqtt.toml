@@ -1,0 +1,6 @@
+name = "RMQTT"
+repository = "https://github.com/rmqtt/rmqtt"
+description = "Distributed MQTT broker for IoT, with clustering and plugins."
+category = "server"
+binaries = ["rmqttd"]
+keywords = ["mqtt", "broker", "iot"]

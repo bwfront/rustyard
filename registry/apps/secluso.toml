@@ -1,0 +1,6 @@
+name = "Secluso"
+repository = "https://github.com/secluso/core"
+description = "Private home security camera for Raspberry Pi with end-to-end encrypted video. Secluso Deploy builds the camera image, pairs it and sets up the relay."
+category = "server"
+gui = true
+keywords = ["security camera", "raspberry pi", "cctv", "surveillance"]

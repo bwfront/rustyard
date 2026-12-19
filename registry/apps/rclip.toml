@@ -1,0 +1,7 @@
+name = "rclip"
+repository = "https://github.com/yurijmikhalevich/rclip"
+category = "terminal"
+binaries = ["rclip"]
+
+[packages]
+scoop = "rclip"

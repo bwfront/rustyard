@@ -1,0 +1,8 @@
+name = "IWE"
+repository = "https://github.com/iwe-org/iwe"
+description = "Turns a folder of Markdown notes into a searchable knowledge graph, with a CLI, an LSP server for editors and an MCP server for AI agents."
+category = "productivity"
+keywords = ["markdown", "notes", "lsp", "mcp", "zettelkasten"]
+
+[packages]
+cargo = "iwe"

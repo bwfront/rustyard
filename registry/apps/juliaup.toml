@@ -1,0 +1,9 @@
+name = "Juliaup"
+repository = "https://github.com/JuliaLang/juliaup"
+category = "development"
+binaries = ["juliaup", "julia"]
+
+[packages]
+winget = "Julialang.Juliaup"
+homebrew = "juliaup"
+cargo = "juliaup"

@@ -1,0 +1,10 @@
+name = "cargo-release"
+repository = "https://github.com/crate-ci/cargo-release"
+description = "Cargo subcommand that releases a Rust crate: bumps the version, tags, publishes and pushes."
+category = "development"
+binaries = ["cargo-release"]
+
+[packages]
+homebrew = "cargo-release"
+pacman = "cargo-release"
+cargo = "cargo-release"

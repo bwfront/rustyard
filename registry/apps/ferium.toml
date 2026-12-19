@@ -1,0 +1,19 @@
+name = "Ferium"
+repository = "https://github.com/gorilla-devs/ferium"
+category = "productivity"
+binaries = ["ferium"]
+keywords = ["minecraft", "mods", "modrinth", "curseforge"]
+
+[packages]
+homebrew = "ferium"
+cargo = "ferium"
+
+[install.windows]
+type = "zip"
+asset_pattern = "ferium-windows-msvc.zip"
+arches = ["x86_64"]
+
+[install.linux]
+type = "zip"
+asset_pattern = "ferium-linux-nogui.zip"
+arches = ["x86_64"]

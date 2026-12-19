@@ -270,6 +270,13 @@ jobs:
         if: env.GH_TOKEN != ''
         run: gh workflow run update-cask.yml -R rustyardorg/homebrew-tap
 
+  install-test:
+    name: Test install.sh
+    needs: publish
+    uses: ./.github/workflows/install-test.yml
+    with:
+      tag: ${{ inputs.tag || github.ref_name }}
+
   # io.github.rustyardorg/rustyard on the official MCP Registry, from
   # server.json. The registry trusts this repository's OIDC token for the
   # io.github.rustyardorg namespace, so no secret is needed. mcp-publisher is

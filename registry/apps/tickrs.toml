@@ -1,0 +1,9 @@
+name = "tickrs"
+repository = "https://github.com/tarkah/tickrs"
+description = "Real-time stock ticker data and charts in the terminal, from Yahoo Finance."
+category = "terminal"
+binaries = ["tickrs"]
+
+[packages]
+pacman = "tickrs"
+cargo = "tickrs"

@@ -1,0 +1,10 @@
+name = "rumdl"
+repository = "https://github.com/rvben/rumdl"
+category = "development"
+keywords = ["markdown", "lint", "markdownlint"]
+
+[packages]
+winget = "rvben.rumdl"
+homebrew = "rumdl"
+pacman = "rumdl"
+cargo = "rumdl"

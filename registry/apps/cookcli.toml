@@ -1,0 +1,9 @@
+name = "CookCLI"
+repository = "https://github.com/cooklang/cookcli"
+description = "Command-line recipe manager for Cooklang recipes, with a built-in web server for browsing them."
+category = "productivity"
+binaries = ["cook"]
+
+[packages]
+homebrew = "cookcli"
+cargo = "cookcli"

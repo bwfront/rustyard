@@ -1,0 +1,11 @@
+name = "fend"
+repository = "https://github.com/printfn/fend"
+category = "terminal"
+binaries = ["fend"]
+keywords = ["calculator", "units", "unit conversion"]
+
+[packages]
+winget = "printfn.fend"
+scoop = "fend"
+homebrew = "fend"
+cargo = "fend"

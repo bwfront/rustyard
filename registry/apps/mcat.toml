@@ -1,0 +1,8 @@
+name = "mcat"
+repository = "https://github.com/Skardyy/mcat"
+category = "terminal"
+binaries = ["mcat"]
+
+[packages]
+homebrew = "mcat"
+cargo = "mcat"

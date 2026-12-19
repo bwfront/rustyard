@@ -1,0 +1,10 @@
+name = "gopher64"
+repository = "https://github.com/gopher64/gopher64"
+description = "Nintendo 64 emulator."
+category = "system"
+keywords = ["emulator", "n64", "nintendo", "games"]
+gui = true
+
+[packages]
+homebrew-cask = "gopher64"
+flatpak = "io.github.gopher64.gopher64"

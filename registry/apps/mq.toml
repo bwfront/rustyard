@@ -1,0 +1,9 @@
+name = "mq"
+repository = "https://github.com/harehare/mq"
+category = "terminal"
+keywords = ["markdown", "jq", "query"]
+binaries = ["mq"]
+
+[packages]
+homebrew = "mq"
+cargo = "mq-run"

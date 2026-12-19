@@ -1,0 +1,9 @@
+name = "anymd"
+repository = "https://github.com/SylphxAI/anymd"
+description = "Converts PDF, Office files, EPUB, web pages, images and audio or video to Markdown, as a CLI and an MCP server for AI agents. Runs locally."
+category = "development"
+binaries = ["anymd"]
+keywords = ["pdf", "docx", "ocr", "mcp", "converter"]
+
+[packages]
+cargo = "anymd"

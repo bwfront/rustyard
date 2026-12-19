@@ -1,0 +1,8 @@
+name = "Kingfisher"
+repository = "https://github.com/mongodb/kingfisher"
+description = "Scans code, Git history and other sources for leaked secrets such as API keys, and checks whether they still work."
+category = "development"
+keywords = ["secrets", "credentials", "security", "scanner"]
+
+[packages]
+homebrew = "kingfisher"

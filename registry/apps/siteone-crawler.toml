@@ -1,0 +1,9 @@
+name = "SiteOne Crawler"
+repository = "https://github.com/janreges/siteone-crawler"
+description = "Crawls a website and reports on SEO, security, accessibility and performance; can also export it as an offline copy or Markdown."
+category = "development"
+binaries = ["siteone-crawler"]
+keywords = ["seo", "audit", "accessibility", "broken links"]
+
+[packages]
+cargo = "siteone-crawler"

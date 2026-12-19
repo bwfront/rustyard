@@ -1,0 +1,7 @@
+name = "tuxedo"
+repository = "https://github.com/webstonehq/tuxedo"
+category = "productivity"
+keywords = ["todo.txt", "tasks", "todo"]
+
+[packages]
+homebrew = "tuxedo"
