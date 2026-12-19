@@ -101,6 +101,18 @@ rustyard uninstall zed
 
 `rustyard --help` lists every command.
 
+### Only the command line
+
+For terminals, servers and containers there is an edition without the window: the same commands, built without the GPU and display libraries. On Linux it is a static build, so it runs on any distribution, Alpine included.
+
+```bash
+curl -fsSL https://rustyard.store/install.sh | sh    # macOS and Linux
+wget -qO- https://rustyard.store/install.sh | sh     # systems without curl, such as Alpine
+brew install rustyardorg/tap/rustyard-cli            # Homebrew on macOS and Linux
+```
+
+`rustyard update rustyard` updates it. The app already includes the same command, and on Windows `rustyard.exe` has the full command line. [More about the command-line edition](docs/INSTALL.md#command-line-only).
+
 <p align="center"><img src="docs/readme/banner-build.svg" width="100%" alt=""></p>
 
 ## Build on Rustyard
