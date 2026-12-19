@@ -2,8 +2,9 @@
 
 use std::path::{Path, PathBuf};
 
-/// About 300,000 tokens of source.
-pub const BUDGET: usize = 1_200_000;
+/// About 95,000 tokens of source: under the 100,000-token prompt above which
+/// Claude Haiku 5.5 costs five times as much.
+pub const BUDGET: usize = 380_000;
 /// A single file larger than this is listed but not read.
 const MAX_FILE: usize = 300_000;
 

@@ -64,7 +64,7 @@ pub async fn review(client: &anthropic::Client, repo: &str, src: &Path) -> Check
         return Check::new(SOURCE, Outcome::Human, "No source files to read.");
     }
     let prompt = prompt(repo, &collected);
-    let params = MessageCreateParams::new(MODEL, [MessageParam::user(prompt)], 64000)
+    let params = MessageCreateParams::new(MODEL, [MessageParam::user(prompt)], 16000)
         .system(SYSTEM)
         .output_config(
             OutputConfig::new()

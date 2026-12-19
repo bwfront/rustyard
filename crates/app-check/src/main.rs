@@ -20,6 +20,14 @@ use std::process::ExitCode;
 struct App {
     id: String,
     target: Option<Target>,
+    #[serde(default)]
+    checks: Vec<Prior>,
+}
+
+/// A check the `review` job already ran.
+#[derive(Deserialize)]
+struct Prior {
+    outcome: String,
 }
 
 #[derive(Deserialize)]
@@ -47,6 +55,8 @@ pub struct Check {
 #[serde(rename_all = "snake_case")]
 pub enum Outcome {
     Pass,
+    /// Runs again with the check it waits for.
+    Wait,
     Human,
     Fail,
 }
@@ -81,6 +91,7 @@ async fn run(review: &Path, root: &Path, deny_toml: &Path, out: &Path) -> Result
         .is_ok_and(|k| !k.is_empty())
         .then(anthropic::Client::from_env)
         .and_then(Result::ok);
+    let limit = std::env::var("CLAUDE_LIMIT").ok().filter(|l| !l.is_empty());
     let mut parts = Vec::new();
     for app in apps {
         let Some(target) = app.target else { continue };
@@ -96,9 +107,10 @@ async fn run(review: &Path, root: &Path, deny_toml: &Path, out: &Path) -> Result
             )
         } else {
             let deps = deny::check(&src, deny_toml);
-            let source = match &client {
-                Some(c) => review::review(c, &format!("{}/{}", target.owner, target.repo), &src).await,
-                None => Check::new(SOURCE, Outcome::Human, "Not reviewed: `ANTHROPIC_API_KEY` is not set."),
+            let source = match (gate(&app.checks, limit.as_deref()), &client) {
+                (Some(held), _) => held,
+                (None, Some(c)) => review::review(c, &format!("{}/{}", target.owner, target.repo), &src).await,
+                (None, None) => Check::new(SOURCE, Outcome::Human, "Not reviewed: `ANTHROPIC_API_KEY` is not set."),
             };
             (deps, source)
         };
@@ -112,6 +124,24 @@ async fn run(review: &Path, root: &Path, deny_toml: &Path, out: &Path) -> Result
     }
     let json = serde_json::to_string_pretty(&parts).map_err(|e| e.to_string())?;
     std::fs::write(out, json).map_err(|e| format!("{}: {e}", out.display()))
+}
+
+/// Why Claude does not review an app now, if it does not. Claude is paid
+/// for, so it reads an app only once every check the `review` job ran has
+/// passed, and only within the workflow's limits (`limit`: why not).
+fn gate(prior: &[Prior], limit: Option<&str>) -> Option<Check> {
+    let any = |o: &str| prior.iter().any(|p| p.outcome == o);
+    if any("fail") || any("human") {
+        return Some(Check::new(
+            SOURCE,
+            Outcome::Human,
+            "Not run: a maintainer looks at the other checks first.",
+        ));
+    }
+    if any("wait") {
+        return Some(Check::new(SOURCE, Outcome::Wait, "Runs once the other checks pass."));
+    }
+    limit.map(|why| Check::new(SOURCE, Outcome::Human, format!("Not run: {}", plain(why))))
 }
 
 impl Check {
@@ -142,4 +172,30 @@ pub fn plain(s: &str) -> String {
         }
     }
     out
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn prior(outcomes: &[&str]) -> Vec<Prior> {
+        outcomes.iter().map(|o| Prior { outcome: o.to_string() }).collect()
+    }
+
+    #[test]
+    fn claude_reads_only_what_passed_the_other_checks() {
+        assert!(gate(&prior(&["pass", "pass"]), None).is_none());
+        assert_eq!(gate(&prior(&["pass", "wait"]), None).unwrap().outcome, Outcome::Wait);
+        assert_eq!(gate(&prior(&["wait", "human"]), None).unwrap().outcome, Outcome::Human);
+        assert_eq!(gate(&prior(&["fail"]), None).unwrap().outcome, Outcome::Human);
+    }
+
+    #[test]
+    fn the_workflow_limit_stops_a_review() {
+        let held = gate(&prior(&["pass"]), Some("too many checks today.")).unwrap();
+        assert_eq!(
+            (held.outcome, held.detail.as_str()),
+            (Outcome::Human, "Not run: too many checks today.")
+        );
+    }
 }

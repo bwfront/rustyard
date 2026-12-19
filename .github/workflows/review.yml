@@ -6,7 +6,8 @@ name: New app check
 # - review: where its files came from (provenance), who publishes it, how old
 #   the release is and, for a new project, VirusTotal's verdict.
 # - source: cargo-deny on its dependencies, and Claude reading its source at
-#   the release tag.
+#   the release tag, only once the review job's checks passed and within
+#   daily limits.
 # - sandbox: its Linux programs run with --help and --version, with no
 #   network, under strace.
 # - verdict: one comment with every check. When every check passes and the
@@ -34,9 +35,11 @@ jobs:
     permissions:
       contents: read
       pull-requests: read
+      actions: read
     outputs:
       apps: ${{ steps.read.outputs.apps }}
       only_new: ${{ steps.read.outputs.only_new }}
+      claude_limit: ${{ steps.limit.outputs.claude_limit }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -63,6 +66,36 @@ jobs:
           [ "$count" -gt 0 ] || only_new=false
           echo "apps=$count" >> "$GITHUB_OUTPUT"
           echo "only_new=$only_new" >> "$GITHUB_OUTPUT"
+      # The source review is paid for. Someone without write access gets it
+      # for at most 10 runs a day, and everyone together for 60; past that,
+      # a maintainer re-runs the check, which these limits do not count.
+      - name: Limit the Claude review
+        id: limit
+        if: steps.read.outputs.apps != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+          ASSOCIATION: ${{ github.event.pull_request.author_association }}
+          TRIGGERED_BY: ${{ github.triggering_actor }}
+        run: |
+          limit=""
+          case "$ASSOCIATION" in
+            OWNER | MEMBER | COLLABORATOR) ;;
+            *)
+              if [ "$TRIGGERED_BY" = "$AUTHOR" ]; then
+                since=$(date -u -d '24 hours ago' +%Y-%m-%dT%H:%M:%SZ)
+                runs="repos/$GITHUB_REPOSITORY/actions/workflows/review.yml/runs?per_page=1&created=%3E%3D$since"
+                mine=$(gh api "$runs&actor=$AUTHOR" --jq .total_count)
+                all=$(gh api "$runs" --jq .total_count)
+                if [ "$mine" -gt 10 ]; then
+                  limit="this account started more than 10 checks in the last day. A maintainer can re-run it."
+                elif [ "$all" -gt 60 ]; then
+                  limit="more than 60 checks ran in the last day. A maintainer can re-run it."
+                fi
+              fi
+              ;;
+          esac
+          echo "claude_limit=$limit" >> "$GITHUB_OUTPUT"
       - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
         if: steps.read.outputs.apps != '0'
         with:
@@ -120,6 +153,7 @@ jobs:
       - name: Review the source
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CLAUDE_LIMIT: ${{ needs.review.outputs.claude_limit }}
         run: |
           cargo build -q -p rustyard-app-check
           mkdir -p parts

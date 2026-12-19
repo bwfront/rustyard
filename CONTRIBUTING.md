@@ -68,7 +68,7 @@ A pull request that adds an app, or points one at another repository, gets these
 | Release age | When the release came out (new projects) | It is at least three days old |
 | VirusTotal | Each file (new projects) | No engine flags it |
 | Dependencies | `cargo-deny` on the source at the release tag | No known vulnerability or yanked crate, and every crate is from crates.io |
-| Source review | Claude reads the source at the release tag: build scripts, macros, install scripts, release workflows and code that uses the network, other programs or files | Nothing needs a maintainer |
+| Source review | Once the checks above pass, Claude reads the source at the release tag: build scripts, macros, install scripts, release workflows and code that uses the network, other programs or files | Nothing needs a maintainer |
 | Sandbox run | The Linux x86-64 programs, run with `--help` and `--version` with no network and an empty home folder | They only print: no network, no other programs, no startup files |
 
 The checks read the source and download the files; none of them builds your code, and only the sandbox runs it. A pull request that only adds apps and passes every check merges once CI passes. One that changes a listed app always waits for a maintainer.
@@ -200,7 +200,7 @@ Releases are automatic: the version, tag, signed binaries and every package chan
 
 ## Maintainers
 
-A pull request that only adds apps merges itself once every [New app check](#how-a-new-app-is-checked) and CI pass. To stop that, add the `hold` label. A check that waits runs again on its own (the New app recheck workflow, hourly). The source review needs the `ANTHROPIC_API_KEY` secret and VirusTotal the `VIRUSTOTAL_API_KEY` secret; without them those checks ask for a maintainer.
+A pull request that only adds apps merges itself once every [New app check](#how-a-new-app-is-checked) and CI pass. To stop that, add the `hold` label. A check that waits runs again on its own (the New app recheck workflow, hourly). The source review needs the `ANTHROPIC_API_KEY` secret and VirusTotal the `VIRUSTOTAL_API_KEY` secret; without them those checks ask for a maintainer. The source review runs at most 10 times a day for one contributor without write access and 60 times a day in all; past that it asks for a maintainer, and a maintainer's re-run is not counted.
 
 [`registry/security.toml`](registry/security.toml) pulls releases and accepts upstream changes. A merge publishes a new index within minutes.
 
