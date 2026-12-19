@@ -18,9 +18,9 @@ alternatives_to = [
 
 [install.macos]
 type = "zip"
-asset_pattern = "CresoEdit-macOS-arm64.zip"
+asset_pattern = "CresoEdit-v*-macOS-arm64.zip"
 arches = ["aarch64"]
 
 [install.linux]
 type = "tar.gz"
-asset_pattern = "cresoedit-linux-*.tar.gz"
+asset_pattern = "cresoedit-*-linux-*.tar.gz"
