@@ -1,0 +1,9 @@
+name = "Respan Gateway"
+repository = "https://github.com/respanai/respan-gateway"
+description = "A self-hosted gateway that puts OpenAI, Anthropic, Gemini and other AI APIs behind one endpoint, with fallback and a log of every call."
+category = "server"
+keywords = ["llm", "ai gateway", "proxy", "openai"]
+binaries = ["respan-gateway"]
+
+[packages]
+cargo = "respan-gateway"

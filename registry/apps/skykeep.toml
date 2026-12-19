@@ -1,0 +1,10 @@
+name = "Skykeep"
+repository = "https://github.com/YashwanthKamireddi/Skykeep"
+description = "Apple Notes, Reminders, Calendar, Contacts, iCloud Drive and iCloud Photos on Windows and Linux. Unofficial: it signs in to your Apple account through iCloud's web services, which Apple does not support."
+category = "productivity"
+unofficial = "iCloud"
+gui = true
+
+[install.windows]
+type = "exe"
+asset_pattern = "Skykeep-windows-*-setup.exe"

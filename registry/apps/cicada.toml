@@ -1,0 +1,8 @@
+name = "cicada"
+repository = "https://github.com/mitnk/cicada"
+description = "A bash-like Unix shell."
+category = "terminal"
+binaries = ["cicada"]
+
+[packages]
+cargo = "cicada"

@@ -1,0 +1,8 @@
+name = "cargo-machete"
+repository = "https://github.com/bnjbvr/cargo-machete"
+description = "Finds unused dependencies in Rust projects."
+category = "development"
+
+[packages]
+pacman = "cargo-machete"
+cargo = "cargo-machete"

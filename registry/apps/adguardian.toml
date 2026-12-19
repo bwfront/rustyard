@@ -1,0 +1,23 @@
+name = "AdGuardian"
+repository = "https://github.com/Lissy93/AdGuardian-Term"
+description = "Terminal dashboard for live traffic and statistics from an AdGuard Home instance."
+category = "terminal"
+binaries = ["adguardian"]
+
+[packages]
+cargo = "adguardian"
+
+[install.windows]
+type = "binary"
+asset_pattern = "adguardian-windows.exe"
+arches = ["x86_64"]
+
+[install.macos]
+type = "binary"
+asset_pattern = "adguardian-macos*"
+arches = ["aarch64"]
+
+[install.linux]
+type = "binary"
+asset_pattern = "adguardian-linux*"
+arches = ["x86_64"]

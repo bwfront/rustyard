@@ -1,0 +1,8 @@
+name = "mask"
+repository = "https://github.com/jacobdeichert/mask"
+description = "A command-line task runner whose tasks are defined in a Markdown file."
+category = "development"
+
+[packages]
+homebrew = "mask"
+cargo = "mask"

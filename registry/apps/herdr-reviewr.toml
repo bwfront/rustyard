@@ -1,0 +1,6 @@
+name = "herdr-reviewr"
+repository = "https://github.com/persiyanov/herdr-reviewr"
+description = "A terminal code-review pane for coding agents' diffs: comment on lines and send the comments back to the agent. Runs as a herdr plugin or on its own."
+category = "development"
+keywords = ["code review", "claude code", "codex"]
+binaries = ["herdr-reviewr"]

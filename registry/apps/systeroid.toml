@@ -1,0 +1,10 @@
+name = "systeroid"
+repository = "https://github.com/orhun/systeroid"
+description = "Alternative to sysctl for viewing and changing Linux kernel parameters, with a terminal UI."
+category = "system"
+binaries = ["systeroid", "systeroid-tui"]
+keywords = ["sysctl", "kernel parameters", "tui"]
+
+[packages]
+pacman = "systeroid"
+cargo = "systeroid"

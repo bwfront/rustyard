@@ -1,0 +1,8 @@
+name = "Longbridge Terminal"
+repository = "https://github.com/longbridge/longbridge-terminal"
+description = "Command-line client for the Longbridge trading platform: market data, portfolio and trading."
+category = "terminal"
+binaries = ["longbridge"]
+
+[packages]
+winget = "Longbridge.LongbridgeTerminal"

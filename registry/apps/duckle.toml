@@ -1,0 +1,5 @@
+name = "Duckle"
+repository = "https://github.com/slothflowlabs/duckle"
+description = "Build ETL data pipelines on a visual canvas, in Python or in SQL, and run them on DuckDB."
+category = "data"
+gui = true

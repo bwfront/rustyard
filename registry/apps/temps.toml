@@ -1,0 +1,6 @@
+name = "Temps"
+repository = "https://github.com/gotempsh/temps"
+description = "A self-hosted deployment platform that also runs databases, analytics, error tracking, logs, uptime checks and email for your apps."
+category = "server"
+keywords = ["paas", "vercel", "sentry", "posthog"]
+binaries = ["temps"]

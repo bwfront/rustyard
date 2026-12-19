@@ -1,0 +1,11 @@
+name = "systemd-manager-tui"
+repository = "https://github.com/matheus-git/systemd-manager-tui"
+category = "system"
+binaries = ["systemd-manager-tui"]
+
+[packages]
+cargo = "systemd-manager-tui"
+
+[install.linux]
+type = "deb"
+asset_pattern = "systemd-manager-tui_*.deb"

@@ -1,0 +1,9 @@
+name = "jql"
+repository = "https://github.com/yamafaktory/jql"
+category = "data"
+keywords = ["json", "query"]
+binaries = ["jql"]
+
+[packages]
+homebrew = "jql"
+cargo = "jql"

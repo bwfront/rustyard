@@ -1,0 +1,10 @@
+name = "Concord"
+repository = "https://github.com/chojs23/concord"
+description = "A terminal client for Discord. Unofficial: it signs in with your own Discord account, which is against Discord's terms and could get the account suspended."
+category = "social"
+unofficial = "Discord"
+binaries = ["concord"]
+
+[packages]
+homebrew = "concord"
+cargo = "concord"

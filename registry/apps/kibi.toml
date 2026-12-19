@@ -1,0 +1,8 @@
+name = "kibi"
+repository = "https://github.com/ilai-deutel/kibi"
+category = "development"
+binaries = ["kibi"]
+
+[packages]
+homebrew = "kibi"
+cargo = "kibi"

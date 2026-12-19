@@ -1,0 +1,9 @@
+name = "Kanzo"
+repository = "https://github.com/emanuele-em/kanzo"
+description = "A kanban board in the browser and an MCP server in one program, so you and your coding agents work on the same tasks, locally or on a shared board."
+category = "productivity"
+binaries = ["kanzo"]
+
+[packages]
+homebrew = "kanzo"
+cargo = "kanzo"

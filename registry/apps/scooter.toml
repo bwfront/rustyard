@@ -1,0 +1,10 @@
+name = "scooter"
+repository = "https://github.com/thomasschafer/scooter"
+category = "terminal"
+binaries = ["scooter"]
+
+[packages]
+winget = "thomasschafer.scooter"
+scoop = "scooter"
+homebrew = "scooter"
+cargo = "scooter"

@@ -1,0 +1,9 @@
+name = "Woxi"
+repository = "https://github.com/ad-si/Woxi"
+description = "An interpreter for the Wolfram Language, the language of Mathematica."
+category = "development"
+binaries = ["woxi"]
+
+[packages]
+homebrew = "woxi"
+cargo = "woxi"

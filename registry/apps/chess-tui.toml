@@ -1,0 +1,9 @@
+name = "chess-tui"
+repository = "https://github.com/thomas-mauran/chess-tui"
+category = "terminal"
+keywords = ["chess", "game", "stockfish", "lichess"]
+binaries = ["chess-tui"]
+
+[packages]
+pacman = "chess-tui"
+cargo = "chess-tui"

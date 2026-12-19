@@ -1,0 +1,18 @@
+name = "kftray"
+repository = "https://github.com/hcavarsan/kftray"
+description = "A manager for kubectl port-forwards and reverse tunnels, as a desktop app."
+category = "development"
+gui = true
+keywords = ["kubernetes", "kubectl", "port-forward", "k8s"]
+
+[install.windows]
+type = "exe"
+asset_pattern = "kftray_*-setup.exe"
+
+[install.macos]
+type = "dmg"
+asset_pattern = "kftray_*_universal.dmg"
+
+[install.linux]
+type = "appimage"
+asset_pattern = "kftray_*.AppImage"
