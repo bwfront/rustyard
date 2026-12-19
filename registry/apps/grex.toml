@@ -2,6 +2,7 @@ name = "grex"
 repository = "https://github.com/pemistahl/grex"
 description = "Generates regular expressions from example strings you give it."
 category = "development"
+alternatives_to = ["regexgen"]
 binaries = ["grex"]
 
 [packages]

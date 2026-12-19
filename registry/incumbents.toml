@@ -1519,3 +1519,437 @@ aliases = ["Matrix Synapse"]
 id = "coreutils"
 name = "GNU coreutils"
 aliases = ["coreutils"]
+
+[[incumbent]]
+id = "pup"
+name = "pup"
+commands = ["pup"]
+
+[[incumbent]]
+id = "talend-open-studio"
+name = "Talend Open Studio"
+maker = "Qlik"
+aliases = ["Talend Open Studio for Data Integration", "TOS DI"]
+commands = ["TOS_DI-linux-gtk-x86_64", "TOS_DI-win-x86_64"]
+apps = ["Talend Open Studio for Data Integration"]
+
+[[incumbent]]
+id = "cargo-watch"
+name = "cargo-watch"
+aliases = ["cargo watch"]
+commands = ["cargo-watch"]
+
+[[incumbent]]
+id = "cargo-install"
+name = "cargo install"
+aliases = ["cargo install"]
+commands = ["cargo"]
+
+[[incumbent]]
+id = "cargo-audit"
+name = "cargo-audit"
+maker = "RustSec"
+aliases = ["cargo audit"]
+commands = ["cargo-audit"]
+
+[[incumbent]]
+id = "goreleaser"
+name = "GoReleaser"
+commands = ["goreleaser"]
+
+[[incumbent]]
+id = "pmd"
+name = "PMD"
+aliases = ["PMD CPD", "CPD"]
+commands = ["pmd"]
+
+[[incumbent]]
+id = "npkill"
+name = "npkill"
+commands = ["npkill"]
+
+[[incumbent]]
+id = "regexgen"
+name = "regexgen"
+commands = ["regexgen"]
+
+[[incumbent]]
+id = "perf"
+name = "perf"
+aliases = ["Linux perf", "perf_events", "perf record"]
+commands = ["perf"]
+os = ["linux"]
+
+[[incumbent]]
+id = "babel"
+name = "Babel"
+aliases = ["Babel.js", "babeljs", "@babel/cli"]
+commands = ["babel"]
+
+[[incumbent]]
+id = "firecrawl"
+name = "Firecrawl"
+aliases = ["firecrawl-cli"]
+commands = ["firecrawl"]
+
+[[incumbent]]
+id = "hadolint"
+name = "Hadolint"
+commands = ["hadolint"]
+
+[[incumbent]]
+id = "markitdown"
+name = "MarkItDown"
+maker = "Microsoft"
+commands = ["markitdown"]
+
+[[incumbent]]
+id = "markdownlint"
+name = "markdownlint"
+aliases = ["markdownlint-cli", "markdownlint-cli2"]
+commands = ["markdownlint", "markdownlint-cli2"]
+
+[[incumbent]]
+id = "trufflehog"
+name = "TruffleHog"
+maker = "Truffle Security"
+commands = ["trufflehog"]
+
+[[incumbent]]
+id = "screaming-frog-seo-spider"
+name = "Screaming Frog SEO Spider"
+aliases = ["Screaming Frog"]
+commands = ["screamingfrogseospider"]
+apps = ["Screaming Frog SEO Spider"]
+
+[[incumbent]]
+id = "release-please"
+name = "release-please"
+maker = "Google"
+commands = ["release-please"]
+
+[[incumbent]]
+id = "mathematica"
+name = "Mathematica"
+maker = "Wolfram Research"
+aliases = ["Wolfram Mathematica"]
+commands = ["mathematica"]
+apps = ["Mathematica", "Wolfram Mathematica"]
+
+[[incumbent]]
+id = "ncmpcpp"
+name = "ncmpcpp"
+aliases = ["NCurses Music Player Client"]
+commands = ["ncmpcpp"]
+
+[[incumbent]]
+id = "todo-txt-cli"
+name = "todo.txt-cli"
+aliases = ["todo.sh", "todotxt-cli"]
+commands = ["todo.sh", "todo-txt"]
+
+[[incumbent]]
+id = "curseforge"
+name = "CurseForge"
+maker = "Overwolf"
+aliases = ["CurseForge app"]
+apps = ["CurseForge"]
+
+[[incumbent]]
+id = "multilogin"
+name = "Multilogin"
+aliases = ["Multilogin X"]
+apps = ["Multilogin", "Multilogin X"]
+
+[[incumbent]]
+id = "gologin"
+name = "GoLogin"
+apps = ["GoLogin"]
+
+[[incumbent]]
+id = "adspower"
+name = "AdsPower"
+aliases = ["AdsPower Global"]
+apps = ["AdsPower", "AdsPower Global"]
+
+[[incumbent]]
+id = "potrace"
+name = "Potrace"
+commands = ["potrace"]
+
+[[incumbent]]
+id = "macwhisper"
+name = "MacWhisper"
+maker = "Good Snooze"
+apps = ["MacWhisper"]
+os = ["macos"]
+
+[[incumbent]]
+id = "quicken"
+name = "Quicken"
+aliases = ["Quicken Classic"]
+apps = ["Quicken"]
+os = ["windows", "macos"]
+
+[[incumbent]]
+id = "portfolio-performance"
+name = "Portfolio Performance"
+aliases = ["PortfolioPerformance"]
+commands = ["PortfolioPerformance"]
+apps = ["PortfolioPerformance", "Portfolio Performance"]
+
+[[incumbent]]
+id = "pocket-casts"
+name = "Pocket Casts"
+maker = "Automattic"
+apps = ["Pocket Casts"]
+
+[[incumbent]]
+id = "apple-podcasts"
+name = "Apple Podcasts"
+maker = "Apple"
+aliases = ["Podcasts"]
+apps = ["Podcasts"]
+os = ["macos"]
+
+[[incumbent]]
+id = "marked"
+name = "Marked 2"
+maker = "Brett Terpstra"
+aliases = ["Marked"]
+apps = ["Marked 2"]
+os = ["macos"]
+
+[[incumbent]]
+id = "quicklook"
+name = "QuickLook"
+aliases = ["QL-Win", "QuickLook for Windows"]
+apps = ["QuickLook"]
+os = ["windows"]
+
+[[incumbent]]
+id = "icloud-for-windows"
+name = "iCloud for Windows"
+maker = "Apple"
+aliases = ["iCloud"]
+apps = ["iCloud"]
+os = ["windows"]
+
+[[incumbent]]
+id = "live-captions"
+name = "Live Captions"
+maker = "Microsoft"
+aliases = ["Windows Live Captions", "LiveCaptions"]
+os = ["windows"]
+
+[[incumbent]]
+id = "neo4j"
+name = "Neo4j"
+aliases = ["Neo4j Desktop", "cypher-shell"]
+commands = ["neo4j", "cypher-shell"]
+apps = ["Neo4j Desktop"]
+
+[[incumbent]]
+id = "jena-fuseki"
+name = "Apache Jena Fuseki"
+aliases = ["Fuseki", "Jena Fuseki", "Apache Jena"]
+commands = ["fuseki-server"]
+
+[[incumbent]]
+id = "reddit"
+name = "Reddit"
+aliases = ["reddit.com"]
+apps = ["Reddit"]
+
+[[incumbent]]
+id = "mediamtx"
+name = "MediaMTX"
+aliases = ["rtsp-simple-server"]
+commands = ["mediamtx", "rtsp-simple-server"]
+
+[[incumbent]]
+id = "openclaw"
+name = "OpenClaw"
+commands = ["openclaw"]
+
+[[incumbent]]
+id = "redis"
+name = "Redis"
+aliases = ["Redis Stack", "Redis Open Source"]
+commands = ["redis-server"]
+
+[[incumbent]]
+id = "valkey"
+name = "Valkey"
+maker = "Linux Foundation"
+commands = ["valkey-server"]
+
+[[incumbent]]
+id = "coolify"
+name = "Coolify"
+maker = "coolLabs"
+commands = ["coolify"]
+
+[[incumbent]]
+id = "vercel"
+name = "Vercel"
+aliases = ["Vercel CLI"]
+commands = ["vercel"]
+
+[[incumbent]]
+id = "xray"
+name = "Xray"
+maker = "Project X"
+aliases = ["Xray-core"]
+commands = ["xray"]
+
+[[incumbent]]
+id = "sing-box"
+name = "sing-box"
+maker = "SagerNet"
+commands = ["sing-box"]
+
+[[incumbent]]
+id = "litellm"
+name = "LiteLLM"
+maker = "BerriAI"
+aliases = ["LiteLLM Proxy"]
+commands = ["litellm"]
+
+[[incumbent]]
+id = "mosquitto"
+name = "Mosquitto"
+maker = "Eclipse Foundation"
+aliases = ["Eclipse Mosquitto"]
+commands = ["mosquitto"]
+
+[[incumbent]]
+id = "emqx"
+name = "EMQX"
+maker = "EMQ Technologies"
+commands = ["emqx"]
+
+[[incumbent]]
+id = "telegram"
+name = "Telegram"
+aliases = ["Telegram Desktop"]
+commands = ["telegram-desktop"]
+apps = ["Telegram", "Telegram Desktop"]
+
+[[incumbent]]
+id = "pywal"
+name = "pywal"
+aliases = ["wal", "pywal16"]
+commands = ["wal"]
+
+[[incumbent]]
+id = "runc"
+name = "runc"
+maker = "Open Container Initiative"
+commands = ["runc"]
+os = ["linux"]
+
+[[incumbent]]
+id = "asitop"
+name = "asitop"
+commands = ["asitop"]
+os = ["macos"]
+
+[[incumbent]]
+id = "rsvg-convert"
+name = "rsvg-convert"
+maker = "GNOME"
+aliases = ["librsvg"]
+commands = ["rsvg-convert"]
+
+[[incumbent]]
+id = "ccze"
+name = "ccze"
+commands = ["ccze"]
+
+[[incumbent]]
+id = "bc"
+name = "bc"
+commands = ["bc"]
+os = ["linux", "macos"]
+
+[[incumbent]]
+id = "qalculate"
+name = "Qalculate!"
+aliases = ["qalc", "libqalculate"]
+commands = ["qalc", "qalculate-gtk", "qalculate-qt"]
+apps = ["Qalculate!"]
+
+[[incumbent]]
+id = "sysctl"
+name = "sysctl"
+commands = ["sysctl"]
+os = ["linux"]
+
+[[incumbent]]
+id = "clash-for-windows"
+name = "Clash for Windows"
+apps = ["Clash for Windows"]
+
+[[incumbent]]
+id = "corectrl"
+name = "CoreCtrl"
+commands = ["corectrl"]
+apps = ["CoreCtrl"]
+os = ["linux"]
+
+[[incumbent]]
+id = "gamesave-manager"
+name = "GameSave Manager"
+apps = ["GameSave Manager"]
+os = ["windows"]
+
+[[incumbent]]
+id = "cleanmymac"
+name = "CleanMyMac"
+maker = "MacPaw"
+aliases = ["CleanMyMac X"]
+apps = ["CleanMyMac", "CleanMyMac X"]
+os = ["macos"]
+
+[[incumbent]]
+id = "project64"
+name = "Project64"
+apps = ["Project64"]
+os = ["windows"]
+
+[[incumbent]]
+id = "xquartz"
+name = "XQuartz"
+apps = ["XQuartz"]
+os = ["macos"]
+
+[[incumbent]]
+id = "llm"
+name = "LLM"
+maker = "Simon Willison"
+aliases = ["llm cli"]
+commands = ["llm"]
+
+[[incumbent]]
+id = "units"
+name = "GNU units"
+aliases = ["units"]
+commands = ["units"]
+
+[[incumbent]]
+id = "task-spooler"
+name = "task-spooler"
+aliases = ["tsp"]
+commands = ["tsp"]
+
+[[incumbent]]
+id = "putty"
+name = "PuTTY"
+commands = ["putty"]
+apps = ["PuTTY"]
+
+[[incumbent]]
+id = "termius"
+name = "Termius"
+apps = ["Termius"]

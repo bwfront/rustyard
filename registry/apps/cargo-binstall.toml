@@ -1,5 +1,8 @@
 name = "cargo-binstall"
 repository = "https://github.com/cargo-bins/cargo-binstall"
+alternatives_to = [
+  { name = "cargo-install", relation = "partial", notes = "Installs Rust binaries by downloading release builds from the crate's repository or the third-party QuickInstall host instead of compiling them, and supports options similar to cargo install. It only saves time when such builds exist for your platform, and otherwise falls back to cargo install, so it still needs the Rust toolchain for those crates. Prebuilt binaries are made by the crate's authors or a third party rather than built on your machine. Keep cargo install when you need to build with your own features, flags or patches. Compared from both projects' documentation, not by running them.", compared_on = "linux", checked = "2026-12-19" },
+]
 category = "development"
 binaries = ["cargo-binstall"]
 

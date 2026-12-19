@@ -1,6 +1,10 @@
 name = "Temps"
 repository = "https://github.com/gotempsh/temps"
 description = "A self-hosted deployment platform that also runs databases, analytics, error tracking, logs, uptime checks and email for your apps."
+alternatives_to = [
+  { name = "coolify", relation = "partial", notes = "Deploys apps from git, a Dockerfile or Docker Compose with preview URLs, custom domains and TLS, and managed PostgreSQL and Redis, and adds error tracking, web analytics, session replay and uptime checks that Coolify leaves to separate services. Missing: Coolify's library of 360+ one-click service templates. Temps is a younger pre-1.0 project with a much smaller community, and several of its extra features are marked Beta. Keep Coolify if you deploy services from its templates or want a more mature platform. Compared from both projects' documentation, not by running them.", compared_on = "linux", checked = "2026-12-19" },
+  { name = "vercel", relation = "partial", notes = "Gives you git-push deploys, preview URLs, rollbacks and custom domains on a server you run yourself, and deploys standard Next.js apps without code changes. Missing: Vercel's global edge network and edge functions, Middleware on the edge runtime, ISR with on-demand revalidation, the image optimization CDN, and an uptime SLA or SOC 2 attestation; you also look after the server. Keep Vercel if your app depends on its edge features or you don't want to run a server. Compared from both projects' documentation, not by running them.", compared_on = "linux", checked = "2026-12-19" },
+]
 category = "server"
 keywords = ["paas", "vercel", "sentry", "posthog"]
 binaries = ["temps"]

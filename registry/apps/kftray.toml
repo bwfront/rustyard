@@ -1,6 +1,9 @@
 name = "kftray"
 repository = "https://github.com/hcavarsan/kftray"
 description = "A manager for kubectl port-forwards and reverse tunnels, as a desktop app."
+alternatives_to = [
+  { name = "telepresence", relation = "partial", notes = "Covers reaching cluster services from your machine through saved port forwards (TCP and UDP) that reconnect when pods restart, and exposing a local service to the cluster or through an ingress. It does not give your machine cluster-wide DNS and network access the way telepresence connect does, and it does not intercept traffic of an existing workload or bring its environment variables and volumes to your machine. Keep Telepresence if you use intercepts. Compared from both projects' documentation, not by running them.", compared_on = "linux", checked = "2026-12-19" },
+]
 category = "development"
 gui = true
 keywords = ["kubernetes", "kubectl", "port-forward", "k8s"]

@@ -1,5 +1,8 @@
 name = "rmpc"
 repository = "https://github.com/mierak/rmpc"
+alternatives_to = [
+  { name = "ncmpcpp", relation = "partial", notes = "A terminal MPD client inspired by ncmpcpp, with a three-column library browser, queue, search, basic playlist management, album art and synchronized lyrics. It has no tag editor, shows a visualizer only through the separate cava program, and reads lyrics from local .lrc files instead of fetching them from the web. Keep ncmpcpp if you edit tags or want lyrics fetched for you. Compared from both projects' documentation, not by running them.", compared_on = "linux", checked = "2026-12-19" },
+]
 category = "productivity"
 binaries = ["rmpc"]
 

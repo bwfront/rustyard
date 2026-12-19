@@ -2,6 +2,11 @@ name = "Donut Browser"
 repository = "https://github.com/donutbrowser/donutbrowser"
 description = "An anti-detect browser that keeps each account in its own profile with a separate fingerprint, cookies and proxy."
 category = "productivity"
+alternatives_to = [
+  { name = "multilogin", relation = "partial", notes = "Runs unlimited local browser profiles, each with its own fingerprint, cookies and proxy or VPN, with a Synchronizer, team profiles and a local API. Missing: it has only a Chromium engine (Wayfern), where Multilogin also offers a Firefox-based one, and no mobile or cloud phone profiles; starting profiles from the API for automation needs Donut's paid plan, and Intel Macs are not supported. Keep Multilogin if you need its Firefox engine or mobile profiles. Compared from both projects' documentation, not by running them.", compared_on = "windows", checked = "2026-12-19" },
+  { name = "gologin", relation = "partial", notes = "Runs unlimited local browser profiles, each with its own fingerprint, cookies and proxy or VPN, with optional sync, team profiles and a local API. Missing: profiles cannot run in the vendor's cloud, and there is no web or Android app to open them from; starting profiles from the API for automation needs Donut's paid plan, and Intel Macs are not supported. Keep GoLogin if you run profiles in the cloud or from a phone. Compared from both projects' documentation, not by running them.", compared_on = "windows", checked = "2026-12-19" },
+  { name = "adspower", relation = "partial", notes = "Runs unlimited local browser profiles, each with its own fingerprint, cookies and proxy or VPN, with a Synchronizer, team profiles and a local API. Missing: it has only a Chromium engine, where AdsPower also offers a Firefox-based one, and no no-code RPA for building automation flows; starting profiles from the API for automation needs Donut's paid plan, and Intel Macs are not supported. Keep AdsPower if you rely on its RPA flows or Firefox engine. Compared from both projects' documentation, not by running them.", compared_on = "windows", checked = "2026-12-19" },
+]
 gui = true
 
 [packages]

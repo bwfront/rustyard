@@ -1,6 +1,12 @@
 name = "Ludusavi"
 repository = "https://github.com/mtkennerly/ludusavi"
 category = "system"
+alternatives_to = [
+  { name = "gamesave-manager", relation = "partial",
+    notes = "Backs up and restores saves for more than 19,000 games from Steam, GOG, Epic, Heroic, Lutris and other libraries, including saves in the Windows registry, with a GUI and a CLI on Windows, Linux and macOS. It copies backups to cloud storage through Rclone instead of moving a save folder into a cloud folder and linking it back, as GameSave Manager's Sync & Link does. Keep GameSave Manager if you rely on that. Compared from both projects' documentation, not by running them.",
+    compared_on = "windows",
+    checked = "2026-12-19" },
+]
 binaries = ["ludusavi"]
 gui = true
 keywords = ["game saves", "steam", "backup"]

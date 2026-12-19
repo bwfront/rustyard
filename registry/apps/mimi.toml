@@ -1,6 +1,9 @@
 name = "Mimi"
 repository = "https://github.com/yuxino/Mimi"
 description = "Live translated subtitles for audio from your computer or microphone, using your own speech and translation API keys."
+alternatives_to = [
+  { name = "live-captions", relation = "partial", notes = "Live Captions in Windows 11 runs on the PC for free, and on Copilot+ PCs it also translates into English. Mimi needs your own API key for a speech and translation service, which may charge, and sends the audio or recognised text to that service; only Apple's on-device service on Apple silicon Macs avoids that. Keep Live Captions if you want captions without paying or sending audio off the PC. Compared from both projects' documentation, not by running them.", compared_on = "windows", checked = "2026-12-19" },
+]
 category = "productivity"
 gui = true
 keywords = ["subtitles", "captions", "translation", "speech"]

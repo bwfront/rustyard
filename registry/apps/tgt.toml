@@ -2,6 +2,12 @@ name = "tgt"
 repository = "https://github.com/FedericoBruzzone/tgt"
 description = "A terminal client for Telegram. Unofficial: it signs in to your own Telegram account through Telegram's client API."
 category = "social"
+alternatives_to = [
+  { name = "telegram", relation = "partial",
+    notes = "Unofficial: it signs in to your own Telegram account through Telegram's TDLib library, so the account and its session sit in a third-party program, and Telegram can limit accounts it sees as misusing its API. Covers chats and messages in the terminal and plays voice notes; images show only in builds with the optional chafa feature. Its docs do not list voice or video calls, stories or video playback. Keep the official app for those, or if you do not want to risk your account. Compared from both projects' documentation, not by running them.",
+    compared_on = "linux",
+    checked = "2026-12-19" },
+]
 unofficial = "Telegram"
 
 [packages]

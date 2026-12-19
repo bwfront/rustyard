@@ -1,6 +1,7 @@
 name = "cargo-deny"
 repository = "https://github.com/EmbarkStudios/cargo-deny"
 description = "Cargo plugin that checks a project's dependencies for licenses, security advisories, banned crates and duplicate versions."
+alternatives_to = [{ name = "cargo-audit", relation = "partial", notes = "Its advisories check reads the same RustSec advisory database, and it also checks licenses, banned or duplicate crates and crate sources. It has no counterpart to cargo audit fix, which raises vulnerable dependency versions for you, or to cargo audit bin, which audits compiled binaries. Keep cargo-audit if you use either. Compared from both projects' documentation, not by running them.", compared_on = "linux", checked = "2026-12-19" }]
 category = "development"
 
 [packages]

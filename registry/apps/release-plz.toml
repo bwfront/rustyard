@@ -1,6 +1,9 @@
 name = "release-plz"
 repository = "https://github.com/release-plz/release-plz"
 description = "Updates versions and changelogs of Rust crates in a release pull request and publishes them to crates.io."
+alternatives_to = [
+  { name = "release-please", relation = "partial", notes = "Opens and updates a release pull request with version bumps and changelogs, then tags, creates GitHub, Gitea or GitLab releases and publishes to crates.io. It only handles Rust crates and Cargo workspaces, and it compares local packages with the registry rather than reading git tags. Keep release-please for projects in other languages or mixed-language repositories. Compared from both projects' documentation, not by running them.", compared_on = "linux", checked = "2026-12-19" },
+]
 category = "development"
 
 [packages]

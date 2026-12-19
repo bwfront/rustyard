@@ -1,6 +1,9 @@
 name = "XIU"
 repository = "https://github.com/harlanc/xiu"
 description = "Live media server for RTMP, RTSP, SRT, WebRTC (WHIP/WHEP), HTTP-FLV and HLS."
+alternatives_to = [
+  { name = "mediamtx", relation = "partial", notes = "Covers relaying and converting live streams between RTMP, RTSP, SRT, WebRTC, HLS, HTTP-FLV and Media over QUIC, with token auth, webhooks and an HTTP API. It records only to HLS files, and its docs show no reading from cameras such as the Raspberry Pi camera, no plain UDP MPEG-TS or RTP ingest, no playback server for recordings and no Prometheus metrics. Keep MediaMTX if you use those. Compared from both projects' documentation, not by running them.", compared_on = "linux", checked = "2026-12-19" },
+]
 category = "server"
 keywords = ["streaming"]
 

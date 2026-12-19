@@ -1,6 +1,12 @@
 name = "LACT"
 repository = "https://github.com/ilya-zlobintsev/LACT"
 category = "system"
+alternatives_to = [
+  { name = "corectrl", relation = "partial",
+    notes = "Controls AMD, Nvidia and Intel GPUs on Linux: clocks, undervolting, power limits, fan curves and profiles that switch with the running program or gamemode, plus monitoring charts. Missing: CoreCtrl's CPU settings such as the frequency governor and energy performance preference. Keep CoreCtrl if you tune the CPU from the same app. Compared from both projects' documentation, not by running them.",
+    compared_on = "linux",
+    checked = "2026-12-19" },
+]
 gui = true
 
 [packages]

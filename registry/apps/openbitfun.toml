@@ -1,6 +1,10 @@
 name = "OpenBitFun"
 repository = "https://github.com/openBitFun/OpenBitFun"
 description = "A desktop workspace for AI coding agents, with a companion CLI and remote control from phone or browser."
+alternatives_to = [
+  { name = "claude-code", relation = "partial", notes = "A desktop workspace with its own coding agent, MCP servers, skills, hooks and scheduled routines, plus a CLI and remote control from phone or browser, using the model you configure. It is not made by Anthropic and does not run Claude Code's slash commands or plugins itself; instead it can run Claude Code side by side and import its configs and sessions. Keep Claude Code if you want Anthropic's own agent, or to use it inside OpenBitFun. Compared from both projects' documentation, not by running them.", compared_on = "linux", checked = "2026-12-19" },
+  { name = "codex-cli", relation = "partial", notes = "Its own coding agent covers the same work as Codex CLI with the model you configure. It is not made by OpenAI and its commands and settings differ; it can also run Codex side by side and import its configs and sessions. Keep Codex CLI if your scripts depend on it, or to use it inside OpenBitFun. Compared from both projects' documentation, not by running them.", compared_on = "linux", checked = "2026-12-19" },
+]
 category = "development"
 gui = true
 

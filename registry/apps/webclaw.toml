@@ -2,4 +2,7 @@ name = "webclaw"
 repository = "https://github.com/0xMassi/webclaw"
 description = "Extracts web pages as clean Markdown or JSON for LLMs, from a CLI, an MCP server or a self-hosted REST API."
 category = "development"
+alternatives_to = [
+  { name = "firecrawl", relation = "partial", notes = "Turns pages into Markdown, text or JSON, crawls and maps sites, and serves the same tools to agents over MCP, all locally without an account; JavaScript pages render in your own Chrome when built with the browser feature. Missing in the open-source version: web search and the multi-source research workflow, which need webclaw's hosted API, and the Firecrawl-compatible v2 routes, which its docs show only on the hosted API at api.webclaw.io. Keep Firecrawl if your code calls Firecrawl's API or SDKs and you do not want to move to webclaw's own API. Compared from both projects' documentation, not by running them.", compared_on = "linux", checked = "2026-12-19" },
+]
 keywords = ["scraper", "crawler"]

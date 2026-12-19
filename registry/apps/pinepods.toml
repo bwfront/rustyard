@@ -2,6 +2,10 @@ name = "PinePods"
 repository = "https://github.com/madeofpendletonwool/PinePods"
 description = "A desktop client for PinePods, a self-hosted podcast server."
 category = "productivity"
+alternatives_to = [
+  { name = "pocket-casts", relation = "partial", notes = "Plays and organises podcasts with sync across web, desktop and mobile apps, but from a PinePods server you run yourself instead of an account with Automattic; it also speaks the gpodder sync protocol. You need to host and maintain that server, and Pocket Casts' own recommendations and Plus features are not part of it. Keep Pocket Casts if you do not want to run a server. Compared from both projects' documentation, not by running them.", compared_on = "macos", checked = "2026-12-19" },
+  { name = "apple-podcasts", relation = "partial", notes = "Plays and organises audio and video podcasts with a queue, playlists, chapters and transcripts, synced through a PinePods server you run yourself. Paid Apple Podcasts subscriptions, iCloud sync and Apple's charts and editorial picks are not part of it. Keep Apple Podcasts for paid shows or if you do not want to run a server. Compared from both projects' documentation, not by running them.", compared_on = "macos", checked = "2026-12-19" },
+]
 gui = true
 keywords = ["podcast", "self-hosted"]
 

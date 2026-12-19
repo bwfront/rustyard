@@ -1,6 +1,7 @@
 name = "cargo-dist"
 repository = "https://github.com/axodotdev/cargo-dist"
 description = "Builds release archives and installers for an app and generates the CI workflow that publishes them."
+alternatives_to = [{ name = "goreleaser", relation = "partial", notes = "Builds release archives, shell and PowerShell installers, Homebrew formulas, npm packages and MSI installers, and generates the release workflow, for Rust projects and, through generic builds, other languages. It runs only on GitHub Actions and publishes only to GitHub Releases, and it does not build Go projects, Docker images or deb and rpm packages. Keep GoReleaser for Go projects, for GitLab or Gitea releases, or if you ship containers or Linux packages. Compared from both projects' documentation, not by running them.", compared_on = "linux", checked = "2026-12-19" }]
 category = "development"
 keywords = ["dist", "packaging"]
 

@@ -1,5 +1,8 @@
 name = "ai-memory"
 repository = "https://github.com/akitaonrails/ai-memory"
+alternatives_to = [
+  { name = "mcp-server-memory", relation = "partial", notes = "Gives MCP clients persistent memory, kept as a git-backed markdown wiki per project with full-text, entity and link search, and adds capture through agent hooks, handoffs between agents, and sharing across machines and people. It runs as a background service with a token that its setup command installs, and it stores pages rather than the official server's graph of entities and relations in one file, so prompts written for that graph's tools need changing. Keep MCP Memory Server if you want a single small graph file with no service to run. Compared from both projects' documentation, not by running them.", compared_on = "linux", checked = "2026-12-19" },
+]
 description = "Shared long-term memory for AI coding agents, kept as a git-backed markdown wiki on a server you run, so work can move between agents and machines."
 category = "development"
 binaries = ["ai-memory"]

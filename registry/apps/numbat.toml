@@ -1,6 +1,12 @@
 name = "Numbat"
 repository = "https://github.com/sharkdp/numbat"
 category = "terminal"
+alternatives_to = [
+  { name = "units", relation = "partial",
+    notes = "Converts between units and checks dimensions, with a large library of units, constants and functions, in a typed language with variables and functions of your own. Units are added in Numbat's own language, not in a units definition file, and it has no prompt that asks for the unit to convert from and then the unit to convert to. Keep GNU units if you maintain your own units file. Compared from both projects' documentation, not by running them.",
+    compared_on = "linux",
+    checked = "2026-12-19" },
+]
 keywords = ["calculator", "units", "unit conversion"]
 binaries = ["numbat"]
 

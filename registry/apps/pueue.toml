@@ -2,6 +2,12 @@ name = "Pueue"
 repository = "https://github.com/Nukesor/pueue"
 description = "Queues and runs long shell commands in the background, managed by a daemon."
 category = "terminal"
+alternatives_to = [
+  { name = "task-spooler", relation = "partial",
+    notes = "Queues shell commands for a background daemon that keeps running without a login, with parallel slots, groups, dependencies between tasks, start times, pausing and input to running tasks. Its commands and output differ from tsp's, and the daemon has to be started first. Keep task-spooler if your scripts call tsp. Compared from both projects' documentation, not by running them.",
+    compared_on = "linux",
+    checked = "2026-12-19" },
+]
 binaries = ["pueue", "pueued"]
 
 [packages]

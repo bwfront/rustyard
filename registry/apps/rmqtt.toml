@@ -1,6 +1,10 @@
 name = "RMQTT"
 repository = "https://github.com/rmqtt/rmqtt"
 description = "Distributed MQTT broker for IoT, with clustering and plugins."
+alternatives_to = [
+  { name = "mosquitto", relation = "partial", notes = "Runs an MQTT 3.1, 3.1.1 and 5.0 broker with TLS, WebSocket, retained and offline messages, ACLs, MQTT bridging and shared subscriptions, and adds Raft clustering, HTTP and JWT auth, an HTTP API and Kafka, Pulsar and NATS bridges. Missing: the mosquitto_pub, mosquitto_sub and mosquitto_passwd command-line tools, and Mosquitto's config, password and ACL files do not carry over to RMQTT's TOML config and plugins. Keep Mosquitto's client tools for testing, and keep Mosquitto if moving its setup is not worth it. Compared from both projects' documentation, not by running them.", compared_on = "linux", checked = "2026-12-19" },
+  { name = "emqx", relation = "partial", notes = "Covers much of EMQX's broker side: MQTT 5.0, clustering, HTTP and JWT auth, webhooks, an HTTP API, rate limits, delayed publish, and Kafka, Pulsar and NATS bridges. Missing: its documentation lists no web dashboard and no SQL rule engine, and it has fewer data integrations, with no database sinks. Keep EMQX if you manage it from the dashboard or route data with rules. Compared from both projects' documentation, not by running them.", compared_on = "linux", checked = "2026-12-19" },
+]
 category = "server"
 binaries = ["rmqttd"]
 keywords = ["mqtt", "broker", "iot"]

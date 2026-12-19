@@ -1,6 +1,12 @@
 name = "matugen"
 repository = "https://github.com/InioX/matugen"
 category = "system"
+alternatives_to = [
+  { name = "pywal", relation = "partial",
+    notes = "Generates Material You and base16 palettes from an image or a single color and fills your own templates. It does not apply colors to open terminals on the fly the way pywal does, has no built-in themes (pywal ships over 250), and uses its own Material You and base16 generation instead of pywal's five color backends; program templates come from the separate matugen-themes repository. Keep pywal if you rely on those. Compared from both projects' documentation, not by running them.",
+    compared_on = "linux",
+    checked = "2026-12-19" },
+]
 keywords = ["theme", "colors", "wallpaper"]
 
 [packages]

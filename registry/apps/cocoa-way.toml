@@ -2,6 +2,12 @@ name = "Cocoa-Way"
 repository = "https://github.com/J-x-Z/cocoa-way"
 description = "Shows Linux GUI apps on macOS through a native Wayland compositor, from a Linux machine over Waypipe or from local containers."
 category = "system"
+alternatives_to = [
+  { name = "xquartz", relation = "partial",
+    notes = "Shows Linux GUI apps on macOS from containers, SSH or a local Waypipe socket, with a Metal renderer and clipboard and audio forwarding. It speaks Wayland, not X11: X11-only apps need XWayland on the Linux side, and it cannot show X11 programs over ssh -X the way XQuartz does. Keep XQuartz for X11 apps. Compared from both projects' documentation, not by running them.",
+    compared_on = "macos",
+    checked = "2026-12-19" },
+]
 keywords = ["wayland", "linux", "containers", "waypipe"]
 gui = true
 

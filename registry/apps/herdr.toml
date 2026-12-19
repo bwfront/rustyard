@@ -2,6 +2,12 @@ name = "herdr"
 repository = "https://github.com/herdrdev/herdr"
 description = "A terminal multiplexer for coding agents that keeps their sessions running in the background and shows which ones are working, blocked or idle."
 category = "terminal"
+alternatives_to = [
+  { name = "tmux", relation = "partial",
+    notes = "Keeps terminal panes running in a background server you detach from and reattach to, with splits, tmux-style prefix keys and the mouse, and adds a working, blocked or idle state for each pane and several machines in one window. It is built around coding agents, and .tmux.conf files and tmux plugins do not carry over. Keep tmux if you depend on its configuration or plugins. Compared from both projects' documentation, not by running them.",
+    compared_on = "linux",
+    checked = "2026-12-19" },
+]
 binaries = ["herdr"]
 
 [packages]

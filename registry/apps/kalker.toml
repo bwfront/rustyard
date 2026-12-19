@@ -1,5 +1,15 @@
 name = "Kalker"
 repository = "https://github.com/PaddiM8/kalker"
+alternatives_to = [
+  { name = "bc", relation = "partial",
+    notes = "An interactive calculator with variables, user functions, derivatives, integrals, vectors, matrices and number bases. Missing: bc's programming language (if, while and for, print, reading programs from files) and its scale setting, and bc is already on most Unix systems. Keep bc for shell scripts that pipe expressions into it. Compared from both projects' documentation, not by running them.",
+    compared_on = "linux",
+    checked = "2026-12-19" },
+  { name = "qalculate", relation = "partial",
+    notes = "Both are calculators with variables, user functions, number bases and calculus. Missing compared with Qalculate!: unit and currency conversion, symbolic algebra such as solving and simplifying equations (kalker finds one root numerically), plotting, and the GTK and Qt windows. Keep Qalculate! if you convert units or need symbolic results. Compared from both projects' documentation, not by running them.",
+    compared_on = "linux",
+    checked = "2026-12-19" },
+]
 category = "terminal"
 keywords = ["calculator", "math"]
 binaries = ["kalker"]

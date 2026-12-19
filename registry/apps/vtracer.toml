@@ -2,6 +2,9 @@ name = "VTracer"
 repository = "https://github.com/visioncortex/vtracer"
 description = "Converts raster images such as PNG and JPEG into SVG vector graphics."
 category = "productivity"
+alternatives_to = [
+  { name = "potrace", relation = "partial", notes = "Traces raster images to SVG and, unlike Potrace, handles colour images and photos as well as black and white. It writes only SVG: Potrace also writes PDF, EPS, PostScript, DXF, GeoJSON and other formats, and is the tracer built into Inkscape's Trace Bitmap. Keep Potrace if you need those output formats or scripts use its options. Compared from both projects' documentation, not by running them.", compared_on = "linux", checked = "2026-12-19" },
+]
 gui = true
 keywords = ["svg", "vectorize", "image trace", "png to svg"]
 

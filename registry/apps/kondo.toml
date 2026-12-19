@@ -1,6 +1,12 @@
 name = "kondo"
 repository = "https://github.com/tbillington/kondo"
 category = "development"
+alternatives_to = [
+  { name = "npkill", relation = "partial",
+    notes = "Cleans build and dependency folders for over 20 project types, not only node_modules, asking once per project, with an age filter, ignored folders and a dry run; a separate GUI is packaged for Windows and Arch Linux. It has no list you can browse, sort and search, no multi-select, no JSON output and no custom targets or profiles like npkill's .npkillrc. Keep npkill if you want to pick folders from a sorted list or script cleanups with its JSON output. Compared from both projects' documentation, not by running them.",
+    compared_on = "linux",
+    checked = "2026-12-19" },
+]
 binaries = ["kondo"]
 
 [packages]

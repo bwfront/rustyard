@@ -1,6 +1,9 @@
 name = "Ferium"
 repository = "https://github.com/gorilla-devs/ferium"
 category = "productivity"
+alternatives_to = [
+  { name = "curseforge", relation = "partial", notes = "Downloads and updates mods from Modrinth, CurseForge and GitHub Releases and installs Modrinth and CurseForge modpacks, with a profile per Minecraft version and mod loader, from the command line. Missing: it does not launch the game or install mod loaders, so you still need a launcher; mods are added by project ID or name rather than browsed in an app; and it does not manage shader packs or worlds. Keep the CurseForge app if you want to browse, install and launch from one window. Compared from both projects' documentation, not by running them.", compared_on = "windows", checked = "2026-12-19" },
+]
 binaries = ["ferium"]
 keywords = ["minecraft", "mods", "modrinth", "curseforge"]
 

@@ -2,6 +2,10 @@ name = "OpenHuman"
 repository = "https://github.com/tinyhumansai/openhuman"
 description = "A desktop app for running AI agents, with a Rust core that can also run on a server."
 category = "productivity"
+alternatives_to = [
+  { name = "claude-code", relation = "partial", notes = "A general AI agent app with memory, browser and desktop control, messaging channels and workflows, and a coding tool among its native tools. It is not made by Anthropic and works with many providers and local models, so results depend on the model you pick; Claude Code's slash commands, hooks, plugins and Anthropic subscription sign-in are not part of it. The project calls itself an early beta. Keep Claude Code if your team or scripts rely on it. Compared from both projects' documentation, not by running them.", compared_on = "linux", checked = "2026-12-19" },
+  { name = "codex-cli", relation = "partial", notes = "Runs the same kind of agent loop with shell and coding tools in a desktop or terminal app. It is not made by OpenAI: Codex CLI's sandbox settings, ChatGPT sign-in and command-line options are not part of it, and the project calls itself an early beta. Keep Codex CLI if your scripts or team depend on it. Compared from both projects' documentation, not by running them.", compared_on = "linux", checked = "2026-12-19" },
+]
 gui = true
 
 [packages]

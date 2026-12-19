@@ -1,5 +1,8 @@
 name = "HelixDB"
 repository = "https://github.com/HelixDB/helix-db"
+alternatives_to = [
+  { name = "neo4j", relation = "partial", notes = "A property-graph database with vector and full-text search in one engine. Queries are mostly written with its SDKs for Rust, TypeScript, Python and Go; Cypher covers reads and CRUD only, and only in source builds. Its docs have nothing like Neo4j's Graph Data Science library, APOC procedures, Neo4j Browser or Bloom. Keep Neo4j if you rely on full Cypher, those libraries or its tools. Compared from both projects' documentation, not by running them.", compared_on = "linux", checked = "2026-12-19" },
+]
 category = "server"
 binaries = ["helix"]
 keywords = ["graph database", "vector", "full-text", "embeddings"]

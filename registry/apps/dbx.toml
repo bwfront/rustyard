@@ -1,6 +1,11 @@
 name = "DBX"
 repository = "https://github.com/t8y2/dbx"
 description = "A cross-platform database client for MySQL, PostgreSQL, SQLite, Redis, MongoDB, DuckDB, SQL Server and many more."
+alternatives_to = [
+  { name = "dbeaver", relation = "partial", notes = "Covers the daily work of a database client: query editor with autocomplete, data grid with inline editing, ER diagrams, schema diff, explain plans, import, export and data transfer, over SSH tunnels. It imports DBeaver connection profiles. Some engines DBeaver ships JDBC drivers for, such as Snowflake, DB2, Cassandra and BigQuery, work in DBX only through agent-based profiles or an optional JDBC plugin, and it has none of DBeaver's Eclipse plugins. Keep DBeaver if you depend on those drivers or plugins. Compared from both projects' documentation, not by running them.", compared_on = "linux", checked = "2026-12-19" },
+  { name = "tableplus", relation = "partial", notes = "Covers TablePlus's core work: saved connections with SSH tunnels, a query editor, inline data editing, structure editing and export, with no paid tier. It cannot import TablePlus connections, so you add them again by hand, and it has no iOS app like TablePlus. Keep TablePlus if you use it on iPhone or iPad. Compared from both projects' documentation, not by running them.", compared_on = "macos", checked = "2026-12-19" },
+  { name = "datagrip", relation = "partial", notes = "A lighter database client with schema diff, ER diagrams, explain plans and an AI SQL assistant. It does not have DataGrip's JetBrains code analysis, refactoring, version control integration or JetBrains plugins. Keep DataGrip if you rely on those. Compared from both projects' documentation, not by running them.", compared_on = "linux", checked = "2026-12-19" },
+]
 category = "development"
 gui = true
 

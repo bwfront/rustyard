@@ -1,6 +1,10 @@
 name = "Kingfisher"
 repository = "https://github.com/mongodb/kingfisher"
 description = "Scans code, Git history and other sources for leaked secrets such as API keys, and checks whether they still work."
+alternatives_to = [
+  { name = "gitleaks", relation = "partial", notes = "Scans directories, Git history and staged changes for secrets, works as a pre-commit hook, and adds live validation, a browser report viewer and revocation. The docs do not say it reads an existing .gitleaks.toml or .gitleaksignore, so custom rules and allowlists have to be moved (custom rules load as Kingfisher YAML or Betterleaks TOML). Live validation is on by default and contacts provider APIs; use --no-validate where that is not allowed. Keep Gitleaks if your CI depends on its config files. Compared from both projects' documentation, not by running them.", compared_on = "linux", checked = "2026-12-19" },
+  { name = "trufflehog", relation = "partial", notes = "Covers TruffleHog's secret detection and live validation for Git, GitHub, GitLab, S3, Google Cloud Storage, Docker images, Jira, Confluence, Slack, Postman and Hugging Face. Missing: TruffleHog's syslog, Jenkins, Elasticsearch, Travis CI and CircleCI sources, and its catalogue is smaller (609 rules against more than 800 secret types in TruffleHog). Keep TruffleHog if you scan those sources or need a detector Kingfisher lacks. Compared from both projects' documentation, not by running them.", compared_on = "linux", checked = "2026-12-19" },
+]
 category = "development"
 keywords = ["secrets", "credentials", "security", "scanner"]
 

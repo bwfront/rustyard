@@ -2,6 +2,12 @@ name = "youki"
 repository = "https://github.com/youki-dev/youki"
 description = "An OCI container runtime for Linux, used underneath Docker, Podman or containerd."
 category = "system"
+alternatives_to = [
+  { name = "runc", relation = "partial",
+    notes = "Implements the OCI runtime spec and runs under Docker, Podman, containerd and Kubernetes. Its docs list no checkpoint, restore or update commands, so no CRIU live migration, and say it currently expects systemd as the init system. Keep runc if you need those or run without systemd. Compared from both projects' documentation, not by running them.",
+    compared_on = "linux",
+    checked = "2026-12-19" },
+]
 binaries = ["youki"]
 
 [packages]

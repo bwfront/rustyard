@@ -2,6 +2,12 @@ name = "cicada"
 repository = "https://github.com/mitnk/cicada"
 description = "A bash-like Unix shell."
 category = "terminal"
+alternatives_to = [
+  { name = "bash", relation = "partial",
+    notes = "A Unix shell with pipelines, redirection, command substitution, job control, history, completion and an rc file. Its own docs say scripting covers simple cases only and recommend bash for complex scripts, so existing bash scripts may not run unchanged. Keep bash for scripts. Compared from both projects' documentation, not by running them.",
+    compared_on = "linux",
+    checked = "2026-12-19" },
+]
 binaries = ["cicada"]
 
 [packages]

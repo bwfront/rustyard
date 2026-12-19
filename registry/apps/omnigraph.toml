@@ -1,4 +1,7 @@
 name = "Omnigraph"
 repository = "https://github.com/ModernRelay/omnigraph"
+alternatives_to = [
+  { name = "neo4j", relation = "partial", notes = "A property-graph database for agents, with typed schemas, vector and full-text search, and Git-style branches and merges, stored on local disk or S3-compatible storage. It has no Cypher: queries are written in its own language and stored by name before they run, and SDKs exist only for TypeScript and Python. Its docs have nothing like Neo4j's Graph Data Science library, APOC procedures or Bloom. Keep Neo4j if you need ad-hoc Cypher, drivers for other languages or those tools. Compared from both projects' documentation, not by running them.", compared_on = "linux", checked = "2026-12-19" },
+]
 category = "server"
 binaries = ["omnigraph", "omnigraph-server"]

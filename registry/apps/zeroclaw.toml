@@ -1,6 +1,9 @@
 name = "ZeroClaw"
 repository = "https://github.com/zeroclaw-labs/zeroclaw"
 description = "A self-hosted personal AI assistant runtime: connects LLM providers to chat channels like Telegram, Discord and Matrix, with tools and sandboxing."
+alternatives_to = [
+  { name = "openclaw", relation = "partial", notes = "Runs the same kind of self-hosted personal AI agent: model providers, chat channels such as Telegram, Discord, Slack, WhatsApp, Signal and Matrix, tools and a web dashboard. Missing: OpenClaw's official iPhone and Android apps that act as camera, screen or voice nodes, the Microsoft Teams and Google Chat channels, and the ClawHub registry of shared skills and plugins. Persona files such as SOUL.md, AGENTS.md and MEMORY.md can be copied over, but model keys and channels have to be set up again. Keep OpenClaw if you rely on its phone apps, Teams or Google Chat, or ClawHub skills. Compared from both projects' documentation, not by running them.", compared_on = "linux", checked = "2026-12-19" },
+]
 category = "server"
 binaries = ["zeroclaw"]
 

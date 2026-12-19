@@ -1,6 +1,9 @@
 name = "Redlib"
 repository = "https://github.com/redlib-org/redlib"
 description = "A self-hosted private front end for Reddit, with no ads, tracking or JavaScript."
+alternatives_to = [
+  { name = "reddit", relation = "partial", notes = "Unofficial: a self-hosted read-only front end that shows Reddit without ads, tracking or JavaScript. It pretends to be Reddit's Android app to get around rate limits, which is against Reddit's terms, so Reddit can block it and public instances often stop working; whoever runs the instance can see what you read. There is no signing in, posting, commenting, voting or messages. Keep Reddit if you take part rather than only read. Compared from both projects' documentation, not by running them.", compared_on = "linux", checked = "2026-12-19" },
+]
 category = "server"
 unofficial = "Reddit"
 binaries = ["redlib"]

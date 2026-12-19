@@ -1,6 +1,20 @@
 name = "netwatch"
 repository = "https://github.com/matthart1983/netwatch"
 category = "system"
+alternatives_to = [
+  { name = "nethogs", relation = "partial",
+    notes = "Bandwidth per process is one tab among connections, latency per hop, packet decoding and diagnosis. Packet capture needs elevated permissions, as with nethogs. nethogs is the smaller single-purpose tool; keep it if you only want that table or its plain-text trace mode for scripts. Compared from both projects' documentation, not by running them.",
+    compared_on = "linux",
+    checked = "2026-12-19" },
+  { name = "iftop", relation = "partial",
+    notes = "Shows every connection with its process, RTT and retransmits, plus throughput and top hosts. Its docs do not describe iftop's bandwidth per host pair over 2, 10 and 40 second averages. Keep iftop if that view is what you use. Compared from both projects' documentation, not by running them.",
+    compared_on = "linux",
+    checked = "2026-12-19" },
+  { name = "wireshark", relation = "partial",
+    notes = "Captures live packets in the terminal with display filters, TLS 1.2 and 1.3 decryption from a key log file, and PCAP or PCAPNG export. It decodes 15 protocols where Wireshark has thousands of dissectors, its docs describe live capture only and not opening saved capture files, and it has none of Wireshark's analysis windows or graphs. Keep Wireshark for deep protocol work. Compared from both projects' documentation, not by running them.",
+    compared_on = "linux",
+    checked = "2026-12-19" },
+]
 
 [packages]
 winget = "MattHartley.netwatch"

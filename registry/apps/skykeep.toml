@@ -1,6 +1,9 @@
 name = "Skykeep"
 repository = "https://github.com/YashwanthKamireddi/Skykeep"
 description = "Apple Notes, Reminders, Calendar, Contacts, iCloud Drive and iCloud Photos on Windows and Linux. Unofficial: it signs in to your Apple account through iCloud's web services, which Apple does not support."
+alternatives_to = [
+  { name = "icloud-for-windows", relation = "partial", notes = "Unofficial: it signs in to your Apple Account through the same web services icloud.com uses, which Apple does not support, so syncing can stop when Apple changes them, and Advanced Data Protection users must turn on web access first. It covers Notes, Reminders, Calendar, Contacts, iCloud Drive and Photos, but not iCloud Passwords, bookmark sync with your browsers, or Mail, Contacts and Calendar inside Outlook. Keep iCloud for Windows if you need passwords or Outlook sync. Compared from both projects' documentation, not by running them.", compared_on = "windows", checked = "2026-12-19" },
+]
 category = "productivity"
 unofficial = "iCloud"
 gui = true

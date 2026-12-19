@@ -1,5 +1,8 @@
 name = "Duckle"
 repository = "https://github.com/slothflowlabs/duckle"
+alternatives_to = [
+  { name = "talend-open-studio", relation = "partial", notes = "Builds ETL pipelines on a canvas with sources, transforms and destinations, including a Map node that works like tMap, and imports Talend job .item files one at a time or as a whole repository. Pipelines compile to SQL and run on DuckDB, so tJava and tJavaRow code is not run: it is imported as an empty step that fails until a person rewrites it in SQL, and some mapper expressions and custom components need a person too. Encrypted passwords in job files do not come across. Keep Talend Open Studio for jobs that depend on Java code until those steps are ported. Compared from both projects' documentation, not by running them.", compared_on = "linux", checked = "2026-12-19" },
+]
 description = "Build ETL data pipelines on a visual canvas, in Python or in SQL, and run them on DuckDB."
 category = "data"
 gui = true

@@ -1,6 +1,16 @@
 name = "fend"
 repository = "https://github.com/printfn/fend"
 category = "terminal"
+alternatives_to = [
+  { name = "bc", relation = "partial",
+    notes = "An arbitrary-precision calculator with variables, complex numbers, bases from 2 to 36, units and currency conversion. Missing: bc's if, while, for and define, so bc scripts do not run in fend. Keep bc for those scripts. Compared from both projects' documentation, not by running them.",
+    compared_on = "linux",
+    checked = "2026-12-19" },
+  { name = "qalculate", relation = "partial",
+    notes = "Both calculate with variables, units, currencies and number bases. Missing compared with Qalculate!: symbolic algebra and equation solving, plotting, and a graphical app. Keep Qalculate! if you use those. Compared from both projects' documentation, not by running them.",
+    compared_on = "linux",
+    checked = "2026-12-19" },
+]
 binaries = ["fend"]
 keywords = ["calculator", "units", "unit conversion"]
 

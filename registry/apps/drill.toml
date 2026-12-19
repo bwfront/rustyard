@@ -1,6 +1,12 @@
 name = "drill"
 repository = "https://github.com/fcsonline/drill"
 category = "terminal"
+alternatives_to = [
+  { name = "ab", relation = "partial",
+    notes = "Runs HTTP load tests from a YAML plan with several requests, variables passed between requests, CSV data, cookies and tags, and can compare a run with a saved report. Missing: ab's one-command test with no plan file, its table of connection times and its gnuplot and CSV output. Keep ab for a quick test of one URL. Compared from both projects' documentation, not by running them.",
+    compared_on = "linux",
+    checked = "2026-12-19" },
+]
 
 [packages]
 homebrew = "drill"

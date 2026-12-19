@@ -2,6 +2,9 @@ name = "Arke"
 repository = "https://github.com/Koimsurai/Arke"
 description = "A file manager for Windows with tabs and previews, built with GPUI."
 category = "productivity"
+alternatives_to = [
+  { name = "file-explorer", relation = "partial", notes = "Browses, searches, copies and renames files with tabs, two panes, archives, phones and network shares, and can open folders in place of File Explorer. Missing: Open and Save dialogs in other programs stay Windows' own, Arke shows its own context menu instead of Windows', and its FTP and WebDAV support is marked experimental. On some PCs Win+E and the taskbar icon reach Arke only while it keeps running. Windows keeps File Explorer in any case for the desktop and those dialogs. Compared from both projects' documentation, not by running them.", compared_on = "windows", checked = "2026-12-19" },
+]
 gui = true
 
 [install.windows]

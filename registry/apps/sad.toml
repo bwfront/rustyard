@@ -1,6 +1,12 @@
 name = "sad"
 repository = "https://github.com/ms-jpq/sad"
 description = "Search and replace across many files, with a diff to review before changes are written."
+alternatives_to = [
+  { name = "sed", relation = "partial",
+    notes = "Covers regex search and replace across the files you list, with a diff to review and pick changes before anything is written. It reads file names, not a text stream, so it cannot edit a pipeline, and it has none of sed's other commands: deleting, inserting or appending lines, line addresses and the hold space. Keep sed for pipelines and scripts. Compared from both projects' documentation, not by running them.",
+    compared_on = "linux",
+    checked = "2026-12-19" },
+]
 category = "terminal"
 
 [packages]

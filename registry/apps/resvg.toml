@@ -1,6 +1,12 @@
 name = "resvg"
 repository = "https://github.com/linebender/resvg"
 description = "Renders SVG files to PNG from the command line."
+alternatives_to = [
+  { name = "rsvg-convert", relation = "partial",
+    notes = "Renders static SVG to PNG. Missing: rsvg-convert's PDF, PostScript, EPS and SVG output, and its --stylesheet option for applying extra CSS. Animations and scripting are not supported by either. Keep rsvg-convert if you convert SVG to PDF or PostScript. Compared from both projects' documentation, not by running them.",
+    compared_on = "linux",
+    checked = "2026-12-19" },
+]
 category = "terminal"
 binaries = ["resvg"]
 

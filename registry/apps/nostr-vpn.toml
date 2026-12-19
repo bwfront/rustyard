@@ -1,6 +1,9 @@
 name = "Nostr VPN"
 repository = "https://github.com/mmalmi/nostr-vpn"
 description = "A private mesh VPN that uses Nostr keys for device enrollment, with no provider account. Desktop app and nvpn CLI."
+alternatives_to = [
+  { name = "tailscale", relation = "partial", notes = "Builds a private mesh between your devices, connecting directly when it can and relaying through peers otherwise, with MagicDNS, subnet routes and exit nodes, apps for macOS, Linux, Windows, Android and iOS, and no provider account. Missing: sign-in through an identity provider, Tailscale's ACL policy file, Tailscale SSH, Funnel and Serve, Taildrop file sharing and a web admin console; devices join when an admin approves a signed join request. Desktop apps are only for Apple Silicon Macs and x64 Linux and Windows. Keep Tailscale if you manage a team's access with SSO and ACLs, or use its SSH, Funnel or file sharing. Compared from both projects' documentation, not by running them.", compared_on = "linux", checked = "2026-12-19" },
+]
 category = "server"
 gui = true
 

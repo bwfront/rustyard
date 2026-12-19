@@ -1,6 +1,9 @@
 name = "Defguard"
 repository = "https://github.com/DefGuard/defguard"
 description = "Self-hosted WireGuard VPN server with identity management, SSO and multi-factor authentication for each connection."
+alternatives_to = [
+  { name = "tailscale", relation = "partial", notes = "A self-hosted WireGuard VPN with SSO, LDAP and Active Directory sync, per-connection MFA and firewall rules, which you run on your own servers. Connections go through its gateways instead of a peer-to-peer mesh, and there is no hosted control plane. FIDO2 keys, MFA flows, device posture checks and always-on VPN need a paid Business or Enterprise licence. Keep Tailscale if you want a mesh between your own devices without running servers. Compared from both projects' documentation, not by running them.", compared_on = "linux", checked = "2026-12-19" },
+]
 category = "server"
 
 [install.macos]

@@ -2,6 +2,9 @@ name = "Inlyne"
 repository = "https://github.com/Inlyne-Project/inlyne"
 description = "A GPU-rendered Markdown viewer that opens files without a web browser."
 category = "productivity"
+alternatives_to = [
+  { name = "marked", relation = "partial", notes = "Opens Markdown files in a window and reloads them as you edit in another editor, on Linux and Windows as well. It renders only basic HTML and has none of Marked 2's export to PDF, Word or HTML, custom style sheets, document statistics or multi-file documents. Keep Marked 2 if you use those. Compared from both projects' documentation, not by running them.", compared_on = "macos", checked = "2026-12-19" },
+]
 binaries = ["inlyne"]
 gui = true
 

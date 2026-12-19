@@ -1,6 +1,10 @@
 name = "Spacedrive"
 repository = "https://github.com/spacedriveapp/spacedrive"
 category = "productivity"
+alternatives_to = [
+  { name = "finder", relation = "partial", notes = "A file manager over an indexed library of local drives, NAS, other devices and cloud storage, with search across all of them, duplicate detection, history and a preview of every file operation before it runs. It does not take Finder's place in the system: open and save dialogs, the desktop, Quick Look, AirDrop and iCloud Drive still use Finder. Version 2 is in alpha or beta and nightly builds can change the library format, so keep backups and keep Finder for everyday system use. Compared from both projects' documentation, not by running them.", compared_on = "macos", checked = "2026-12-19" },
+  { name = "file-explorer", relation = "partial", notes = "A file manager over an indexed library of local drives, NAS, other devices and cloud storage, with search, duplicate detection and history. It does not take File Explorer's place in Windows: open and save dialogs, the desktop and shell extensions still use File Explorer. The project says Windows is a preview for version 2, with less testing than macOS and Linux. Keep File Explorer for everyday system use. Compared from both projects' documentation, not by running them.", compared_on = "windows", checked = "2026-12-19" },
+]
 gui = true
 
 [packages]

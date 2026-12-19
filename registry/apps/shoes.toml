@@ -1,5 +1,10 @@
 name = "shoes"
 repository = "https://github.com/cfal/shoes"
+alternatives_to = [
+  { name = "xray", relation = "partial", notes = "Speaks VLESS with Reality and Vision, VMess, Trojan, Shadowsocks, XHTTP and WebSocket, reads Xray's geosite and geoip .dat files for routing, and adds Hysteria2, TUIC, AnyTLS, NaiveProxy and WireGuard. Missing: the gRPC and mKCP transports, which its protocol list does not include, and Windows builds. TUN mode runs only on Linux, Android and iOS, and configs are YAML, so Xray's JSON configs have to be rewritten. Keep Xray if you use gRPC or mKCP or run on Windows. Compared from both projects' documentation, not by running them.", compared_on = "linux", checked = "2026-12-19" },
+  { name = "sing-box", relation = "partial", notes = "Covers most of sing-box's proxy protocols, including Hysteria2, TUIC, AnyTLS, NaiveProxy, ShadowTLS, Reality and WireGuard, with rule-based routing, rule sets in .srs format and a Clash-compatible controller. Missing: Windows builds, TUN mode on macOS and Windows (it runs on Linux, Android and iOS), GeoIP .db (MMDB) files, and the graphical apps built on sing-box. Configs are YAML, not sing-box's JSON. Keep sing-box if you need TUN on a desktop other than Linux, run on Windows or use its apps. Compared from both projects' documentation, not by running them.", compared_on = "linux", checked = "2026-12-19" },
+  { name = "shadowsocks-libev", relation = "partial", notes = "Runs Shadowsocks servers and clients with the AEAD and 2022 ciphers, plus WebSocket transport. Missing: native Shadowsocks 2022 UDP on the client, which sends UDP over TCP instead and so needs a server that supports that; multi-user Shadowsocks 2022 servers; and ss-manager for adding and removing users at runtime. Keep shadowsocks-libev if you need native UDP relay or manage users with ss-manager. Compared from both projects' documentation, not by running them.", compared_on = "linux", checked = "2026-12-19" },
+]
 category = "server"
 binaries = ["shoes"]
 keywords = ["proxy", "socks5", "shadowsocks", "vless", "trojan"]

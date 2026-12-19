@@ -1,6 +1,10 @@
 name = "SiteOne Crawler"
 repository = "https://github.com/janreges/siteone-crawler"
 description = "Crawls a website and reports on SEO, security, accessibility and performance; can also export it as an offline copy or Markdown."
+alternatives_to = [
+  { name = "linkchecker", relation = "partial", notes = "Crawls a website and reports 404s, redirects and other errors, and lists external links. Missing: checking local HTML files, checking links other than http and https (mailto, FTP), and LinkChecker's plugins. The docs do not describe checking the status of every external link the way LinkChecker's --check-extern does. Keep LinkChecker for those. Compared from both projects' documentation, not by running them.", compared_on = "linux", checked = "2026-12-19" },
+  { name = "screaming-frog-seo-spider", relation = "partial", notes = "Crawls a site and reports SEO, security, accessibility and performance issues, with an HTML report, sitemaps, JavaScript rendering through Chromium and a separate desktop GUI. Missing: Screaming Frog's Google Analytics, Search Console and PageSpeed Insights integrations, crawl comparison, site structure visualisations and spelling and grammar checks. Keep Screaming Frog if your SEO work relies on those. Compared from both projects' documentation, not by running them.", compared_on = "linux", checked = "2026-12-19" },
+]
 category = "development"
 binaries = ["siteone-crawler"]
 keywords = ["seo", "audit", "accessibility", "broken links"]

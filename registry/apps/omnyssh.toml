@@ -2,6 +2,12 @@ name = "OmnySSH"
 repository = "https://github.com/timhartmann7/omnyssh"
 description = "SSH client and server manager with a live metrics dashboard, tabbed terminals, SFTP, port forwarding and snippets."
 category = "terminal"
+alternatives_to = [
+  { name = "termius", relation = "partial",
+    notes = "Covers Termius's live server dashboard, SSH terminals in tabs, two-panel SFTP, snippets and broadcast, without an account. Missing: syncing hosts and keys across devices through a Termius account, Termius's mobile apps and team sharing. Keep Termius if you need your hosts on several devices. Compared from both projects' documentation, not by running them.",
+    compared_on = "macos",
+    checked = "2026-12-19" },
+]
 gui = true
 
 [install.windows]

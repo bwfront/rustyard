@@ -1,6 +1,12 @@
 name = "Dorion"
 repository = "https://github.com/SpikeHD/Dorion"
 category = "social"
+alternatives_to = [
+  { name = "discord", relation = "partial",
+    notes = "Unofficial: it loads Discord's own web app in the system web view and ships with client mods (shelter, optionally Vencord), and both are against Discord's terms and could get the account suspended. Text, DMs, voice, themes and plugins work on Windows, macOS and Linux. Its docs do not list screen sharing or video calls, and outside Windows external theme images and fonts do not load. Keep the official app if you cannot risk the account. Compared from both projects' documentation, not by running them.",
+    compared_on = "linux",
+    checked = "2026-12-19" },
+]
 description = "A small Discord client that loads Discord's web app in the system web view, with themes and plugins."
 unofficial = "Discord"
 gui = true

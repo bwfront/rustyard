@@ -1,6 +1,9 @@
 name = "kibi"
 repository = "https://github.com/ilai-deutel/kibi"
 category = "development"
+alternatives_to = [
+  { name = "nano", relation = "partial", notes = "A small terminal editor with incremental search, syntax highlighting, line numbers, go-to-line and line copy, cut and paste. Missing: undo and redo, search and replace, selecting text, mouse support, multiple open files and spell checking. It is deliberately kept under 1024 lines of code, so keep nano if you rely on any of those. Compared from both projects' documentation, not by running them.", compared_on = "linux", checked = "2026-12-19" },
+]
 binaries = ["kibi"]
 
 [packages]

@@ -1,6 +1,9 @@
 name = "Woxi"
 repository = "https://github.com/ad-si/Woxi"
 description = "An interpreter for the Wolfram Language, the language of Mathematica."
+alternatives_to = [
+  { name = "mathematica", relation = "partial", notes = "Runs Wolfram Language scripts from the command line, in a REPL, in Jupyter and in its Woxi Studio notebook editor, but implements only a subset of the language (functions.csv in the repository lists what works). Missing: most of Mathematica's built-in functions, Wolfram's curated data and Wolfram|Alpha access, and the full notebook front end. Keep Mathematica for anything beyond scripting with the supported functions. Compared from both projects' documentation, not by running them.", compared_on = "linux", checked = "2026-12-19" },
+]
 category = "development"
 binaries = ["woxi"]
 

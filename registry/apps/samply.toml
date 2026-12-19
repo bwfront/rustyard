@@ -1,6 +1,9 @@
 name = "samply"
 repository = "https://github.com/mstange/samply"
 category = "development"
+alternatives_to = [
+  { name = "perf", relation = "partial", notes = "Records sampling CPU profiles and shows them in the Firefox Profiler in your browser, with call trees, flame graphs and a source view. On Linux it collects on-CPU samples only. Missing: perf's hardware and software counters (perf stat), tracepoints and syscall tracing (perf trace), the terminal report (perf report) and perf script. Keep perf if you count cache misses or branch events, trace the kernel or script over perf.data files. Compared from both projects' documentation, not by running them.", compared_on = "linux", checked = "2026-12-19" },
+]
 binaries = ["samply"]
 
 [packages]

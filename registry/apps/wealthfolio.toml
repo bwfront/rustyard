@@ -2,6 +2,10 @@ name = "Wealthfolio"
 repository = "https://github.com/wealthfolio/wealthfolio"
 description = "A local-first desktop app for tracking investments, net worth and spending."
 category = "productivity"
+alternatives_to = [
+  { name = "quicken", relation = "partial", notes = "Tracks investments, net worth, spending, budgets and goals with your data kept on your own device. Automatic sync covers about 30 brokerages through the paid Wealthfolio Connect, not the banks and credit cards Quicken downloads from; bill pay, bill reminders, account reconciliation and tax reports are not described in Wealthfolio's documentation. Keep Quicken if you rely on bank downloads or those features. Compared from both projects' documentation, not by running them.", compared_on = "windows", checked = "2026-12-19" },
+  { name = "portfolio-performance", relation = "partial", notes = "Tracks portfolios across accounts with time-weighted and money-weighted returns, benchmarks and rebalancing, and adds net worth, spending and budgets. Portfolio Performance's import of PDF statements from many banks and brokers and its custom taxonomies are not part of Wealthfolio, which imports CSV files. Keep Portfolio Performance if you import PDF statements. Compared from both projects' documentation, not by running them.", compared_on = "linux", checked = "2026-12-19" },
+]
 keywords = ["finance", "portfolio", "budget", "investments"]
 gui = true
 

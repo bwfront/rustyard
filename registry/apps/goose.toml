@@ -1,6 +1,16 @@
 name = "goose"
 repository = "https://github.com/aaif-goose/goose"
 category = "development"
+alternatives_to = [
+  { name = "claude-code", relation = "partial",
+    notes = "A general-purpose agent for coding and other work, with a CLI and a desktop app, MCP extensions, skills, hooks, plugins, subagents, recipes and scheduled tasks. It is not made by Anthropic and works with over 85 model providers or local models, so results depend on the model you pick. Its plugins and hooks follow the Open Plugins format rather than Claude Code's, it reads .goosehints unless you point CONTEXT_FILE_NAMES at files such as CLAUDE.md, and it runs in autonomous mode unless you switch to an approval mode. To use a Claude subscription it runs Claude Code itself as a provider. Keep Claude Code if you rely on its own plugins, settings and Anthropic's support. Compared from both projects' documentation, not by running them.",
+    compared_on = "linux",
+    checked = "2026-12-19" },
+  { name = "codex-cli", relation = "partial",
+    notes = "Covers the same terminal agent loop with many model providers, not only OpenAI's. It is not made by OpenAI; its commands, settings and permission modes differ from Codex CLI's, it runs in autonomous mode by default, and its docs describe no sandbox like the one Codex CLI puts around commands. To use a ChatGPT subscription it runs Codex itself as a provider. Keep Codex CLI if your scripts or team depend on its commands or its sandbox. Compared from both projects' documentation, not by running them.",
+    compared_on = "linux",
+    checked = "2026-12-19" },
+]
 binaries = ["goose"]
 
 [packages]

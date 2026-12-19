@@ -1,5 +1,8 @@
 name = "htmlq"
 repository = "https://github.com/mgdm/htmlq"
+alternatives_to = [
+  { name = "pup", relation = "partial", notes = "Selects parts of HTML with CSS selectors and prints the matching elements, their text (-t) or one attribute (-a), and can remove nodes (-r) before printing. Missing: pup's json{} output, its non-standard :contains() and :parent-of() pseudo-classes, colored output and chaining selectors with a pipe inside one query. Keep pup if your scripts use those. Compared from both projects' documentation, not by running them.", compared_on = "linux", checked = "2026-12-19" },
+]
 category = "data"
 binaries = ["htmlq"]
 

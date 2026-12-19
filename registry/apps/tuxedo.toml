@@ -1,6 +1,9 @@
 name = "tuxedo"
 repository = "https://github.com/webstonehq/tuxedo"
 category = "productivity"
+alternatives_to = [
+  { name = "todo-txt-cli", relation = "partial", notes = "Runs todo.txt-cli's commands, aliases, task numbering, color variables and add-ons on the same todo.txt files, and adds a full-screen interface. Missing: the addm, addto, deduplicate, listfile, move and report commands, and the -d flag for choosing a todo.cfg (paths come from environment variables instead). do does not auto-archive finished tasks. Keep todo.txt-cli if your scripts use those commands or rely on auto-archive. Compared from both projects' documentation, not by running them.", compared_on = "linux", checked = "2026-12-19" },
+]
 keywords = ["todo.txt", "tasks", "todo"]
 
 [packages]

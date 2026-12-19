@@ -2,6 +2,9 @@ name = "droast"
 repository = "https://github.com/immanuwell/dockerfile-roast"
 description = "A Dockerfile linter that reports bad practices with blunt messages."
 category = "development"
+alternatives_to = [
+  { name = "hadolint", relation = "partial", notes = "Lints Dockerfiles and Containerfiles, and has a Hadolint-compatible mode that reads .hadolint.yaml, Hadolint's inline ignore comments, flags and output formats, and reports DL rule IDs. Some Hadolint rules and settings have no equivalent or behave differently; droast lists them on stderr and in its compatibility report. Hadolint checks RUN commands with ShellCheck built in, while droast needs ShellCheck installed separately and leaves that check off by default. Keep Hadolint if your CI depends on its exact rule set and results. Compared from both projects' documentation, not by running them.", compared_on = "linux", checked = "2026-12-19" },
+]
 binaries = ["droast"]
 keywords = ["dockerfile", "docker", "lint"]
 

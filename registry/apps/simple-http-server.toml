@@ -1,5 +1,11 @@
 name = "simple-http-server"
 repository = "https://github.com/TheWaWaR/simple-http-server"
+alternatives_to = [
+  { name = "http-server", relation = "partial",
+    notes = "Serves a folder over HTTP with directory listing, basic auth, CORS, caching, range requests and gzip, and adds uploads and an SPA fallback file. Missing compared with http-server: the proxy fallback for unknown paths, serving pre-compressed .gz and .br files, PEM certificates (HTTPS needs a PKCS#12 file and a build with the tls feature), and options to hide dotfiles or serve a robots.txt. Keep http-server if you rely on its proxy or ready-made HTTPS with PEM files. Compared from both projects' documentation, not by running them.",
+    compared_on = "linux",
+    checked = "2026-12-19" },
+]
 category = "terminal"
 binaries = ["simple-http-server"]
 

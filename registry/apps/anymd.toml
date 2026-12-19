@@ -2,6 +2,9 @@ name = "anymd"
 repository = "https://github.com/SylphxAI/anymd"
 description = "Converts PDF, Office files, EPUB, web pages, images and audio or video to Markdown, as a CLI and an MCP server for AI agents. Runs locally."
 category = "development"
+alternatives_to = [
+  { name = "markitdown", relation = "partial", notes = "Converts PDF, Word, PowerPoint, Excel, CSV, EPUB, HTML and web pages, images and audio or video to Markdown from the command line, and also runs as an MCP server, all locally. Missing compared with MarkItDown: ZIP archives, Outlook messages and YouTube URLs, image descriptions written by an LLM, Azure Document Intelligence and third-party plugins. Spreadsheets are capped at 2,000 rows per sheet, and OCR and transcripts need an opt-in local model download. Keep MarkItDown if you convert those inputs or extend it with plugins. Compared from both projects' documentation, not by running them.", compared_on = "linux", checked = "2026-12-19" },
+]
 binaries = ["anymd"]
 keywords = ["pdf", "docx", "ocr", "mcp", "converter"]
 

@@ -2,6 +2,12 @@ name = "jscpd"
 repository = "https://github.com/kucherenko/jscpd"
 description = "Finds copy-pasted code in source files, in over 220 languages."
 category = "development"
+alternatives_to = [
+  { name = "pmd", relation = "partial",
+    notes = "Finds copy-pasted code like PMD's CPD, in more languages (224 formats), with renamed and near-miss clone detection, many report formats, a CI baseline, an MCP server and a language server. It does not replace the rest of PMD, the rule-based static analysis for Java, Apex and other languages, and its docs describe no Ant task, Maven plugin goal or CPD-style GUI; it offers a GitHub Action, a Docker image and pre-commit hooks instead. Keep PMD if you use its rule checks or run CPD from Maven or Ant. Compared from both projects' documentation, not by running them.",
+    compared_on = "linux",
+    checked = "2026-12-19" },
+]
 keywords = ["duplicate", "duplication", "copy-paste", "clone detection"]
 
 [packages]

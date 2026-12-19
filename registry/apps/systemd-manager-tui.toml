@@ -1,6 +1,12 @@
 name = "systemd-manager-tui"
 repository = "https://github.com/matheus-git/systemd-manager-tui"
 category = "system"
+alternatives_to = [
+  { name = "systemctl", relation = "partial",
+    notes = "Lists services and lets you start, stop, restart, enable, disable, mask and unmask them, read their logs and properties, and edit unit files in a terminal interface. Its docs cover services only, not timers, sockets, targets or systemd's other unit commands, and it is interactive. Keep systemctl for scripts and for those other units. Compared from both projects' documentation, not by running them.",
+    compared_on = "linux",
+    checked = "2026-12-19" },
+]
 binaries = ["systemd-manager-tui"]
 
 [packages]

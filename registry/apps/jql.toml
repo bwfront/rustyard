@@ -1,5 +1,8 @@
 name = "jql"
 repository = "https://github.com/yamafaktory/jql"
+alternatives_to = [
+  { name = "jq", relation = "partial", notes = "Selects keys, indexes, ranges and filtered values from JSON with its own query syntax, and can flatten, list keys, truncate and sort keys. It is not jq-compatible and does not aim to be: there is no arithmetic, no conditionals, no variables, no string functions and no reduce, so it cannot build new JSON from its input the way jq programs do. Keep jq for transformations and for existing jq scripts. Compared from both projects' documentation, not by running them.", compared_on = "linux", checked = "2026-12-19" },
+]
 category = "data"
 keywords = ["json", "query"]
 binaries = ["jql"]

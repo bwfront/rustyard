@@ -2,6 +2,12 @@ name = "systeroid"
 repository = "https://github.com/orhun/systeroid"
 description = "Alternative to sysctl for viewing and changing Linux kernel parameters, with a terminal UI."
 category = "system"
+alternatives_to = [
+  { name = "sysctl", relation = "partial",
+    notes = "Reads and writes kernel parameters with flags taken from sysctl, loads sysctl.conf and the sysctl.d directories, and adds search, parameter documentation from the kernel docs and a TUI. It is Linux-only and reads /proc/sys, so it does not replace sysctl on macOS or the BSDs. Keep sysctl in scripts that have to run where systeroid is not installed. Compared from both projects' documentation, not by running them.",
+    compared_on = "linux",
+    checked = "2026-12-19" },
+]
 binaries = ["systeroid", "systeroid-tui"]
 keywords = ["sysctl", "kernel parameters", "tui"]
 

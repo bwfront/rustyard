@@ -2,6 +2,12 @@ name = "AIChat"
 repository = "https://github.com/sigoden/aichat"
 description = "A command-line chat client for many LLM providers, with a shell assistant, a REPL, RAG and tools."
 category = "terminal"
+alternatives_to = [
+  { name = "llm", relation = "partial",
+    notes = "Chats with over 20 model providers from the command line, with a REPL, a shell assistant that turns requests into commands, RAG over your files, tools, agents and a local server. Missing: LLM's plugin system, its log of every prompt and response in a SQLite database you can query, and its embeddings commands. Keep LLM if you rely on its plugins or its logs. Compared from both projects' documentation, not by running them.",
+    compared_on = "linux",
+    checked = "2026-12-19" },
+]
 binaries = ["aichat"]
 
 [packages]

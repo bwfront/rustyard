@@ -1,5 +1,11 @@
 name = "tailspin"
 repository = "https://github.com/bensadeh/tailspin"
+alternatives_to = [
+  { name = "ccze", relation = "partial",
+    notes = "Colours log files and piped logs, opens them in less and can follow a file like tail -f. It highlights patterns such as dates, numbers, IP addresses and URLs in any format, where ccze has plugins that understand specific logs (syslog, Apache, Postfix, Squid and others). Missing: ccze's HTML output and its curses mode. Keep ccze if you rely on its per-format plugins or HTML export. Compared from both projects' documentation, not by running them.",
+    compared_on = "linux",
+    checked = "2026-12-19" },
+]
 category = "terminal"
 binaries = ["tspin"]
 

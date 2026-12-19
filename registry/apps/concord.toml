@@ -2,6 +2,12 @@ name = "Concord"
 repository = "https://github.com/chojs23/concord"
 description = "A terminal client for Discord. Unofficial: it signs in with your own Discord account, which is against Discord's terms and could get the account suspended."
 category = "social"
+alternatives_to = [
+  { name = "discord", relation = "partial",
+    notes = "Unofficial: it signs in with your own Discord account, which is against Discord's terms; its own FAQ says new DMs to people you have not messaged before can get the account blocked for a while, and some logins hit a CAPTCHA it cannot solve. Covers servers, channels, DMs, forum posts, voice calls, and watching and sharing screens. Its docs do not mention camera video or Activities, images depend on your terminal's graphics support, and video and audio play only through mpv. Keep the official app if you cannot risk the account or need those. Compared from both projects' documentation, not by running them.",
+    compared_on = "linux",
+    checked = "2026-12-19" },
+]
 unofficial = "Discord"
 binaries = ["concord"]
 

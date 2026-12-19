@@ -2,5 +2,11 @@ name = "Game Save Manager"
 repository = "https://github.com/mcthesw/game-save-manager"
 description = "Back up, restore and manage game save files, with scheduled backups and WebDAV cloud sync."
 category = "system"
+alternatives_to = [
+  { name = "gamesave-manager", relation = "partial",
+    notes = "Backs up and restores the saves of games you add, with scheduled backups, cloud backup to a path you choose and quick access to each save folder. Its README describes no database of games, so each game's save location is added by hand, where GameSave Manager detects supported games itself. Keep GameSave Manager if you want that detection. Compared from both projects' documentation, not by running them.",
+    compared_on = "windows",
+    checked = "2026-12-19" },
+]
 gui = true
 keywords = ["game saves", "backup", "webdav"]

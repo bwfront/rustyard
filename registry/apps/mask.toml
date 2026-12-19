@@ -1,6 +1,9 @@
 name = "mask"
 repository = "https://github.com/jacobdeichert/mask"
 description = "A command-line task runner whose tasks are defined in a Markdown file."
+alternatives_to = [
+  { name = "make", relation = "partial", notes = "Runs named tasks defined in a maskfile.md, with arguments, flags, subcommands and scripts in several languages. It is a task runner, not a build system: it has no file-based dependency tracking or incremental rebuilds. Keep make for building C and C++ projects and anything that relies on targets and prerequisites. Compared from both projects' documentation, not by running them.", compared_on = "linux", checked = "2026-12-19" },
+]
 category = "development"
 
 [packages]

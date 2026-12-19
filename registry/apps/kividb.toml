@@ -1,6 +1,10 @@
 name = "KiviDB"
 repository = "https://github.com/kividbio/kividb"
 description = "A multi-threaded in-memory key-value database that speaks the Redis protocol, with full-text and vector search built in."
+alternatives_to = [
+  { name = "redis", relation = "partial", notes = "Speaks RESP2 and RESP3 and covers Redis 8's data types, search, JSON, time series, probabilistic types, replication, cluster mode and ACLs. Missing: MODULE LOAD, so third-party Redis modules can't be used; a Sentinel of its own (Redis Sentinel can manage it); Lua scripting in the default build (it needs the lua or full build, and runs Lua 5.4 rather than 5.1); and snapshots on a save schedule. It listens on port 6380 by default, and the commands Redis 8.12 adds come in its next release. Keep Redis if you load modules, depend on Lua 5.1 behaviour or need the newest commands. Compared from both projects' documentation, not by running them.", compared_on = "linux", checked = "2026-12-19" },
+  { name = "valkey", relation = "partial", notes = "Speaks the same protocol as Valkey and has search, JSON and Bloom filters built in, where Valkey loads them as modules. Missing: MODULE LOAD for any other module, a Sentinel of its own, Lua scripting in the default build (it runs Lua 5.4 rather than 5.1 in the lua and full builds), and snapshots on a save schedule. Its compatibility docs test against Redis, not Valkey. Keep Valkey if you load modules or rely on Valkey-specific behaviour. Compared from both projects' documentation, not by running them.", compared_on = "linux", checked = "2026-12-19" },
+]
 category = "server"
 keywords = ["valkey", "cache", "vector database"]
 binaries = ["kividb"]

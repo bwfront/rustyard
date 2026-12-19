@@ -1,5 +1,9 @@
 name = "Codewhale"
 repository = "https://github.com/codewhale-hq/Codewhale"
+alternatives_to = [
+  { name = "claude-code", relation = "partial", notes = "A terminal and desktop coding agent with slash commands, MCP servers, skills, hooks, sub-agents, a headless exec mode and an /import-claude command that brings over Claude Code settings, MCP servers and plugins. It is a community project, not made by Anthropic; it reads AGENTS.md by default and CLAUDE.md only if you opt in, works with 50+ providers through API keys or local models (DeepSeek by default), sends aggregate telemetry unless you turn it off, and has no command sandbox on Windows. Keep Claude Code if you use it through a Claude subscription sign-in or rely on Anthropic's own tuning and support. Compared from both projects' documentation, not by running them.", compared_on = "linux", checked = "2026-12-19" },
+  { name = "codex-cli", relation = "partial", notes = "Covers the same terminal agent loop with approval modes, an OS sandbox on macOS and Linux, a headless exec command and AGENTS.md. It is a community project, not made by OpenAI; its commands, settings and permission modes differ, it uses provider API keys rather than a ChatGPT sign-in, and it has no command sandbox on Windows. Keep Codex CLI if your scripts or team depend on it or you use your ChatGPT plan. Compared from both projects' documentation, not by running them.", compared_on = "linux", checked = "2026-12-19" },
+]
 category = "development"
 binaries = ["codewhale"]
 

@@ -2,6 +2,12 @@ name = "gopher64"
 repository = "https://github.com/gopher64/gopher64"
 description = "Nintendo 64 emulator."
 category = "system"
+alternatives_to = [
+  { name = "project64", relation = "partial",
+    notes = "Runs N64 games with savestates, cheats, upscaling, a CRT shader, RetroAchievements and rollback netplay, on Windows, macOS, Linux and Android. It has no plugin system, so Project64's choice of video, audio and input plugins is not available, and its docs describe no debugger. Keep Project64 if you use its debugger or a particular plugin. Compared from both projects' documentation, not by running them.",
+    compared_on = "windows",
+    checked = "2026-12-19" },
+]
 keywords = ["emulator", "n64", "nintendo", "games"]
 gui = true
 

@@ -2,6 +2,12 @@ name = "Clash Verge Rev"
 repository = "https://github.com/clash-verge-rev/clash-verge-rev"
 description = "A desktop client for the Clash Meta (mihomo) proxy core, with profiles, rules and a system proxy switch."
 category = "system"
+alternatives_to = [
+  { name = "clash-for-windows", relation = "partial",
+    notes = "Runs Clash profiles and subscriptions with the Mihomo core, with a system proxy switch, TUN mode and rule and proxy group settings, on Windows, macOS and Linux. Clash for Windows itself stopped being developed in 2023. Profile changes that Clash for Windows made with its Parsers and Mixin settings have to be redone with Clash Verge Rev's Merge and Script profiles. Compared from both projects' documentation, not by running them.",
+    compared_on = "windows",
+    checked = "2026-12-19" },
+]
 gui = true
 keywords = ["proxy", "mihomo", "clash"]
 

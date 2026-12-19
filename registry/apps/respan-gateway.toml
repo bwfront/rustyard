@@ -1,6 +1,9 @@
 name = "Respan Gateway"
 repository = "https://github.com/respanai/respan-gateway"
 description = "A self-hosted gateway that puts OpenAI, Anthropic, Gemini and other AI APIs behind one endpoint, with fallback and a log of every call."
+alternatives_to = [
+  { name = "litellm", relation = "partial", notes = "Puts OpenAI, Anthropic, Gemini and 34 other providers behind one endpoint that the OpenAI, Anthropic and Gemini SDKs can call, with fallback, retries, MCP tools and a web log of each call's cost, latency and tokens. Missing from its documentation: LiteLLM's virtual keys with per-key and per-team budgets, rate limits, response caching and the admin UI for users and teams, and it has fewer built-in providers than LiteLLM's 100+. Keep LiteLLM if you hand out budgeted keys to teams or rely on its caching. Compared from both projects' documentation, not by running them.", compared_on = "linux", checked = "2026-12-19" },
+]
 category = "server"
 keywords = ["llm", "ai gateway", "proxy", "openai"]
 binaries = ["respan-gateway"]

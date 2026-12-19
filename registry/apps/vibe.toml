@@ -2,6 +2,10 @@ name = "Vibe"
 repository = "https://github.com/thewh1teagle/vibe"
 description = "Transcribes audio and video to text on your own computer, offline, with Whisper and other speech models."
 category = "productivity"
+alternatives_to = [
+  { name = "macwhisper", relation = "partial", notes = "Transcribes audio and video offline with Whisper and other local models, with batch files, speaker diarization, microphone and system audio recording, subtitles and a CLI and HTTP API, on Windows and Linux as well. MacWhisper's automatic meeting recording with live transcripts and its recognition of known speakers by voice are not described in Vibe's documentation. Keep MacWhisper if you rely on those. Compared from both projects' documentation, not by running them.", compared_on = "macos", checked = "2026-12-19" },
+  { name = "otter-ai", relation = "partial", notes = "Transcribes recordings, microphone and system audio on your own computer without an account or upload. Otter.ai's meeting bot that joins Zoom, Google Meet and Teams calls, its shared and searchable team workspace, live collaboration on transcripts and its mobile apps are not part of Vibe. Keep Otter.ai if your team works from shared meeting notes. Compared from both projects' documentation, not by running them.", compared_on = "linux", checked = "2026-12-19" },
+]
 gui = true
 
 [install.linux]

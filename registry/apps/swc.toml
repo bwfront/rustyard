@@ -2,6 +2,9 @@ name = "swc"
 repository = "https://github.com/swc-project/swc"
 description = "A JavaScript and TypeScript compiler and bundler."
 category = "development"
+alternatives_to = [
+  { name = "babel", relation = "partial", notes = "Its docs call the swc CLI a drop-in replacement for the Babel CLI, and it covers preset-env and all stage 3 proposals. Missing: Babel's JavaScript plugins and presets do not run in swc, whose plugins are Rust compiled to WebAssembly, and proposals before stage 3 that Babel can parse are not covered. Like Babel it strips TypeScript types without checking them. Keep Babel if your build depends on custom or community Babel plugins or on early-stage syntax. Compared from both projects' documentation, not by running them.", compared_on = "linux", checked = "2026-12-19" },
+]
 binaries = ["swc"]
 
 [packages]

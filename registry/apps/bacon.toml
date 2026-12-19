@@ -1,5 +1,8 @@
 name = "bacon"
 repository = "https://github.com/Canop/bacon"
+alternatives_to = [
+  { name = "cargo-watch", relation = "partial", notes = "Runs cargo check, clippy, tests, docs or your own jobs when files change and shows the results in a full-screen terminal view you can switch between with one key. Commands beyond the built-in jobs are defined in a bacon.toml file instead of being passed with -x or -s on each run. cargo-watch is no longer updated and its README recommends bacon. Keep cargo-watch if your scripts pass ad hoc commands to cargo watch and you don't want to define jobs. Compared from both projects' documentation, not by running them.", compared_on = "linux", checked = "2026-12-19" },
+]
 description = "Runs cargo check, clippy or tests in the background and shows the results as you save."
 category = "development"
 binaries = ["bacon"]

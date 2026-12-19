@@ -1,5 +1,8 @@
 name = "Oxigraph"
 repository = "https://github.com/oxigraph/oxigraph"
+alternatives_to = [
+  { name = "jena-fuseki", relation = "partial", notes = "A SPARQL 1.1 server and RDF toolkit with the standard query, update and graph store endpoints and a query page in the browser. Its docs say query evaluation is not optimised yet, and it has no RDFS or OWL reasoning, no full-text search index, no SHACL validation and no dataset admin interface. Keep Fuseki if you use inference, text search or SHACL, or run heavy query loads. Compared from both projects' documentation, not by running them.", compared_on = "linux", checked = "2026-12-19" },
+]
 category = "server"
 keywords = ["rdf", "triplestore", "sparql"]
 

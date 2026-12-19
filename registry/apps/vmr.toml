@@ -2,4 +2,8 @@ name = "vmr"
 repository = "https://github.com/gvcgo/version-manager"
 description = "Installs and switches versions of programming languages, SDKs and developer tools from one command."
 category = "development"
+alternatives_to = [
+  { name = "asdf", relation = "partial", notes = "Installs and switches versions of many languages and tools, pins versions per project and can import the versions asdf has installed. It does not read .tool-versions files (projects use its own .vmr.lock), it cannot use asdf plugins, and the SDKs it offers come from its own Lua plugins and conda-forge, so some asdf plugins have no match. Keep asdf if your projects or team share .tool-versions files or you depend on a particular asdf plugin. Compared from both projects' documentation, not by running them.", compared_on = "linux", checked = "2026-12-19" },
+  { name = "nvm", relation = "partial", notes = "Installs and switches Node.js versions along with many other SDKs, and pins a version per project. It does not read .nvmrc files, so projects that set their Node version there need a .vmr.lock as well. Keep nvm if your projects and scripts rely on .nvmrc or nvm commands. Compared from both projects' documentation, not by running them.", compared_on = "linux", checked = "2026-12-19" },
+]
 binaries = ["vmr"]

@@ -1,6 +1,12 @@
 name = "scooter"
 repository = "https://github.com/thomasschafer/scooter"
 category = "terminal"
+alternatives_to = [
+  { name = "sed", relation = "partial",
+    notes = "Finds and replaces text across the files in a folder or in text from stdin, with regular expressions, capture groups, a preview where you pick each match, and .gitignore support. It is interactive, so it does not replace sed in scripts, and it has none of sed's other commands such as deleting, inserting or printing lines by address. Keep sed for scripts. Compared from both projects' documentation, not by running them.",
+    compared_on = "linux",
+    checked = "2026-12-19" },
+]
 binaries = ["scooter"]
 
 [packages]

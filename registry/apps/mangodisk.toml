@@ -2,6 +2,20 @@ name = "MangoDisk"
 repository = "https://github.com/harry0703/MangoDisk"
 description = "Disk cleaner and space analyzer for macOS, Windows and Linux, with duplicate finder and app uninstaller."
 category = "system"
+alternatives_to = [
+  { name = "cleanmymac", relation = "partial",
+    notes = "Cleans system, app, browser and developer caches, large and duplicate files and privacy traces, uninstalls apps, manages startup items and runs maintenance tasks, and adds maps of where disk space goes. Its docs list no malware scanning or app updating, which CleanMyMac has. Keep CleanMyMac if you use those. Compared from both projects' documentation, not by running them.",
+    compared_on = "macos",
+    checked = "2026-12-19" },
+  { name = "daisydisk", relation = "partial",
+    notes = "Shows where disk space goes as a treemap or sunburst chart, compares two scans to show what grew, and adds cleanup tools. Its docs do not mention scanning network drives, which DaisyDisk can. It is also a much larger app; keep DaisyDisk if you only want a quick disk map. Compared from both projects' documentation, not by running them.",
+    compared_on = "macos",
+    checked = "2026-12-19" },
+  { name = "windirstat", relation = "partial",
+    notes = "Shows where disk space goes as a treemap or sunburst chart and finds large and duplicate files, with cleanup tools on top. Missing: WinDirStat's list of file types with their treemap colours and the cleanup commands you define yourself. Keep WinDirStat if you rely on those. Compared from both projects' documentation, not by running them.",
+    compared_on = "windows",
+    checked = "2026-12-19" },
+]
 gui = true
 
 [packages]

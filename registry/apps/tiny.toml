@@ -1,6 +1,12 @@
 name = "tiny"
 repository = "https://github.com/osa1/tiny"
 category = "social"
+alternatives_to = [
+  { name = "hexchat", relation = "partial",
+    notes = "A terminal IRC client with TLS, SASL, a mentions tab and automatic reconnects. Its docs list no DCC file transfers or chats, no scripting or plugins, and no Windows build (Windows users need WSL). Keep HexChat or irssi if you rely on scripts, plugins or DCC. Compared from both projects' documentation, not by running them.",
+    compared_on = "linux",
+    checked = "2026-12-19" },
+]
 binaries = ["tiny"]
 
 [packages]

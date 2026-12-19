@@ -1,6 +1,10 @@
 name = "thClaws"
 repository = "https://github.com/thClaws/thClaws"
 description = "An AI agent workspace for coding and automation, with a desktop app, a terminal REPL and a web mode, working with several model providers."
+alternatives_to = [
+  { name = "claude-code", relation = "partial", notes = "A coding agent with a desktop app, a terminal REPL and a web mode. It reads CLAUDE.md and AGENTS.md, loads skills and agents from .claude folders, and supports MCP servers, hooks, plugins, subagents and plan mode with 27 model providers. It is not made by Anthropic, so results depend on the model you pick, and its docs do not describe the VS Code and JetBrains extensions, GitHub Actions integration or web sessions that Claude Code has. Keep Claude Code if you rely on those or on Anthropic's support. Compared from both projects' documentation, not by running them.", compared_on = "linux", checked = "2026-12-19" },
+  { name = "codex-cli", relation = "partial", notes = "Covers the same terminal agent loop, reads AGENTS.md and can use OpenAI models through the Responses API. It is not made by OpenAI, its commands, settings and sandboxing differ from Codex CLI's, and its docs do not mention signing in with a ChatGPT plan. Keep Codex CLI if you use that sign-in or your scripts depend on its commands. Compared from both projects' documentation, not by running them.", compared_on = "linux", checked = "2026-12-19" },
+]
 category = "development"
 keywords = ["llm", "mcp", "claude"]
 binaries = ["thclaws"]

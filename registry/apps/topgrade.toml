@@ -2,6 +2,12 @@ name = "Topgrade"
 repository = "https://github.com/topgrade-rs/topgrade"
 description = "Upgrades everything on your system in one command: the OS package manager, Homebrew, Cargo, npm, firmware and more."
 category = "system"
+alternatives_to = [
+  { name = "unigetui", relation = "partial",
+    notes = "Upgrades everything in one command: winget, Scoop, Chocolatey, language package managers and many more, with custom commands and remote machines. It only upgrades: it has no window, no package search, and cannot install or remove packages or pick single updates the way UniGetUI does. Keep UniGetUI if you manage packages by hand. Compared from both projects' documentation, not by running them.",
+    compared_on = "windows",
+    checked = "2026-12-19" },
+]
 
 [packages]
 winget = "topgrade-rs.topgrade"

@@ -2,5 +2,11 @@ name = "microsandbox"
 repository = "https://github.com/superradcompany/microsandbox"
 description = "Runs untrusted code, AI agents and dev environments in local microVMs."
 category = "development"
+alternatives_to = [
+  { name = "docker-desktop", relation = "partial",
+    notes = "Runs OCI images from Docker Hub or any registry in local microVMs, with Docker-like commands to pull, run, exec, stop and remove, plus snapshots, forks, network allow lists and SDKs for several languages. It is beta software and has no graphical app. It cannot build images: you build them with Docker and load them with msb load, and Compose stacks run only inside a sandbox that runs Docker. Keep Docker Desktop if you build images, run Compose stacks or use its GUI and Kubernetes. Compared from both projects' documentation, not by running them.",
+    compared_on = "linux",
+    checked = "2026-12-19" },
+]
 binaries = ["msb"]
 keywords = ["microvm", "sandbox", "vm", "isolation"]

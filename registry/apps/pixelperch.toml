@@ -1,5 +1,9 @@
 name = "PixelPerch"
 repository = "https://github.com/Rover1218/PixelPerch"
+alternatives_to = [
+  { name = "taskbar", relation = "partial", notes = "Its glass dock can take the place of the Windows 11 taskbar, with pinned and running apps, window previews, tray icons, Jump Lists and the Win+X menu, but the dock is off until you switch it on, and it needs Windows 11. The setup file is unsigned, so Windows warns, and Smart App Control may block it. Keep the built-in taskbar if you want the stock layout or are on Windows 10. Compared from both projects' documentation, not by running them.", compared_on = "windows", checked = "2026-12-19" },
+  { name = "quicklook", relation = "partial", notes = "Space in File Explorer previews a file, but only pictures, text and folders are shown by PixelPerch itself; PDF, Office and other files need a preview handler already in Windows. QuickLook has its own viewers for many more formats, such as archives, code, Markdown, fonts and video, and takes plugins. Keep QuickLook if you preview those. Compared from both projects' documentation, not by running them.", compared_on = "windows", checked = "2026-12-19" },
+]
 category = "productivity"
 gui = true
 
