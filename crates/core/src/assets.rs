@@ -439,11 +439,20 @@ fn stem(name: &str) -> Option<&str> {
 
 /// Publisher checksum files that may cover `asset_name`, most specific first:
 /// `<asset>.sha256`, then `<stem>.sha256` (named after the archive without
-/// its extension), then files with sums for several assets.
+/// its extension), then files with sums for several assets. Another file's
+/// own checksum (`<other asset>.sha256`) is never one of them.
 pub fn checksum_candidates<'a>(assets: &'a [Asset], asset_name: &str) -> Vec<&'a Asset> {
     let lower = asset_name.to_lowercase();
-    let stem = stem(&lower);
+    let own_stem = stem(&lower);
     let named = |n: &str, base: &str| n == format!("{base}.sha256") || n == format!("{base}.sha256sum");
+    let names: Vec<String> = assets.iter().map(|a| a.name.to_lowercase()).collect();
+    let for_one_file = |n: &str| {
+        let Some(base) = n.strip_suffix(".sha256").or_else(|| n.strip_suffix(".sha256sum")) else {
+            return false;
+        };
+        !matches!(classify(base).format, None | Some(Format::Binary))
+            || names.iter().any(|a| a == base || stem(a) == Some(base))
+    };
     let mut exact: Vec<&Asset> = Vec::new();
     let mut by_stem: Vec<&Asset> = Vec::new();
     let mut sums: Vec<&Asset> = Vec::new();
@@ -451,7 +460,7 @@ pub fn checksum_candidates<'a>(assets: &'a [Asset], asset_name: &str) -> Vec<&'a
         let n = a.name.to_lowercase();
         if named(&n, &lower) {
             exact.push(a);
-        } else if stem.is_some_and(|s| named(&n, s)) {
+        } else if own_stem.is_some_and(|s| named(&n, s)) {
             by_stem.push(a);
         } else if (n.contains("sha256") || n.contains("checksums"))
             && !n.contains("sha512")
@@ -459,6 +468,7 @@ pub fn checksum_candidates<'a>(assets: &'a [Asset], asset_name: &str) -> Vec<&'a
             && !n.ends_with(".asc")
             && !n.ends_with(".minisig")
             && classify(&n).excluded
+            && !for_one_file(&n)
         {
             sums.push(a);
         }
@@ -931,6 +941,35 @@ mod tests {
             ["app.zip.sha256", "SHA256SUMS"]
         );
         assert_eq!(signature_for(&a, "app.zip").unwrap().name, "app.zip.sig");
+    }
+
+    #[test]
+    fn another_files_checksum_does_not_cover_this_one() {
+        let names = |c: Vec<&Asset>| c.iter().map(|a| a.name.clone()).collect::<Vec<_>>();
+        let a = assets(&[
+            "tool-x86_64-unknown-linux-gnu.tar.gz",
+            "tool-x86_64-unknown-linux-gnu.tar.gz.sha256",
+            "tool-x86_64-pc-windows-msvc.zip",
+            "tool-aarch64-apple-darwin.tar.gz",
+            "tool-aarch64-apple-darwin.sha256",
+            "tool-docs.tar.gz.sha256",
+        ]);
+        assert!(checksum_candidates(&a, "tool-x86_64-pc-windows-msvc.zip").is_empty());
+        assert_eq!(
+            names(checksum_candidates(&a, "tool-x86_64-unknown-linux-gnu.tar.gz")),
+            ["tool-x86_64-unknown-linux-gnu.tar.gz.sha256"]
+        );
+        let a = assets(&[
+            "tool-linux.tar.gz",
+            "tool-linux.tar.gz.sha256",
+            "tool-windows.zip",
+            "tool-1.0-checksums.sha256",
+            "sha256sums.txt",
+        ]);
+        assert_eq!(
+            names(checksum_candidates(&a, "tool-windows.zip")),
+            ["tool-1.0-checksums.sha256", "sha256sums.txt"]
+        );
     }
 
     /// Release assets from registry/index.json that name the checksum file

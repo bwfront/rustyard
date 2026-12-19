@@ -357,6 +357,29 @@ struct Files {
     lines: Vec<String>,
 }
 
+/// The `.deb` or `.rpm` a Linux client with dpkg or rpm installs when the
+/// release has no portable build for `target`.
+fn distro_package(assets: &[assets::Asset], target: Platform, filter: Filter) -> Option<String> {
+    [(true, false, "Debian, Ubuntu"), (false, true, "Fedora, openSUSE")]
+        .into_iter()
+        .filter_map(|(allow_deb, allow_rpm, distros)| {
+            let filter = Filter {
+                allow_deb,
+                allow_rpm,
+                ..filter
+            };
+            match assets::resolve(assets, target, filter) {
+                Resolution::Selected { asset, emulated, .. } => Some(format!(
+                    "{} ({distros}){}",
+                    asset.name,
+                    if emulated { " (emulated)" } else { "" }
+                )),
+                _ => None,
+            }
+        })
+        .reduce(|a, b| format!("{a}, {b}"))
+}
+
 fn files(m: &Manifest, release: Option<&github::Release>) -> Result<Files, String> {
     let mut lines = Vec::new();
     let all_assets = release.map(|r| r.assets()).unwrap_or_default();
@@ -431,7 +454,13 @@ fn files(m: &Manifest, release: Option<&github::Release>) -> Result<Files, Strin
                                 os.key()
                             ));
                         }
-                        Resolution::NoMatch(_) => format!("{target}: no release asset"),
+                        Resolution::NoMatch(_) => match distro_package(&assets_kept, *target, filter) {
+                            Some(line) => {
+                                ok = true;
+                                format!("{target}: {line}")
+                            }
+                            None => format!("{target}: no release asset"),
+                        },
                     }
                 }
             };
@@ -1357,6 +1386,45 @@ mod tests {
         let errors = check(&dir, &["gone"]).unwrap_err();
         std::fs::remove_dir_all(dir).unwrap();
         assert_eq!(errors, ["no manifest with id `gone` (expected apps/gone.toml)"]);
+    }
+
+    #[test]
+    fn linux_counts_when_its_only_builds_are_deb_and_rpm() {
+        let names = [
+            "pay-respects-0.9.0-x86_64-pc-windows-msvc.zip",
+            "pay-respects-0.9.0-x86_64-apple-darwin.tar.zst",
+            "pay-respects-0.9.0-x86_64-unknown-linux-musl.tar.zst",
+            "pay-respects_0.9.0-1_amd64.deb",
+            "pay-respects_0.9.0-1_arm64.deb",
+            "pay-respects-0.9.0-1.x86_64.rpm",
+            "pay-respects-0.9.0-1.aarch64.rpm",
+        ];
+        let release = github::Release {
+            tag_name: "v0.9.0".into(),
+            published_at: Some(OLD.into()),
+            draft: false,
+            prerelease: false,
+            assets: names
+                .iter()
+                .map(|n| github::ReleaseAsset {
+                    name: (*n).into(),
+                    browser_download_url: format!("https://example.com/{n}"),
+                    size: 1,
+                    digest: None,
+                })
+                .collect(),
+        };
+        let m = Manifest::parse(
+            "name = \"pay-respects\"\nrepository = \"https://github.com/iffse/pay-respects\"\ncategory = \"terminal\"\n",
+            "pay-respects",
+        )
+        .unwrap();
+        let found = files(&m, Some(&release)).unwrap();
+        assert_eq!(found.platforms, [Os::Windows, Os::Linux]);
+        assert!(found.lines.contains(
+            &"Linux x86-64: pay-respects_0.9.0-1_amd64.deb (Debian, Ubuntu), pay-respects-0.9.0-1.x86_64.rpm (Fedora, openSUSE)"
+                .to_string()
+        ));
     }
 
     fn release(tag: &str, published: &str) -> github::Release {
