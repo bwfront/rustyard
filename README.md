@@ -151,11 +151,11 @@ The Rust logo in `crates/rustyard/assets/` is © the Rust Foundation, from [rust
 
 ## Star history
 
-<p align="center"><a href="https://github.com/rustyardorg/rustyard/stargazers">
+<p align="center"><a href="https://www.star-history.com/?repos=rustyardorg%2Frustyard&type=date&legend=top-left">
  <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://rustyard.store/stars-dark.svg" />
-   <source media="(prefers-color-scheme: light)" srcset="https://rustyard.store/stars-light.svg" />
-   <img alt="Rustyard's GitHub stars over time" src="https://rustyard.store/stars-light.svg" width="700" />
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=rustyardorg/rustyard&type=date&theme=dark&legend=top-left" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=rustyardorg/rustyard&type=date&legend=top-left" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=rustyardorg/rustyard&type=date&legend=top-left" width="700" />
  </picture>
 </a></p>
 
