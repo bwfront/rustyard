@@ -470,15 +470,13 @@ h1 .flag::before { width: 7px; height: 7px; }
 .stars-history .links { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 4px; font-size: 15px; }
 .stars-history figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 14px; color: var(--body); }
 .stars-history figcaption strong { font-size: 18px; color: var(--head); }
-.stars-history figure svg { display: block; width: 100%; height: auto; }
-.sh-grid { stroke: var(--soft-line); }
-.sh-axis { fill: var(--muted); font: 11px var(--sans); }
-.sh-area { fill: var(--orange); fill-opacity: 0.1; }
-.sh-line { fill: none; stroke: var(--chart); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
-.sh-end { fill: var(--chart); }
-.sh-total { fill: var(--head); font: 600 13px var(--sans); }
+.sh { position: relative; overflow: hidden; border-radius: 10px; box-shadow: 0 0 0 2px #1c1411; }
+.sh img { display: block; width: 100%; height: auto; }
+.sh-dark, :root[data-theme="dark"] .sh-light { display: none; }
+:root[data-theme="dark"] .sh-dark { display: block; }
+.sh-hits { position: absolute; inset: 0; width: 100%; height: 100%; }
 .sh-hit { fill: transparent; }
-.sh-hit:hover { fill: var(--orange); fill-opacity: 0.08; }
+.sh-hit:hover { fill: #fff4e0; fill-opacity: 0.16; }
 
 /* App page: the story on the left, the facts on the right */
 .detail { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 40px; align-items: start; }
