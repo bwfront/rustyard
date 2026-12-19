@@ -66,8 +66,6 @@
   </tr>
 </table>
 
-<p align="center"><img src="docs/readme/banner-install.svg" width="100%" alt=""></p>
-
 ## Install
 
 | System | Runs on | Command |
@@ -82,9 +80,8 @@
 | **Nix** | Linux x86-64 and ARM64, Apple silicon | `nix profile install github:rustyardorg/rustyard` |
 | **From source** | Rust 1.88 or later | `cargo install --git https://github.com/rustyardorg/rustyard --locked rustyard` |
 
-Every download, Windows and NixOS notes, updates and a prompt that lets an AI assistant install it: [Install and update](docs/INSTALL.md).
-
-<p align="center"><img src="docs/readme/banner-usage.svg" width="100%" alt=""></p>
+> [!TIP]
+> Every download, Windows and NixOS notes, updates and a prompt that lets an AI assistant install it: [Install and update](docs/INSTALL.md).
 
 ## Usage
 
@@ -116,9 +113,8 @@ wget -qO- https://rustyard.store/install.sh | sh    # without curl, as on Alpine
 brew install rustyardorg/tap/rustyard-cli           # Homebrew
 ```
 
-`rustyard update rustyard` updates it. The app already includes the same command, and on Windows `rustyard.exe` has the full command line. [More about the command-line edition](docs/INSTALL.md#command-line-only).
-
-<p align="center"><img src="docs/readme/banner-build.svg" width="100%" alt=""></p>
+> [!NOTE]
+> `rustyard update rustyard` updates it. The app already includes the same command, and on Windows `rustyard.exe` has the full command line. [More about the command-line edition](docs/INSTALL.md#command-line-only).
 
 ## Build on Rustyard
 
@@ -149,8 +145,6 @@ If your app is in the registry, add the badge to its README. It links to the app
 
 `<id>` is the manifest's file name in [`registry/apps`](registry/apps). Each app's page on rustyard.store shows the line with its id filled in.
 
-<p align="center"><img src="docs/readme/banner-docs.svg" width="100%" alt=""></p>
-
 ## Documentation
 
 <table>
@@ -170,7 +164,7 @@ If your app is in the registry, add the badge to its README. It links to the app
 
 ## Contributing
 
-Rustyard grows through the people who add apps to it.
+**Rustyard grows through the people who add apps to it.**
 
 <table>
   <tr>
@@ -178,8 +172,6 @@ Rustyard grows through the people who add apps to it.
     <td width="50%" valign="top"><img src="docs/readme/icon-bubble.svg" width="54" height="54" alt=""><br><b>Suggest one</b><br>Know a Rust app that belongs here and can't add it yourself?<br><a href="https://github.com/rustyardorg/rustyard/issues/new?template=app-suggestion.yml">Suggest it in an issue →</a></td>
   </tr>
 </table>
-
-<p align="center"><img src="docs/readme/banner-team.svg" width="100%" alt=""></p>
 
 ## Team
 
@@ -191,15 +183,13 @@ Rustyard grows through the people who add apps to it.
   </tr>
 </table>
 
-Rustyard is a team effort by Einar Holt, Mikkel Skretteberg and Oscar Westbye, AI engineers at [Wybe Robotics](https://wybe.me). We started the project together in December 2026. [More about us](https://rustyard.store/about/).
-
-<p align="center"><img src="docs/readme/banner-license.svg" width="100%" alt=""></p>
+<p align="center">Rustyard is a team effort by Einar Holt, Mikkel Skretteberg and Oscar Westbye, AI engineers at <a href="https://wybe.me">Wybe Robotics</a>.<br>We started the project together in December 2026. <a href="https://rustyard.store/about/">More about us →</a></p>
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+**MIT.** See [LICENSE](LICENSE).
 
-The Rust logo in `crates/rustyard/assets/` is © the Rust Foundation, from [rust-lang/rust-artwork](https://github.com/rust-lang/rust-artwork), under [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/). Rustyard converts it and fills it with its orange accent to show it as the "R" of "Rust". Rustyard is an independent project, not affiliated with or endorsed by the Rust Foundation. See the [Rust trademark policy](https://rustfoundation.org/policy/rust-trademark-policy/).
+<sub>The Rust logo in <code>crates/rustyard/assets/</code> is © the Rust Foundation, from <a href="https://github.com/rust-lang/rust-artwork">rust-lang/rust-artwork</a>, under <a href="https://creativecommons.org/licenses/by/4.0/">CC-BY 4.0</a>. Rustyard converts it and fills it with its orange accent to show it as the "R" of "Rust". Rustyard is an independent project, not affiliated with or endorsed by the Rust Foundation. See the <a href="https://rustfoundation.org/policy/rust-trademark-policy/">Rust trademark policy</a>.</sub>
 
 <p align="center"><img src="docs/readme/banner-stars.svg" width="100%" alt=""></p>
 
@@ -214,8 +204,6 @@ The Rust logo in `crates/rustyard/assets/` is © the Rust Foundation, from [rust
 </a></p>
 
 <p align="center">If Rustyard is useful to you, a ⭐ on GitHub helps other people find it.</p>
-
-<p align="center"><img src="docs/readme/banner-contributors.svg" width="100%" alt=""></p>
 
 ## Contributors
 
