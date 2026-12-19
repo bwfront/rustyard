@@ -52,10 +52,24 @@ jobs:
           VIRUSTOTAL_API_KEY: ${{ secrets.VIRUSTOTAL_API_KEY }}
           PR: ${{ github.event.pull_request.number }}
         run: |
+          label() {
+            local keep=$1 drop=$2
+            if [ -n "$keep" ]; then
+              gh api "repos/$GITHUB_REPOSITORY/issues/$PR/labels" -f "labels[]=$keep" > /dev/null
+            fi
+            for l in $drop; do
+              gh api -X DELETE "repos/$GITHUB_REPOSITORY/issues/$PR/labels/$l" > /dev/null 2>&1 || true
+            done
+          }
+          gh api "repos/$GITHUB_REPOSITORY/labels" -f name="ready for review" -f color=0e8a16 \
+            -f description="The New app check passed" > /dev/null 2>&1 || true
+          gh api "repos/$GITHUB_REPOSITORY/labels" -f name="not ready" -f color=b60205 \
+            -f description="The New app check found something to fix" > /dev/null 2>&1 || true
           shopt -s nullglob
           files=("$RUNNER_TEMP"/submitted/*.toml)
           if [ ${#files[@]} -eq 0 ]; then
             echo "No submitted manifests."
+            label "" "ready%20for%20review not%20ready"
             exit 0
           fi
           cargo build -q -p rustyard-core --bin rustyard-registry
@@ -72,5 +86,12 @@ jobs:
             else
               gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments" -F "body=@$comment" > /dev/null
             fi
+            if [ "$status" -eq 0 ]; then
+              label "ready for review" "not%20ready"
+            else
+              label "not ready" "ready%20for%20review"
+            fi
+          else
+            label "" "ready%20for%20review not%20ready"
           fi
           exit $status
