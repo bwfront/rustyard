@@ -34,16 +34,16 @@
 
 <table align="center">
   <tr>
-    <td align="center" width="140"><a href="https://rustyard.store/apps/zed/"><img src="https://avatars.githubusercontent.com/u/79345384?s=128&v=4" width="48" height="48" alt=""><br><b>Zed</b></a><br><sub>for VS Code</sub></td>
-    <td align="center" width="140"><a href="https://rustyard.store/apps/rustdesk/"><img src="https://github.com/rustdesk.png?size=128" width="48" height="48" alt=""><br><b>RustDesk</b></a><br><sub>for TeamViewer</sub></td>
-    <td align="center" width="140"><a href="https://rustyard.store/apps/uv/"><img src="https://avatars.githubusercontent.com/u/115962839?s=128&v=4" width="48" height="48" alt=""><br><b>uv</b></a><br><sub>for pip</sub></td>
-    <td align="center" width="140"><a href="https://rustyard.store/apps/typst/"><img src="https://avatars.githubusercontent.com/u/67595261?s=128&v=4" width="48" height="48" alt=""><br><b>Typst</b></a><br><sub>for LaTeX</sub></td>
+    <td align="center" width="140"><a href="https://rustyard.store/apps/zed/"><img src="https://avatars.githubusercontent.com/u/79345384?s=128&v=4" width="54" height="54" alt=""><br><b>Zed</b></a><br><sub>for VS Code</sub></td>
+    <td align="center" width="140"><a href="https://rustyard.store/apps/rustdesk/"><img src="https://github.com/rustdesk.png?size=128" width="54" height="54" alt=""><br><b>RustDesk</b></a><br><sub>for TeamViewer</sub></td>
+    <td align="center" width="140"><a href="https://rustyard.store/apps/uv/"><img src="https://avatars.githubusercontent.com/u/115962839?s=128&v=4" width="54" height="54" alt=""><br><b>uv</b></a><br><sub>for pip</sub></td>
+    <td align="center" width="140"><a href="https://rustyard.store/apps/typst/"><img src="https://avatars.githubusercontent.com/u/67595261?s=128&v=4" width="54" height="54" alt=""><br><b>Typst</b></a><br><sub>for LaTeX</sub></td>
   </tr>
   <tr>
-    <td align="center" width="140"><a href="https://rustyard.store/apps/zellij/"><img src="https://avatars.githubusercontent.com/u/73778475?s=128&v=4" width="48" height="48" alt=""><br><b>Zellij</b></a><br><sub>for tmux</sub></td>
-    <td align="center" width="140"><a href="https://rustyard.store/apps/helix/"><img src="https://avatars.githubusercontent.com/u/66235900?s=128&v=4" width="48" height="48" alt=""><br><b>Helix</b></a><br><sub>for Vim</sub></td>
-    <td align="center" width="140"><a href="https://rustyard.store/apps/alacritty/"><img src="https://avatars.githubusercontent.com/u/29714349?s=128&v=4" width="48" height="48" alt=""><br><b>Alacritty</b></a><br><sub>for iTerm2</sub></td>
-    <td align="center" width="140"><a href="https://rustyard.store/apps/eza/"><img src="https://avatars.githubusercontent.com/u/141388427?s=128&v=4" width="48" height="48" alt=""><br><b>eza</b></a><br><sub>for ls</sub></td>
+    <td align="center" width="140"><a href="https://rustyard.store/apps/zellij/"><img src="https://avatars.githubusercontent.com/u/73778475?s=128&v=4" width="54" height="54" alt=""><br><b>Zellij</b></a><br><sub>for tmux</sub></td>
+    <td align="center" width="140"><a href="https://rustyard.store/apps/helix/"><img src="https://avatars.githubusercontent.com/u/66235900?s=128&v=4" width="54" height="54" alt=""><br><b>Helix</b></a><br><sub>for Vim</sub></td>
+    <td align="center" width="140"><a href="https://rustyard.store/apps/alacritty/"><img src="https://avatars.githubusercontent.com/u/29714349?s=128&v=4" width="54" height="54" alt=""><br><b>Alacritty</b></a><br><sub>for iTerm2</sub></td>
+    <td align="center" width="140"><a href="https://rustyard.store/apps/eza/"><img src="https://avatars.githubusercontent.com/u/141388427?s=128&v=4" width="54" height="54" alt=""><br><b>eza</b></a><br><sub>for ls</sub></td>
   </tr>
 </table>
 
@@ -55,14 +55,14 @@
 
 <table>
   <tr>
-    <td width="33%" valign="top"><img src="docs/readme/icon-search.svg" width="48" height="48" alt=""><br><b>Search by what you use</b><br>Type <code>vscode</code>, <code>grep</code> or <code>postman</code>. Each match says whether it is a direct or partial replacement, and what it can't do yet.</td>
-    <td width="33%" valign="top"><img src="docs/readme/icon-verified.svg" width="48" height="48" alt=""><br><b>Verified installs</b><br>Every download is checked against a checksum, installed into your user account and removed cleanly. Each release is test-installed on Windows, macOS and Linux.</td>
-    <td width="33%" valign="top"><img src="docs/readme/icon-oxidize.svg" width="48" height="48" alt=""><br><b>Oxidize your computer</b><br>Finds programs you already have that a Rust app can replace, and can make <code>ls</code> open eza.</td>
+    <td width="33%" valign="top"><img src="docs/readme/icon-search.svg" width="54" height="54" alt=""><br><b>Search by what you use</b><br>Type <code>vscode</code>, <code>grep</code> or <code>postman</code>. Each match says whether it is a direct or partial replacement, and what it can't do yet.</td>
+    <td width="33%" valign="top"><img src="docs/readme/icon-verified.svg" width="54" height="54" alt=""><br><b>Verified installs</b><br>Every download is checked against a checksum, installed into your user account and removed cleanly. Each release is test-installed on Windows, macOS and Linux.</td>
+    <td width="33%" valign="top"><img src="docs/readme/icon-oxidize.svg" width="54" height="54" alt=""><br><b>Oxidize your computer</b><br>Finds programs you already have that a Rust app can replace, and can make <code>ls</code> open eza.</td>
   </tr>
   <tr>
-    <td width="33%" valign="top"><img src="docs/readme/icon-native.svg" width="48" height="48" alt=""><br><b>One native program</b><br>No Electron, no browser engine. The GUI draws with the GPU, and the CLI does everything the app does.</td>
-    <td width="33%" valign="top"><img src="docs/readme/icon-private.svg" width="48" height="48" alt=""><br><b>Private by default</b><br>No account, no telemetry, no background service. Works offline.</td>
-    <td width="33%" valign="top"><img src="docs/readme/icon-agents.svg" width="48" height="48" alt=""><br><b>Open to agents</b><br>Local and remote <a href="docs/MCP.md">MCP servers</a>, a <a href="docs/API.md">REST API</a> and the whole registry as JSON.</td>
+    <td width="33%" valign="top"><img src="docs/readme/icon-native.svg" width="54" height="54" alt=""><br><b>One native program</b><br>No Electron, no browser engine. The GUI draws with the GPU, and the CLI does everything the app does.</td>
+    <td width="33%" valign="top"><img src="docs/readme/icon-private.svg" width="54" height="54" alt=""><br><b>Private by default</b><br>No account, no telemetry, no background service. Works offline.</td>
+    <td width="33%" valign="top"><img src="docs/readme/icon-agents.svg" width="54" height="54" alt=""><br><b>Open to agents</b><br>Local and remote <a href="docs/MCP.md">MCP servers</a>, a <a href="docs/API.md">REST API</a> and the whole registry as JSON.</td>
   </tr>
 </table>
 
@@ -106,9 +106,9 @@ rustyard uninstall zed
 For terminals, servers and containers there is an edition without the window: the same commands, built without the GPU and display libraries. On Linux it is a static build, so it runs on any distribution, Alpine included.
 
 ```bash
-curl -fsSL https://rustyard.store/install.sh | sh    # macOS and Linux
-wget -qO- https://rustyard.store/install.sh | sh     # systems without curl, such as Alpine
-brew install rustyardorg/tap/rustyard-cli            # Homebrew on macOS and Linux
+curl -fsSL https://rustyard.store/install.sh | sh   # macOS and Linux
+wget -qO- https://rustyard.store/install.sh | sh    # without curl, as on Alpine
+brew install rustyardorg/tap/rustyard-cli           # Homebrew
 ```
 
 `rustyard update rustyard` updates it. The app already includes the same command, and on Windows `rustyard.exe` has the full command line. [More about the command-line edition](docs/INSTALL.md#command-line-only).
@@ -119,16 +119,18 @@ brew install rustyardorg/tap/rustyard-cli            # Homebrew on macOS and Lin
 
 The catalog is open data. The [REST API](docs/API.md) and the JSON files on rustyard.store need no key or account and allow any origin, and the API ranks results with the same search code as the app. Agents can use the read-only [MCP server](docs/MCP.md) on the web, or `rustyard mcp` on your computer to install apps with your approval. Some things they make possible:
 
-- A browser extension that suggests a Rust alternative on the website of the program you are looking at.
-- A page that compares the Rust apps for one job, kept current from [`apps.json`](https://rustyard.store/api/v1/apps.json).
-- An agent that notices an old tool in a project, finds what replaces it and offers to install it with `rustyard mcp`.
-- A Linux distribution or launcher that offers Rust software from the same catalog.
+<table>
+  <tr>
+    <td width="50%" valign="top"><img src="docs/readme/icon-puzzle.svg" width="54" height="54" alt=""><br><b>A browser extension</b><br>that suggests a Rust alternative on the website of the program you are looking at.</td>
+    <td width="50%" valign="top"><img src="docs/readme/icon-compare.svg" width="54" height="54" alt=""><br><b>A comparison page</b><br>for the Rust apps that do one job, kept current from <a href="https://rustyard.store/api/v1/apps.json"><code>apps.json</code></a>.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><img src="docs/readme/icon-agents.svg" width="54" height="54" alt=""><br><b>An agent</b><br>that notices an old tool in a project, finds what replaces it and offers to install it with <code>rustyard mcp</code>.</td>
+    <td width="50%" valign="top"><img src="docs/readme/icon-distro.svg" width="54" height="54" alt=""><br><b>A Linux distribution or launcher</b><br>that offers Rust software from the same catalog.</td>
+  </tr>
+</table>
 
-The MCP server is listed on Glama:
-
-[![Rustyard MCP server on Glama](https://glama.ai/mcp/servers/rustyardorg/rustyard/badges/score.svg)](https://glama.ai/mcp/servers/rustyardorg/rustyard)
-
-Built something? [Share it in Show and tell](https://github.com/rustyardorg/rustyard/discussions/categories/show-and-tell) and we will link to it.
+<p align="center">The MCP server is listed on Glama: <a href="https://glama.ai/mcp/servers/rustyardorg/rustyard"><img src="https://glama.ai/mcp/servers/rustyardorg/rustyard/badges/score.svg" alt="Rustyard MCP server on Glama" align="center"></a><br>Built something? <a href="https://github.com/rustyardorg/rustyard/discussions/categories/show-and-tell">Share it in Show and tell</a> and we will link to it.</p>
 
 ### Listed on Rustyard
 
@@ -148,14 +150,14 @@ If your app is in the registry, add the badge to its README. It links to the app
 
 <table>
   <tr>
-    <td valign="top" width="33%"><b>Using Rustyard</b><br><a href="docs/INSTALL.md">Install and update</a><br><a href="docs/HOW-IT-WORKS.md">How it works</a><br><a href="docs/HOW-IT-WORKS.md#security">Security model</a><br><a href="docs/FAQ.md">FAQ</a></td>
-    <td valign="top" width="33%"><b>Agents and scripts</b><br><a href="docs/MCP.md">MCP server</a><br><a href="docs/API.md">REST API and data files</a><br><a href="https://rustyard.store/api/v1/openapi.json">OpenAPI 3.1</a></td>
-    <td valign="top" width="33%"><b>The registry</b><br><a href="docs/REGISTRY.md">How the registry works</a><br><a href="CONTRIBUTING.md#add-an-app">Add an app</a><br><a href="CONTRIBUTING.md#manifest-reference">Manifest reference</a></td>
+    <td valign="top" width="33%"><img src="docs/readme/icon-book.svg" width="54" height="54" alt=""><br><b>Using Rustyard</b><br><a href="docs/INSTALL.md">Install and update</a><br><a href="docs/HOW-IT-WORKS.md">How it works</a><br><a href="docs/HOW-IT-WORKS.md#security">Security model</a><br><a href="docs/FAQ.md">FAQ</a></td>
+    <td valign="top" width="33%"><img src="docs/readme/icon-agents.svg" width="54" height="54" alt=""><br><b>Agents and scripts</b><br><a href="docs/MCP.md">MCP server</a><br><a href="docs/API.md">REST API and data files</a><br><a href="https://rustyard.store/api/v1/openapi.json">OpenAPI 3.1</a></td>
+    <td valign="top" width="33%"><img src="docs/readme/icon-list.svg" width="54" height="54" alt=""><br><b>The registry</b><br><a href="docs/REGISTRY.md">How the registry works</a><br><a href="CONTRIBUTING.md#add-an-app">Add an app</a><br><a href="CONTRIBUTING.md#manifest-reference">Manifest reference</a></td>
   </tr>
   <tr>
-    <td valign="top" width="33%"><b>Developing Rustyard</b><br><a href="CONTRIBUTING.md#work-on-rustyard">Contributing</a><br><a href="docs/DEVELOPMENT.md">Development notes</a><br><a href="docs/PERFORMANCE.md">Performance</a></td>
-    <td valign="top" width="33%"><b>Shipping</b><br><a href="packaging/README.md">Packaging</a><br><a href="worker/README.md">API Worker</a></td>
-    <td valign="top" width="33%"><b>Project</b><br><a href=".github/SECURITY.md">Security policy</a><br><a href=".github/CODE_OF_CONDUCT.md">Code of conduct</a><br><a href="LICENSE">License</a></td>
+    <td valign="top" width="33%"><img src="docs/readme/icon-tools.svg" width="54" height="54" alt=""><br><b>Developing Rustyard</b><br><a href="CONTRIBUTING.md#work-on-rustyard">Contributing</a><br><a href="docs/DEVELOPMENT.md">Development notes</a><br><a href="docs/PERFORMANCE.md">Performance</a></td>
+    <td valign="top" width="33%"><img src="docs/readme/icon-truck.svg" width="54" height="54" alt=""><br><b>Shipping</b><br><a href="packaging/README.md">Packaging</a><br><a href="worker/README.md">API Worker</a></td>
+    <td valign="top" width="33%"><img src="docs/readme/icon-shield.svg" width="54" height="54" alt=""><br><b>Project</b><br><a href=".github/SECURITY.md">Security policy</a><br><a href=".github/CODE_OF_CONDUCT.md">Code of conduct</a><br><a href="LICENSE">License</a></td>
   </tr>
 </table>
 
@@ -163,13 +165,30 @@ If your app is in the registry, add the badge to its README. It links to the app
 
 ## Contributing
 
-Rustyard grows through the people who add apps to it. Adding one takes a four-line file in [`registry/apps`](registry/apps) and a pull request: [Add an app](CONTRIBUTING.md#add-an-app), or [suggest one in an issue](https://github.com/rustyardorg/rustyard/issues/new?template=app-suggestion.yml).
+Rustyard grows through the people who add apps to it.
+
+<table>
+  <tr>
+    <td width="50%" valign="top"><img src="docs/readme/icon-plus.svg" width="54" height="54" alt=""><br><b>Add an app</b><br>It takes a four-line file in <a href="registry/apps"><code>registry/apps</code></a> and a pull request.<br><a href="CONTRIBUTING.md#add-an-app">How to add an app →</a></td>
+    <td width="50%" valign="top"><img src="docs/readme/icon-bubble.svg" width="54" height="54" alt=""><br><b>Suggest one</b><br>Know a Rust app that belongs here and can't add it yourself?<br><a href="https://github.com/rustyardorg/rustyard/issues/new?template=app-suggestion.yml">Suggest it in an issue →</a></td>
+  </tr>
+</table>
+
+<p align="center"><img src="docs/readme/banner-team.svg" width="100%" alt=""></p>
 
 ## Team
 
-Rustyard is a team effort by Einar Holt ([LinkedIn](https://www.linkedin.com/in/einarholt), [GitHub](https://github.com/byggmesterPRO)), Mikkel Skretteberg ([LinkedIn](https://www.linkedin.com/in/mikkelskretteberg/), [GitHub](https://github.com/mskre)) and Oscar Westbye ([LinkedIn](https://www.linkedin.com/in/oscar-gangstad-westbye-3b2831250/), [GitHub](https://github.com/Oscar-west)), AI engineers at [Wybe Robotics](https://wybe.me). We started the project together in December 2026. [More about us](https://rustyard.store/about/).
+<table>
+  <tr>
+    <td width="33%" align="center" valign="top"><img src="https://github.com/byggmesterPRO.png?size=144" width="72" height="72" alt=""><br><b>Einar Holt</b><br><a href="https://www.linkedin.com/in/einarholt">LinkedIn</a> · <a href="https://github.com/byggmesterPRO">GitHub</a></td>
+    <td width="33%" align="center" valign="top"><img src="https://github.com/mskre.png?size=144" width="72" height="72" alt=""><br><b>Mikkel Skretteberg</b><br><a href="https://www.linkedin.com/in/mikkelskretteberg/">LinkedIn</a> · <a href="https://github.com/mskre">GitHub</a></td>
+    <td width="33%" align="center" valign="top"><img src="https://github.com/Oscar-west.png?size=144" width="72" height="72" alt=""><br><b>Oscar Westbye</b><br><a href="https://www.linkedin.com/in/oscar-gangstad-westbye-3b2831250/">LinkedIn</a> · <a href="https://github.com/Oscar-west">GitHub</a></td>
+  </tr>
+</table>
 
-If Rustyard is useful to you, a ⭐ on GitHub helps other people find it.
+Rustyard is a team effort by Einar Holt, Mikkel Skretteberg and Oscar Westbye, AI engineers at [Wybe Robotics](https://wybe.me). We started the project together in December 2026. [More about us](https://rustyard.store/about/).
+
+<p align="center"><img src="docs/readme/banner-license.svg" width="100%" alt=""></p>
 
 ## License
 
@@ -185,9 +204,13 @@ The Rust logo in `crates/rustyard/assets/` is © the Rust Foundation, from [rust
  <picture>
    <source media="(prefers-color-scheme: dark)" srcset="https://rustyard.store/stars-dark.svg" />
    <source media="(prefers-color-scheme: light)" srcset="https://rustyard.store/stars-light.svg" />
-   <img alt="Rustyard's GitHub stars over time" src="https://rustyard.store/stars-light.svg" width="700" />
+   <img alt="Rustyard's GitHub stars over time" src="https://rustyard.store/stars-light.svg" width="720" />
  </picture>
 </a></p>
+
+<p align="center">If Rustyard is useful to you, a ⭐ on GitHub helps other people find it.</p>
+
+<p align="center"><img src="docs/readme/banner-contributors.svg" width="100%" alt=""></p>
 
 ## Contributors
 
