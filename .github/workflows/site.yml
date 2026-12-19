@@ -24,8 +24,42 @@ concurrency:
 # gap between jobs gives GitHub time to list it, and a failed deploy can be
 # re-run on its own.
 jobs:
-  build:
+  # GitHub lists a repository's stargazers only to its admins and
+  # collaborators, so no workflow token can read when each star was given.
+  # The registry release keeps stars.txt, one time a line, oldest first. Each
+  # run adds a line per new star at the time it sees it, and drops the newest
+  # lines when stars are taken back.
+  stars:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Add new stars to the star history
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          if ! gh release download registry -p stars.txt -O stars.txt; then
+            echo "::warning::The registry release has no stars.txt, so the star history is not updated"
+            exit 0
+          fi
+          count=$(gh api "repos/$GH_REPO" --jq .stargazers_count)
+          have=$(wc -l < stars.txt)
+          if [ "$count" -gt "$have" ]; then
+            now=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+            for _ in $(seq "$have" $((count - 1))); do echo "$now"; done >> stars.txt
+          elif [ "$count" -lt "$have" ]; then
+            head -n "$count" stars.txt > kept.txt
+            mv kept.txt stars.txt
+          else
+            exit 0
+          fi
+          gh release upload registry stars.txt --clobber
+
+  build:
+    needs: stars
+    if: ${{ !cancelled() && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -41,7 +75,6 @@ jobs:
       - name: Build the pages
         env:
           GH_TOKEN: ${{ github.token }}
-          STARS_TOKEN: ${{ secrets.STARS_TOKEN }}
         run: |
           # The Registry workflow replaces this asset with --clobber, which
           # leaves a moment without it.
@@ -51,11 +84,8 @@ jobs:
             sleep 10
           done
           RUSTYARD_STARS=$(gh api "repos/$GITHUB_REPOSITORY" --jq .stargazers_count || true)
-          # GitHub lists stargazers only to a user's token, not to the
-          # workflow's own (HTTP 403).
-          GH_TOKEN=${STARS_TOKEN:-$GH_TOKEN} gh api --paginate -H "Accept: application/vnd.github.star+json" \
-            "repos/$GITHUB_REPOSITORY/stargazers?per_page=100" --jq '.[].starred_at' > stars.txt || : > stars.txt
-          [ -s stars.txt ] || echo "::warning::No star times, so the star chart is left out. Is the STARS_TOKEN secret set and still valid?"
+          gh release download registry -p stars.txt -O stars.txt --clobber || : > stars.txt
+          [ -s stars.txt ] || echo "::warning::No star times, so the star chart is left out"
           RUSTYARD_STAR_TIMES=$PWD/stars.txt
           gh api --paginate "repos/$GITHUB_REPOSITORY/contributors?per_page=100" \
             --jq '.[] | select(.type == "User") | .login' > contributors.txt || : > contributors.txt
