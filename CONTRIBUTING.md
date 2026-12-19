@@ -51,6 +51,7 @@ GITHUB_TOKEN=... cargo run -p rustyard-core --bin rustyard-registry -- check reg
 A repository is **established** when it has 1,000+ stars, or 100+ stars and is at least 6 months old. Every other app is a **New project**:
 
 - CI scans its files on VirusTotal when it is submitted, so you don't have to. We don't list a file Microsoft Defender flags, even as a likely false positive, until it is cleared or signed. Later releases are not scanned.
+- Each later release is compared with the one before: if its files were made less verifiably (a person uploaded them where GitHub Actions did before, or GitHub stopped attesting them), Rustyard keeps offering the previous release until a maintainer accepts it.
 - Rustyard labels it New project. Before installing, it shows people its stars, age, publisher, when the release came out if that was this week, and a link to the file on VirusTotal.
 - The label goes away once the repository is established.
 
@@ -63,10 +64,12 @@ A pull request that adds an app, or points one at another repository, gets these
 | Check | What it looks at | Passes when |
 | --- | --- | --- |
 | Provenance | Where each release file came from | GitHub attests the build, or GitHub Actions uploaded the file from a tag on the default branch |
-| Publisher | The account that owns the repository (new projects) | The account is at least 90 days old |
+| Publisher | The account that owns the repository (new projects) | The account is at least 90 days old and has a track record: 10+ followers, or another repository of its own (not a fork) at least 90 days old |
 | VirusTotal | Each file (new projects) | No engine flags it |
 | Dependencies | `cargo-deny` on the source at the release tag | No known vulnerability or yanked crate, and every crate is from crates.io |
-| Source review | Once the checks above pass, Claude reads the source at the release tag: build scripts, macros, install scripts, release workflows and code that uses the network, other programs or files | Nothing needs a maintainer |
+| Red flags | Fixed rules over the source: credential stores named in code that sends data out, request catchers (webhook.site and the like), build scripts or macros that reach the network or start a shell, scripts that run what they decode, long base64 or hex blobs | None of them matches |
+| Build match | The crate paths compiled into each downloaded program, read without running it | Every crate is in the source's `Cargo.lock`, so the programs were built from what the other checks read |
+| Source review | Once every check above passes, Claude reads the source at the release tag: build scripts, macros, install scripts, release workflows and code that uses the network, other programs or files | Nothing needs a maintainer |
 | Sandbox run | The Linux x86-64 programs, run with `--help`, `--version` and no arguments, with no network and fake credentials (SSH keys, cloud and browser logins, wallets) in the home folder | No network, no other programs, no startup files, and the fake credentials stay untouched |
 
 The checks read the source and download the files; none of them builds your code, and only the sandbox runs it. A pull request that only adds apps and passes every check merges once CI passes. One that changes a listed app always waits for a maintainer.
@@ -212,7 +215,7 @@ date = "2026-12-17"
 
 [[accept]]                   # a repository move or re-creation you have checked
 app = "example"
-repo_id = 123456789          # and/or owner_id, from the alert issue
+repo_id = 123456789          # and/or owner_id, or version, from the alert issue
 ```
 
-When an app's repository is re-created, changes owner or has a release file replaced, the registry keeps offering the previous release and opens a `Registry alert: <id>` issue. Check what changed, add an `[[accept]]` or a `[[block]]`, and close the issue.
+When an app's repository is re-created, changes owner, has a release file replaced, or a new project's release was made less verifiably than the one before, the registry keeps offering the previous release and opens a `Registry alert: <id>` issue. Check what changed, add an `[[accept]]` or a `[[block]]`, and close the issue.

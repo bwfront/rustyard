@@ -12,10 +12,12 @@
 # reason = "v1.4.0 was uploaded from a compromised account."
 # date = "2026-12-17"
 #
-# Follow a checked change of repository or owner instead of holding the
+# Follow a checked change of repository or owner, or a release whose files
+# were made less verifiably than the one before, instead of holding the
 # application at its previous release.
 #
 # [[accept]]
 # app = "example"
 # repo_id = 123456789
 # owner_id = 987654
+# version = "v1.5.0"

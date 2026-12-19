@@ -50,6 +50,18 @@ pub struct Account {
     pub created_at: Option<String>,
     #[serde(default)]
     pub public_repos: Option<u64>,
+    #[serde(default)]
+    pub followers: Option<u64>,
+}
+
+/// One of an account's own public repositories.
+#[derive(Debug, Clone, Deserialize)]
+pub struct OwnedRepo {
+    pub name: String,
+    #[serde(default)]
+    pub fork: bool,
+    #[serde(default)]
+    pub created_at: Option<String>,
 }
 
 impl Release {
@@ -222,6 +234,15 @@ pub fn release_by_tag(owner: &str, name: &str, tag: &str) -> Result<Option<Relea
 
 pub fn account(login: &str) -> Result<Option<Account>> {
     api(&format!("/users/{}", path_segment(login)))
+}
+
+/// The account's oldest 100 public repositories of its own.
+pub fn owned_repos(login: &str) -> Result<Vec<OwnedRepo>> {
+    Ok(api(&format!(
+        "/users/{}/repos?type=owner&sort=created&direction=asc&per_page=100",
+        path_segment(login)
+    ))?
+    .unwrap_or_default())
 }
 
 #[derive(Deserialize)]

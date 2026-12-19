@@ -131,7 +131,7 @@
           "rust_percent": { "type": "integer", "minimum": 0, "maximum": 100 },
           "partly_rust": { "type": "boolean", "description": "Rust is the second largest language, not the largest." },
           "unofficial": { "type": ["string", "null"], "description": "The service this is an unofficial client for." },
-          "new_project": { "type": "boolean", "description": "Under 1,000 stars, and under 100 stars or under six months old. Rustyard reviewed it when it was listed but does not check each release, and few people use it yet." },
+          "new_project": { "type": "boolean", "description": "Under 1,000 stars, and under 100 stars or under six months old. Rustyard reviewed it when it was listed and checks where each release's files come from, but does not review each release's code, and few people use it yet." },
           "archived": { "type": "boolean" },
           "repository": { "type": "string", "format": "uri" },
           "homepage": { "type": ["string", "null"] },
