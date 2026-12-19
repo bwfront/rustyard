@@ -1,0 +1,14 @@
+name = "Codync"
+repository = "https://github.com/leepokai/Codync"
+category = "development"
+description = "Message coding agents such as Claude Code, Codex and Gemini CLI that run on your own computer, as chat bots from a phone, desktop app or terminal."
+keywords = ["ai agents", "remote", "chat"]
+gui = true
+
+[install.macos]
+type = "dmg"
+asset_pattern = "codync-macos.dmg"
+
+[install.linux]
+type = "appimage"
+asset_pattern = "codync-linux-*.AppImage"

@@ -1,0 +1,8 @@
+name = "tgt"
+repository = "https://github.com/FedericoBruzzone/tgt"
+description = "A terminal client for Telegram. Unofficial: it signs in to your own Telegram account through Telegram's client API."
+category = "social"
+unofficial = "Telegram"
+
+[packages]
+cargo = "tgt"

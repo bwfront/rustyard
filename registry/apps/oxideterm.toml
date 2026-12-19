@@ -1,0 +1,22 @@
+name = "OxideTerm"
+repository = "https://github.com/AnalyseDeCircuit/oxideterm"
+description = "SSH client with terminals, SFTP, port forwarding and a code editor in one window."
+category = "terminal"
+gui = true
+
+[packages]
+winget = "AnalyseDeCircuit.OxideTerm"
+homebrew-cask = "oxideterm"
+scoop = "oxideterm"
+
+[install.windows]
+type = "exe"
+asset_pattern = "OxideTerm_*_windows_*-setup.exe"
+
+[install.macos]
+type = "dmg"
+asset_pattern = "OxideTerm_*_macos_*.dmg"
+
+[install.linux]
+type = "appimage"
+asset_pattern = "OxideTerm_*_linux_*.AppImage"

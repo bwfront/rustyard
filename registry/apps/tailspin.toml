@@ -1,0 +1,10 @@
+name = "tailspin"
+repository = "https://github.com/bensadeh/tailspin"
+category = "terminal"
+binaries = ["tspin"]
+
+[packages]
+winget = "bensadeh.tailspin"
+homebrew = "tailspin"
+pacman = "tailspin"
+cargo = "tailspin"

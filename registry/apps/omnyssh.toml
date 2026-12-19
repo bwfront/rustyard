@@ -1,0 +1,19 @@
+name = "OmnySSH"
+repository = "https://github.com/timhartmann7/omnyssh"
+description = "SSH client and server manager with a live metrics dashboard, tabbed terminals, SFTP, port forwarding and snippets."
+category = "terminal"
+gui = true
+
+[install.windows]
+type = "exe"
+asset_pattern = "OmnySSH-*-setup.exe"
+arches = ["x86_64"]
+
+[install.macos]
+type = "dmg"
+asset_pattern = "OmnySSH-*.dmg"
+
+[install.linux]
+type = "appimage"
+asset_pattern = "OmnySSH-*.AppImage"
+arches = ["x86_64"]

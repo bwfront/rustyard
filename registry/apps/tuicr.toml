@@ -1,0 +1,10 @@
+name = "tuicr"
+repository = "https://github.com/agavra/tuicr"
+category = "development"
+keywords = ["code review", "diff", "git"]
+
+[packages]
+homebrew = "tuicr"
+winget = "agavra.tuicr"
+pacman = "tuicr"
+cargo = "tuicr"

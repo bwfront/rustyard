@@ -1,0 +1,10 @@
+name = "droast"
+repository = "https://github.com/immanuwell/dockerfile-roast"
+description = "A Dockerfile linter that reports bad practices with blunt messages."
+category = "development"
+binaries = ["droast"]
+keywords = ["dockerfile", "docker", "lint"]
+
+[packages]
+homebrew = "droast"
+cargo = "dockerfile-roast"

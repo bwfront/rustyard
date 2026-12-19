@@ -1,0 +1,10 @@
+name = "wasm-pack"
+repository = "https://github.com/wasm-bindgen/wasm-pack"
+description = "Builds Rust code into WebAssembly packages for use from JavaScript and npm."
+category = "development"
+binaries = ["wasm-pack"]
+
+[packages]
+homebrew = "wasm-pack"
+pacman = "wasm-pack"
+cargo = "wasm-pack"

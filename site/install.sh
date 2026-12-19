@@ -24,11 +24,18 @@ fail() {
 	exit 1
 }
 
+https_wget() {
+	if wget --help 2>&1 | grep -q -- --https-only; then
+		wget --https-only "$@"
+	else
+		wget "$@"
+	fi
+}
 fetch() {
 	if command -v curl >/dev/null 2>&1; then
 		curl --proto '=https' --tlsv1.2 -fsSL "$1" -o "$2"
 	elif command -v wget >/dev/null 2>&1; then
-		wget --https-only -q "$1" -O "$2"
+		https_wget -q "$1" -O "$2"
 	else
 		fail "needs curl or wget"
 	fi
@@ -38,7 +45,7 @@ latest_tag() {
 	if command -v curl >/dev/null 2>&1; then
 		url=$(curl --proto '=https' --tlsv1.2 -fsSLI -o /dev/null -w '%{url_effective}' "$REPO/releases/latest")
 	else
-		url=$(wget --https-only -q -S --spider "$REPO/releases/latest" 2>&1 | sed -n 's/^ *[Ll]ocation: *//p' | tail -n 1 | tr -d '\r')
+		url=$(https_wget -q -S --spider "$REPO/releases/latest" 2>&1 | sed -n 's/^ *[Ll]ocation: *//p' | tail -n 1 | tr -d '\r')
 	fi
 	tag=${url##*/}
 	case $tag in

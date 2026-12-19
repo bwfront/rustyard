@@ -1,0 +1,9 @@
+name = "Arke"
+repository = "https://github.com/Koimsurai/Arke"
+description = "A file manager for Windows with tabs and previews, built with GPUI."
+category = "productivity"
+gui = true
+
+[install.windows]
+type = "exe"
+asset_pattern = "arke-*-setup.exe"

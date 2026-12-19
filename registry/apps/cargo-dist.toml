@@ -1,0 +1,11 @@
+name = "cargo-dist"
+repository = "https://github.com/axodotdev/cargo-dist"
+description = "Builds release archives and installers for an app and generates the CI workflow that publishes them."
+category = "development"
+keywords = ["dist", "packaging"]
+
+[packages]
+winget = "axodotdev.dist"
+homebrew = "cargo-dist"
+pacman = "cargo-dist"
+cargo = "cargo-dist"

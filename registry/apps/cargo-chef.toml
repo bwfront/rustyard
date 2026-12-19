@@ -1,0 +1,8 @@
+name = "cargo-chef"
+repository = "https://github.com/LukeMathWalker/cargo-chef"
+category = "development"
+binaries = ["cargo-chef"]
+
+[packages]
+homebrew = "cargo-chef"
+cargo = "cargo-chef"

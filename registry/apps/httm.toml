@@ -1,0 +1,15 @@
+name = "httm"
+repository = "https://github.com/kimono-koans/httm"
+description = "Browse, restore and compare earlier versions of files from ZFS, btrfs and nilfs2 snapshots, Time Machine and Restic backups."
+category = "system"
+binaries = ["httm"]
+keywords = ["snapshots", "zfs", "btrfs", "backup"]
+
+[packages]
+homebrew = "httm"
+cargo = "httm"
+
+[install.linux]
+type = "deb"
+asset_pattern = "httm_*_amd64.deb"
+arches = ["x86_64"]

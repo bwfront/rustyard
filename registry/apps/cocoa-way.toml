@@ -1,0 +1,11 @@
+name = "Cocoa-Way"
+repository = "https://github.com/J-x-Z/cocoa-way"
+description = "Shows Linux GUI apps on macOS through a native Wayland compositor, from a Linux machine over Waypipe or from local containers."
+category = "system"
+keywords = ["wayland", "linux", "containers", "waypipe"]
+gui = true
+
+[install.macos]
+type = "dmg"
+asset_pattern = "Cocoa-Way-*-arm64-macos.dmg"
+arches = ["aarch64"]

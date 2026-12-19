@@ -1,0 +1,24 @@
+name = "resvg"
+repository = "https://github.com/linebender/resvg"
+description = "Renders SVG files to PNG from the command line."
+category = "terminal"
+binaries = ["resvg"]
+
+[packages]
+winget = "linebender.resvg"
+scoop = "resvg"
+homebrew = "resvg"
+pacman = "resvg"
+cargo = "resvg"
+
+[install.windows]
+type = "zip"
+asset_pattern = "resvg-win-*.zip"
+
+[install.macos]
+type = "zip"
+asset_pattern = "resvg-macos-*.zip"
+
+[install.linux]
+type = "tar.gz"
+asset_pattern = "resvg-linux-*.tar.gz"

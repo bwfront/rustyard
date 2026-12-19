@@ -1,0 +1,8 @@
+name = "RustOwl"
+repository = "https://github.com/cordx56/rustowl"
+category = "development"
+binaries = ["rustowl"]
+keywords = ["borrow checker", "lifetimes", "ownership", "lsp"]
+
+[packages]
+cargo = "rustowl"

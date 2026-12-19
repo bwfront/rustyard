@@ -1,0 +1,9 @@
+name = "Koharu"
+repository = "https://github.com/koharu-rs/koharu"
+category = "productivity"
+gui = true
+keywords = ["ocr", "comics", "webtoon", "translation"]
+
+[packages]
+winget = "mayocream.koharu"
+homebrew-cask = "koharu"

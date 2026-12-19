@@ -1,0 +1,10 @@
+name = "Topgrade"
+repository = "https://github.com/topgrade-rs/topgrade"
+description = "Upgrades everything on your system in one command: the OS package manager, Homebrew, Cargo, npm, firmware and more."
+category = "system"
+
+[packages]
+winget = "topgrade-rs.topgrade"
+scoop = "topgrade"
+homebrew = "topgrade"
+cargo = "topgrade"

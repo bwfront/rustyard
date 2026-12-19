@@ -1,0 +1,8 @@
+name = "release-plz"
+repository = "https://github.com/release-plz/release-plz"
+description = "Updates versions and changelogs of Rust crates in a release pull request and publishes them to crates.io."
+category = "development"
+
+[packages]
+pacman = "release-plz"
+cargo = "release-plz"

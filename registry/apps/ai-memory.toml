@@ -1,0 +1,5 @@
+name = "ai-memory"
+repository = "https://github.com/akitaonrails/ai-memory"
+description = "Shared long-term memory for AI coding agents, kept as a git-backed markdown wiki on a server you run, so work can move between agents and machines."
+category = "development"
+binaries = ["ai-memory"]

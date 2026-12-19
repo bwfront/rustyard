@@ -1,0 +1,9 @@
+name = "simple-http-server"
+repository = "https://github.com/TheWaWaR/simple-http-server"
+category = "terminal"
+binaries = ["simple-http-server"]
+
+[packages]
+winget = "TheWaWaR.simple-http-server"
+scoop = "simple-http-server"
+cargo = "simple-http-server"

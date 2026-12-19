@@ -1,0 +1,19 @@
+name = "doukutsu-rs"
+repository = "https://github.com/doukutsu-rs/doukutsu-rs"
+description = "A reimplementation of the Cave Story engine. Needs the freeware, Cave Story+ or Switch data files, which are not included."
+category = "system"
+keywords = ["cave story", "game", "doukutsu monogatari"]
+gui = true
+
+[packages]
+flatpak = "io.github.doukutsu_rs.doukutsu-rs"
+
+[install.windows]
+type = "binary"
+asset_pattern = "doukutsu-rs_windows_*.x86_64.exe"
+arches = ["x86_64"]
+
+[install.linux]
+type = "binary"
+asset_pattern = "doukutsu-rs_linux_*.x86_64.elf"
+arches = ["x86_64"]

@@ -1,0 +1,6 @@
+name = "microsandbox"
+repository = "https://github.com/superradcompany/microsandbox"
+description = "Runs untrusted code, AI agents and dev environments in local microVMs."
+category = "development"
+binaries = ["msb"]
+keywords = ["microvm", "sandbox", "vm", "isolation"]

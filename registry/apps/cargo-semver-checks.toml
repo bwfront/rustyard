@@ -1,0 +1,8 @@
+name = "cargo-semver-checks"
+repository = "https://github.com/obi1kenobi/cargo-semver-checks"
+category = "development"
+binaries = ["cargo-semver-checks"]
+
+[packages]
+pacman = "cargo-semver-checks"
+cargo = "cargo-semver-checks"

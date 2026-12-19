@@ -1,0 +1,13 @@
+name = "tiny"
+repository = "https://github.com/osa1/tiny"
+category = "social"
+binaries = ["tiny"]
+
+[packages]
+homebrew = "tiny"
+pacman = "tiny"
+
+[install.linux]
+type = "tar.gz"
+asset_pattern = "tiny-ubuntu-22.04-static.tar.gz"
+arches = ["x86_64"]

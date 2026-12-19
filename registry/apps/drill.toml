@@ -1,0 +1,7 @@
+name = "drill"
+repository = "https://github.com/fcsonline/drill"
+category = "terminal"
+
+[packages]
+homebrew = "drill"
+cargo = "drill"

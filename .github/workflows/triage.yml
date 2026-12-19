@@ -1,0 +1,153 @@
+name: Triage
+
+# pull_request_target gives pull requests from forks a token that can add
+# labels. It is safe only because this workflow never checks out or runs the
+# pull request's code: it reads the title, body and file list from the API.
+on:
+  pull_request_target:
+    types: [opened, reopened, edited, synchronize, ready_for_review]
+  issues:
+    types: [opened]
+
+permissions:
+  contents: read
+
+jobs:
+  pull-request:
+    name: Label pull request
+    if: github.event_name == 'pull_request_target'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+      issues: write
+    steps:
+      - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const pr = context.payload.pull_request;
+            const labels = new Set();
+
+            const typeLabels = {
+              feat: "enhancement",
+              fix: "bug",
+              docs: "documentation",
+              perf: "performance",
+              refactor: "refactor",
+              ci: "ci",
+              build: "ci",
+            };
+            const scopeLabels = {
+              site: "website",
+              website: "website",
+              gui: "desktop app",
+              app: "desktop app",
+              registry: "registry",
+              api: "api & mcp",
+              mcp: "api & mcp",
+              worker: "api & mcp",
+              windows: "windows",
+              macos: "macos",
+              packaging: "packaging",
+              nix: "packaging",
+              aur: "packaging",
+              deps: "dependencies",
+              security: "security",
+              a11y: "accessibility",
+            };
+            const title = pr.title.match(/^(\w+)(?:\(([^)]+)\))?!?:/);
+            if (title) {
+              const [, type, scopes] = title;
+              if (typeLabels[type]) labels.add(typeLabels[type]);
+              for (const scope of (scopes || "").split(/[,/ ]+/)) {
+                if (scopeLabels[scope]) labels.add(scopeLabels[scope]);
+              }
+            }
+
+            const pathLabels = [
+              [/^registry\/(incumbents|security)\.toml$|^registry\/index\.json$/, ["registry"]],
+              [/^registry\/security\.toml$/, ["security"]],
+              [/^site\/|^crates\/site-search\/|^scripts\/site-parity\.mjs$|^crates\/core\/src\/bin\/rustyard-site\.rs$|^\.github\/workflows\/site/, ["website"]],
+              [/^crates\/rustyard\/src\/(gui|renderer)/, ["desktop app"]],
+              [/^crates\/api\/|^worker\/|^crates\/rustyard\/src\/mcp\.rs$|^server\.json$/, ["api & mcp"]],
+              [/^packaging\/|^nix\/|^flake\.(nix|lock)$|^crates\/xtask\/src\/packages\.rs$/, ["packaging"]],
+              [/^crates\/core\/src\/(virustotal|policy)\.rs$|^SECURITY\.md$/, ["security"]],
+              [/^crates\/xtask\/src\/macos_app\.rs$|^scripts\/macos-app\.sh$/, ["macos"]],
+              [/^crates\/core\/src\/start_menu\.rs$|^crates\/rustyard\/tests\/windows_/, ["windows"]],
+              [/^\.github\/workflows\//, ["ci", "github_actions"]],
+              [/^docs\/|\.md$/, ["documentation"]],
+              [/\.rs$/, ["rust"]],
+            ];
+            const files = await github.paginate(github.rest.pulls.listFiles, {
+              ...context.repo,
+              pull_number: pr.number,
+              per_page: 100,
+            });
+            for (const file of files) {
+              if (file.filename.startsWith("registry/apps/")) {
+                labels.add(file.status === "added" ? "new app" : "registry");
+              }
+              for (const [pattern, names] of pathLabels) {
+                if (pattern.test(file.filename)) names.forEach((n) => labels.add(n));
+              }
+            }
+            if (files.length > 0 && files.every((f) => /\.md$|^docs\//.test(f.filename))) {
+              labels.delete("rust");
+            }
+            if (labels.has("new app") && files.every((f) => f.filename.startsWith("registry/") && f.status === "added" || /^registry\/(index\.json|incumbents\.toml)$/.test(f.filename))) {
+              labels.delete("registry");
+              labels.delete("enhancement");
+            }
+
+            const existing = new Set(pr.labels.map((l) => l.name));
+            const toAdd = [...labels].filter((l) => !existing.has(l));
+            core.info(`Labels: ${[...labels].join(", ") || "none"}; adding: ${toAdd.join(", ") || "none"}`);
+            if (toAdd.length > 0) {
+              await github.rest.issues.addLabels({ ...context.repo, issue_number: pr.number, labels: toAdd });
+            }
+
+  issue:
+    name: Label issue
+    if: github.event_name == 'issues'
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const issue = context.payload.issue;
+            const title = issue.title.toLowerCase();
+            const text = `${title}\n${(issue.body || "").toLowerCase()}`;
+            const labels = new Set();
+
+            const rules = [
+              ["new app", /^app suggestion:/, title],
+              ["bug", /\b(bug|crash(es|ed)?|panic(ked)?|broken|error|fails?|failing|doesn'?t work|not working|regression)\b/, text],
+              ["enhancement", /\b(feature request|would be (nice|great)|please add|add support|support for|suggestion)\b/, text],
+              ["windows", /\b(windows|win(10|11)|winget|scoop|start menu)\b/, text],
+              ["macos", /\b(macos|mac os|osx|macbook|homebrew|apple silicon)\b/, text],
+              ["website", /rustyard\.store(?!\/api)|\bwebsite\b/, text],
+              ["api & mcp", /api\.rustyard\.store|\bmcp\b|\bapi\b/, text],
+              ["packaging", /\b(installer|winget|scoop|homebrew|brew|aur|nix|flatpak|\.deb|\.rpm|package manager)\b/, text],
+              ["security", /\b(virustotal|malware|security|vulnerability|cve-\d+)\b/, text],
+              ["performance", /\b(slow|performance|memory usage|startup time|lag(gy)?|cpu usage)\b/, text],
+              ["accessibility", /\b(accessibility|a11y|screen reader|keyboard navigation|contrast)\b/, text],
+              ["documentation", /\b(docs|documentation|readme|typo)\b/, title],
+              ["desktop app", /\b(desktop app|gui|the app|window|sidebar)\b/, text],
+            ];
+            for (const [label, pattern, source] of rules) {
+              if (pattern.test(source)) labels.add(label);
+            }
+            if (labels.has("new app")) labels.delete("enhancement");
+            if (!labels.has("bug") && !labels.has("enhancement") && !labels.has("new app") &&
+                /\?\s*$|^(how|why|what|is|can|does|do)\b/.test(title)) {
+              labels.add("question");
+            }
+
+            const existing = new Set(issue.labels.map((l) => l.name));
+            const toAdd = [...labels].filter((l) => !existing.has(l));
+            core.info(`Labels: ${[...labels].join(", ") || "none"}; adding: ${toAdd.join(", ") || "none"}`);
+            if (toAdd.length > 0) {
+              await github.rest.issues.addLabels({ ...context.repo, issue_number: issue.number, labels: toAdd });
+            }

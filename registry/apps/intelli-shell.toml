@@ -1,0 +1,8 @@
+name = "IntelliShell"
+repository = "https://github.com/lasantosr/intelli-shell"
+category = "terminal"
+
+[packages]
+homebrew = "intelli-shell"
+pacman = "intelli-shell"
+cargo = "intelli-shell"

@@ -1,0 +1,11 @@
+name = "kondo"
+repository = "https://github.com/tbillington/kondo"
+category = "development"
+binaries = ["kondo"]
+
+[packages]
+winget = "tbillington.kondo"
+scoop = "kondo"
+homebrew = "kondo"
+pacman = "kondo"
+cargo = "kondo"

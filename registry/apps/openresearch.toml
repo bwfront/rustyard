@@ -1,0 +1,18 @@
+name = "OpenResearch"
+repository = "https://github.com/alphaXiv/OpenResearch"
+description = "A desktop app and CLI that turns coding agents such as Claude Code, Codex or OpenCode into research agents that review literature, run experiments and write up results."
+category = "productivity"
+gui = true
+
+[install.windows]
+type = "exe"
+asset_pattern = "OpenResearch-Setup.exe"
+arches = ["x86_64"]
+
+[install.macos]
+type = "dmg"
+asset_pattern = "OpenResearch.dmg"
+
+[install.linux]
+type = "appimage"
+asset_pattern = "OpenResearch-*.AppImage"

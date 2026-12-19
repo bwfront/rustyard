@@ -1,0 +1,9 @@
+name = "cargo-generate"
+repository = "https://github.com/cargo-generate/cargo-generate"
+description = "Creates a new Rust project from a Git template."
+category = "development"
+
+[packages]
+homebrew = "cargo-generate"
+pacman = "cargo-generate"
+cargo = "cargo-generate"

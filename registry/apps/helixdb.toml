@@ -1,0 +1,8 @@
+name = "HelixDB"
+repository = "https://github.com/HelixDB/helix-db"
+category = "server"
+binaries = ["helix"]
+keywords = ["graph database", "vector", "full-text", "embeddings"]
+
+[packages]
+homebrew = "helix-db"

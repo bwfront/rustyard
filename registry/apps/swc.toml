@@ -1,0 +1,8 @@
+name = "swc"
+repository = "https://github.com/swc-project/swc"
+description = "A JavaScript and TypeScript compiler and bundler."
+category = "development"
+binaries = ["swc"]
+
+[packages]
+homebrew = "swc"

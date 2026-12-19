@@ -1,0 +1,10 @@
+name = "cargo-binstall"
+repository = "https://github.com/cargo-bins/cargo-binstall"
+category = "development"
+binaries = ["cargo-binstall"]
+
+[packages]
+homebrew = "cargo-binstall"
+scoop = "cargo-binstall"
+pacman = "cargo-binstall"
+cargo = "cargo-binstall"

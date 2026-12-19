@@ -30,6 +30,7 @@ const SITE: &str = "https://rustyard.store";
 /// The Cloudflare Worker with the search API and the remote MCP server (`worker/`).
 const API: &str = "https://api.rustyard.store";
 const REPO: &str = "https://github.com/rustyardorg/rustyard";
+const GLAMA_CONNECTOR: &str = "https://glama.ai/mcp/connectors/io.github.rustyardorg/rustyard";
 /// Every page sends no referrer. Links to Rustyard's repository send the
 /// origin alone, never the page, so GitHub's traffic page can count the site.
 const TO_REPO: &str = r#"referrerpolicy="origin""#;
@@ -950,6 +951,7 @@ args = ["mcp"]</code></pre>
 <h2>On the web: {api}/mcp</h2>
 <p>A read-only MCP server for agents that cannot run programs, such as claude.ai and ChatGPT. It searches the registry and returns details and alternatives. It installs nothing.</p>
 <pre><code>claude mcp add --transport http rustyard-web {api}/mcp</code></pre>
+<p>Glama lists it with its tools and a quality score, and lets you try it in the browser: <a href="{GLAMA_CONNECTOR}">Rustyard on Glama</a>.</p>
 <h2 id="api">Search API</h2>
 <pre><code>GET {api}/v1/search?q=postman
 GET {api}/v1/alternatives/vscode
@@ -3716,6 +3718,7 @@ mod tests {
         assert!(html.contains(r#"<h2 id="build">Build on Rustyard</h2>"#));
         assert!(html.contains(r#"<h2 id="badge">For app makers</h2>"#));
         assert!(llms(&index).contains("## For app makers"));
+        assert!(html.contains(&format!(r#"<a href="{GLAMA_CONNECTOR}">"#)));
     }
 
     #[test]

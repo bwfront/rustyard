@@ -1,0 +1,6 @@
+name = "Mimi"
+repository = "https://github.com/yuxino/Mimi"
+description = "Live translated subtitles for audio from your computer or microphone, using your own speech and translation API keys."
+category = "productivity"
+gui = true
+keywords = ["subtitles", "captions", "translation", "speech"]

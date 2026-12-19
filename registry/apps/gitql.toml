@@ -1,0 +1,14 @@
+name = "GitQL"
+repository = "https://github.com/AmrDeveloper/GQL"
+description = "Query Git repositories with a SQL-like language from the command line."
+category = "development"
+binaries = ["gql"]
+
+[packages]
+homebrew = "gql"
+scoop = "gitql"
+cargo = "gitql"
+
+[install.macos]
+type = "homebrew"
+package = "gql"

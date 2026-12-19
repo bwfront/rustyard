@@ -1,0 +1,8 @@
+name = "Defguard"
+repository = "https://github.com/DefGuard/defguard"
+description = "Self-hosted WireGuard VPN server with identity management, SSO and multi-factor authentication for each connection."
+category = "server"
+
+[install.macos]
+type = "tar.gz"
+asset_pattern = "defguard-*-apple-darwin.tar.gz"

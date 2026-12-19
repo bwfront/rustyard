@@ -1,0 +1,5 @@
+name = "Skytable"
+repository = "https://github.com/skytable/skytable"
+category = "server"
+description = "A NoSQL database server with its own query language, BlueQL, and the skysh shell."
+binaries = ["skyd", "skysh"]

@@ -1,0 +1,9 @@
+name = "macpow"
+repository = "https://github.com/k06a/macpow"
+description = "Real-time power, thermal and per-process energy monitor for Apple Silicon Macs, in the terminal and without sudo."
+category = "system"
+binaries = ["macpow"]
+
+[packages]
+homebrew = "macpow"
+cargo = "macpow"

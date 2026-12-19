@@ -1,0 +1,5 @@
+name = "vmr"
+repository = "https://github.com/gvcgo/version-manager"
+description = "Installs and switches versions of programming languages, SDKs and developer tools from one command."
+category = "development"
+binaries = ["vmr"]

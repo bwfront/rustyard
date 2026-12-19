@@ -1,0 +1,8 @@
+name = "weathr"
+repository = "https://github.com/Veirt/weathr"
+category = "terminal"
+binaries = ["weathr"]
+
+[packages]
+winget = "Veirt.weathr"
+cargo = "weathr"

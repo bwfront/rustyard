@@ -1,0 +1,13 @@
+name = "Wealthfolio"
+repository = "https://github.com/wealthfolio/wealthfolio"
+description = "A local-first desktop app for tracking investments, net worth and spending."
+category = "productivity"
+keywords = ["finance", "portfolio", "budget", "investments"]
+gui = true
+
+[packages]
+homebrew-cask = "wealthfolio"
+
+[install.linux]
+type = "appimage"
+asset_pattern = "Wealthfolio_*.AppImage"

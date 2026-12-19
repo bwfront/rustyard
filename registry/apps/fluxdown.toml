@@ -1,0 +1,23 @@
+name = "FluxDown"
+repository = "https://github.com/zerx-lab/FluxDown"
+description = "A download manager for HTTP, FTP, BitTorrent and magnet links, and HLS/DASH streams, with multi-connection downloads and browser integration."
+category = "productivity"
+alternatives_to = ["idm"]
+gui = true
+
+[packages]
+winget = "zerx-lab.FluxDown"
+homebrew-cask = "fluxdown"
+
+[install.windows]
+type = "exe"
+asset_pattern = "FluxDown-*-windows-*-setup.exe"
+
+[install.macos]
+type = "dmg"
+asset_pattern = "FluxDown-*-macos-*.dmg"
+
+[install.linux]
+type = "appimage"
+asset_pattern = "FluxDown-*-linux-x64.AppImage"
+arches = ["x86_64"]

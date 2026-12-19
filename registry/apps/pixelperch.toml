@@ -1,0 +1,9 @@
+name = "PixelPerch"
+repository = "https://github.com/Rover1218/PixelPerch"
+category = "productivity"
+gui = true
+
+[install.windows]
+type = "zip"
+asset_pattern = "PixelPerch-portable-x64.zip"
+arches = ["x86_64"]

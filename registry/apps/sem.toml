@@ -1,0 +1,10 @@
+name = "sem"
+repository = "https://github.com/Ataraxy-Labs/sem"
+description = "Entity-level diffs, blame and impact analysis on top of Git, using tree-sitter."
+category = "development"
+binaries = ["sem"]
+
+[packages]
+homebrew = "sem-cli"
+scoop = "sem"
+cargo = "sem-cli"

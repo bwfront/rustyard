@@ -1,0 +1,8 @@
+name = "XIU"
+repository = "https://github.com/harlanc/xiu"
+description = "Live media server for RTMP, RTSP, SRT, WebRTC (WHIP/WHEP), HTTP-FLV and HLS."
+category = "server"
+keywords = ["streaming"]
+
+[packages]
+cargo = "xiu"

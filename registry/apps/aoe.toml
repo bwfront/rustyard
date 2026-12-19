@@ -1,0 +1,8 @@
+name = "Agent of Empires"
+repository = "https://github.com/agent-of-empires/agent-of-empires"
+description = "Runs and manages several coding agents such as Claude Code and Codex, each in its own tmux session, from a terminal UI or a web UI."
+category = "development"
+binaries = ["aoe"]
+
+[packages]
+homebrew = "aoe"

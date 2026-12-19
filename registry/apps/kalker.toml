@@ -1,0 +1,26 @@
+name = "Kalker"
+repository = "https://github.com/PaddiM8/kalker"
+category = "terminal"
+keywords = ["calculator", "math"]
+binaries = ["kalker"]
+
+[packages]
+winget = "PaddiM8.kalker"
+scoop = "kalker"
+homebrew = "kalker"
+cargo = "kalker"
+
+[install.windows]
+type = "msi"
+asset_pattern = "kalker-windows.msi"
+arches = ["x86_64"]
+
+[install.macos]
+type = "zip"
+asset_pattern = "kalker-macOS.zip"
+arches = ["aarch64"]
+
+[install.linux]
+type = "binary"
+asset_pattern = "kalker-linux"
+arches = ["x86_64"]

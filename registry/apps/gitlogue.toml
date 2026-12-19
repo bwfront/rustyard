@@ -1,0 +1,10 @@
+name = "gitlogue"
+repository = "https://github.com/unhappychoice/gitlogue"
+description = "Replays Git commits in the terminal as animated typing of each diff."
+category = "development"
+binaries = ["gitlogue"]
+
+[packages]
+homebrew = "gitlogue"
+pacman = "gitlogue"
+cargo = "gitlogue"

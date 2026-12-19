@@ -1,0 +1,5 @@
+name = "webclaw"
+repository = "https://github.com/0xMassi/webclaw"
+description = "Extracts web pages as clean Markdown or JSON for LLMs, from a CLI, an MCP server or a self-hosted REST API."
+category = "development"
+keywords = ["scraper", "crawler"]

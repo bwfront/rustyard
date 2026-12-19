@@ -1,0 +1,10 @@
+name = "netwatch"
+repository = "https://github.com/matthart1983/netwatch"
+category = "system"
+
+[packages]
+winget = "MattHartley.netwatch"
+scoop = "netwatch"
+homebrew = "netwatch"
+cargo = "netwatch-tui"
+cargo-binstall = "netwatch-tui"

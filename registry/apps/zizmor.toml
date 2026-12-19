@@ -1,0 +1,11 @@
+name = "zizmor"
+repository = "https://github.com/zizmorcore/zizmor"
+category = "development"
+keywords = ["github actions", "ci", "security", "workflows", "audit"]
+
+[packages]
+winget = "zizmor.zizmor"
+scoop = "zizmor"
+homebrew = "zizmor"
+pacman = "zizmor"
+cargo = "zizmor"

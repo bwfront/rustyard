@@ -1,0 +1,8 @@
+name = "shoes"
+repository = "https://github.com/cfal/shoes"
+category = "server"
+binaries = ["shoes"]
+keywords = ["proxy", "socks5", "shadowsocks", "vless", "trojan"]
+
+[packages]
+cargo = "shoes"

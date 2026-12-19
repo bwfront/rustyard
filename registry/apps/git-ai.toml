@@ -1,0 +1,4 @@
+name = "Git AI"
+repository = "https://github.com/git-ai-project/git-ai"
+category = "development"
+binaries = ["git-ai"]

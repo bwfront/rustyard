@@ -1,0 +1,6 @@
+name = "touchHLE"
+repository = "https://github.com/touchHLE/touchHLE"
+description = "High-level emulator for early iPhone and iPod touch apps and games."
+category = "system"
+keywords = ["emulator", "ios", "iphone", "games"]
+gui = true

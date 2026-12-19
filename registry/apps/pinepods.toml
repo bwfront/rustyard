@@ -1,0 +1,9 @@
+name = "PinePods"
+repository = "https://github.com/madeofpendletonwool/PinePods"
+description = "A desktop client for PinePods, a self-hosted podcast server."
+category = "productivity"
+gui = true
+keywords = ["podcast", "self-hosted"]
+
+[packages]
+flatpak = "com.gooseberrydevelopment.pinepods"

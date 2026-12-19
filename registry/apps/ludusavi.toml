@@ -1,0 +1,27 @@
+name = "Ludusavi"
+repository = "https://github.com/mtkennerly/ludusavi"
+category = "system"
+binaries = ["ludusavi"]
+gui = true
+keywords = ["game saves", "steam", "backup"]
+
+[packages]
+homebrew = "ludusavi"
+winget = "mtkennerly.ludusavi"
+flatpak = "com.github.mtkennerly.ludusavi"
+cargo = "ludusavi"
+
+[install.windows]
+type = "zip"
+asset_pattern = "ludusavi-*-win64.zip"
+arches = ["x86_64"]
+
+[install.macos]
+type = "tar.gz"
+asset_pattern = "ludusavi-*-mac.tar.gz"
+arches = ["aarch64"]
+
+[install.linux]
+type = "tar.gz"
+asset_pattern = "ludusavi-*-linux.tar.gz"
+arches = ["x86_64"]

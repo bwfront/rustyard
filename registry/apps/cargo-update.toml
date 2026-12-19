@@ -1,0 +1,14 @@
+name = "cargo-update"
+repository = "https://github.com/nabijaczleweli/cargo-update"
+category = "development"
+binaries = ["cargo-install-update", "cargo-install-update-config"]
+
+[packages]
+homebrew = "cargo-update"
+pacman = "cargo-update"
+cargo = "cargo-update"
+
+[install.windows]
+type = "zip"
+asset_pattern = "cargo-update-v*.zip"
+arches = ["x86_64"]

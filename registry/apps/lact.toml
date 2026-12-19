@@ -1,0 +1,12 @@
+name = "LACT"
+repository = "https://github.com/ilya-zlobintsev/LACT"
+category = "system"
+gui = true
+
+[packages]
+flatpak = "io.github.ilya_zlobintsev.LACT"
+pacman = "lact"
+
+[install.linux]
+type = "flatpak"
+package = "io.github.ilya_zlobintsev.LACT"

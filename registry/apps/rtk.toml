@@ -1,0 +1,19 @@
+name = "RTK"
+repository = "https://github.com/rtk-ai/rtk"
+description = "Shortens the output of common dev commands such as tests, diffs and builds before an AI coding agent reads it, so the agent uses fewer tokens."
+category = "development"
+binaries = ["rtk"]
+keywords = ["tokens", "claude code", "codex", "llm"]
+
+[install.windows]
+type = "zip"
+asset_pattern = "rtk-oss-x86_64-pc-windows-msvc.zip"
+arches = ["x86_64"]
+
+[install.macos]
+type = "tar.gz"
+asset_pattern = "rtk-oss-*-apple-darwin.tar.gz"
+
+[install.linux]
+type = "tar.gz"
+asset_pattern = "rtk-oss-*-unknown-linux-musl.tar.gz"

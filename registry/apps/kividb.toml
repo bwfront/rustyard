@@ -1,0 +1,9 @@
+name = "KiviDB"
+repository = "https://github.com/kividbio/kividb"
+description = "A multi-threaded in-memory key-value database that speaks the Redis protocol, with full-text and vector search built in."
+category = "server"
+keywords = ["valkey", "cache", "vector database"]
+binaries = ["kividb"]
+
+[packages]
+cargo = "kividb"

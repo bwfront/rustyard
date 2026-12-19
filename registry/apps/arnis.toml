@@ -1,0 +1,15 @@
+name = "Arnis"
+repository = "https://github.com/louis-e/arnis"
+category = "productivity"
+gui = true
+keywords = ["minecraft", "openstreetmap", "map", "world generator"]
+
+[install.windows]
+type = "binary"
+asset_pattern = "arnis-windows.exe"
+arches = ["x86_64"]
+
+[install.linux]
+type = "tar.gz"
+asset_pattern = "arnis-linux.tar.gz"
+arches = ["x86_64"]

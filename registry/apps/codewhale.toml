@@ -1,0 +1,8 @@
+name = "Codewhale"
+repository = "https://github.com/codewhale-hq/Codewhale"
+category = "development"
+binaries = ["codewhale"]
+
+[packages]
+winget = "HunterBown.CodeWhale"
+cargo = "codewhale-cli"

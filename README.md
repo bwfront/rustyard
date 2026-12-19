@@ -84,6 +84,11 @@ Every download, Windows and NixOS notes, updates and a prompt that lets an AI as
 
 Run `rustyard` to open the app. Everything it does also works in a terminal, and the [command-line edition](docs/HOW-IT-WORKS.md#command-line) has only the terminal part:
 
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/cli-demo.png">
+  <img src="docs/assets/cli-demo.gif" width="800" alt="A terminal: rustyard search vscode lists Zed, Lapce and other partial alternatives to VS Code. rustyard replace ripgrep shows the download and that it is checked against the publisher's checksum, asks before installing, and asks again before grep opens ripgrep. In a new shell, grep TODO src prints ripgrep's output, and rustyard restore ripgrep puts the original grep back.">
+</picture>
+
 ```bash
 rustyard search vscode     # Rust alternatives to a program
 rustyard install zed
@@ -155,11 +160,11 @@ The Rust logo in `crates/rustyard/assets/` is © the Rust Foundation, from [rust
 
 ## Star history
 
-<p align="center"><a href="https://www.star-history.com/?repos=rustyardorg%2Frustyard&type=date&legend=top-left">
+<p align="center"><a href="https://github.com/rustyardorg/rustyard/stargazers">
  <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=rustyardorg/rustyard&type=date&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=rustyardorg/rustyard&type=date&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=rustyardorg/rustyard&type=date&legend=top-left" width="700" />
+   <source media="(prefers-color-scheme: dark)" srcset="https://rustyard.store/stars-dark.svg" />
+   <source media="(prefers-color-scheme: light)" srcset="https://rustyard.store/stars-light.svg" />
+   <img alt="Rustyard's GitHub stars over time" src="https://rustyard.store/stars-light.svg" width="700" />
  </picture>
 </a></p>
 

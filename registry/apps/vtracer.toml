@@ -1,0 +1,20 @@
+name = "VTracer"
+repository = "https://github.com/visioncortex/vtracer"
+description = "Converts raster images such as PNG and JPEG into SVG vector graphics."
+category = "productivity"
+gui = true
+keywords = ["svg", "vectorize", "image trace", "png to svg"]
+
+[install.windows]
+type = "exe"
+asset_pattern = "VTracer_*_x64-setup.exe"
+arches = ["x86_64"]
+
+[install.macos]
+type = "dmg"
+asset_pattern = "VTracer_*_universal.dmg"
+
+[install.linux]
+type = "deb"
+asset_pattern = "VTracer_*_amd64.deb"
+arches = ["x86_64"]

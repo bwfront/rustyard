@@ -1,0 +1,9 @@
+name = "LeanCTX"
+repository = "https://github.com/yvgude/lean-ctx"
+description = "A local CLI, MCP server and hooks that pick, filter and compress the context AI coding agents read from files, repositories and tool output."
+category = "development"
+binaries = ["lean-ctx"]
+keywords = ["llm", "tokens"]
+
+[packages]
+cargo = "lean-ctx"
